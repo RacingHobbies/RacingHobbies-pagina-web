@@ -195,6 +195,13 @@ for (const rewrite of [false, true]) {
     for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) assert.equal((await request('/', { method })).status, 403, method);
     if (rewrite) {
       assert.equal((await request('/.git/HEAD')).status, 403);
+      // Los enlaces públicos usan rutas sin extensión y conservan filtros.
+      assert.equal((await request('/catalogo?cat=crawlers')).status, 200);
+      put('productos/modelo-rc.html', 'PRODUCT_FIXTURE');
+      const product = await request('/productos/modelo-rc');
+      assert.equal(product.status, 200);
+      assert.equal(await product.text(), 'PRODUCT_FIXTURE');
+      assert.equal((await request('/productos/desconocido')).status, 404);
       const redirect = await new Promise((resolve, reject) => {
         const req = http.get(base + '/catalogo.html', { headers: { Host: 'racinghobbies.net' } }, response => {
           response.resume();

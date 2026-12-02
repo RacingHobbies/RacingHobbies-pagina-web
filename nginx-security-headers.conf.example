@@ -26,6 +26,10 @@ if ($request_method !~ ^(GET|HEAD|OPTIONS)$) {
 }
 autoindex off;
 error_page 404 /404.html;
+# Las URLs canónicas no llevan extensión; no conviertas faltantes en 200.
+location / {
+  try_files $uri $uri.html $uri/ =404;
+}
 location ~ (^|/)\.(?!well-known(?:/|$)) {
   deny all;
   access_log off;
@@ -42,7 +46,7 @@ location ~* \.(?:php[0-9]?|phtml|phar|cgi|pl|py|sh)$ {
   log_not_found off;
 }
 
-add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-uijL61FiXJ50QdvqUVACZzSTwbXA4nowLqD7KeHMX68=' 'sha256-N2FS6MZ0JgCchCDwbdbdiaRPREK86qNUmIggugeF6Ks='; script-src-elem 'self' https://www.googletagmanager.com 'sha256-uijL61FiXJ50QdvqUVACZzSTwbXA4nowLqD7KeHMX68=' 'sha256-N2FS6MZ0JgCchCDwbdbdiaRPREK86qNUmIggugeF6Ks='; script-src-attr 'none'; style-src 'self'; style-src-elem 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; manifest-src 'self'; media-src 'self'; frame-src https://www.google.com; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
+add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rs8WT3LiyV0zIVvq3ywVrvtwfo3zhnNcUXc1Mz7gZu4=' 'sha256-m6xju04QAa5qh0vmnkgjrrR/n2ggwRuMBIr25iDEPq0='; script-src-elem 'self' https://www.googletagmanager.com 'sha256-rs8WT3LiyV0zIVvq3ywVrvtwfo3zhnNcUXc1Mz7gZu4=' 'sha256-m6xju04QAa5qh0vmnkgjrrR/n2ggwRuMBIr25iDEPq0='; script-src-attr 'none'; style-src 'self'; style-src-elem 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; manifest-src 'self'; media-src 'self'; frame-src https://www.google.com; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
 add_header Cross-Origin-Opener-Policy "same-origin" always;
 add_header Cross-Origin-Resource-Policy "same-origin" always;
 add_header Permissions-Policy "accelerometer=(), autoplay=(), bluetooth=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), interest-cohort=(), local-fonts=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=(), fullscreen=(self \"https://www.google.com\")" always;

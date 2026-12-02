@@ -2056,7 +2056,10 @@
         return;
       }
       if (url.origin !== window.location.origin) return;
-      if (url.pathname !== "/" && !/\.html$/.test(url.pathname)) return;
+      // Las URLs públicas del sitemap no llevan extensión; conserva el
+      // adelanto de navegación al enlazar directamente a esas páginas.
+      if (url.pathname !== "/" && !/\.html$/.test(url.pathname) &&
+          !/^\/(?:catalogo|contacto|nosotros|servicio-tecnico|garantia|privacidad)$/.test(url.pathname)) return;
       if (asked.has(url.pathname)) return;
       asked.add(url.pathname);
       budget -= 1;

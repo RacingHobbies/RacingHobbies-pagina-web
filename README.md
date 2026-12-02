@@ -15,11 +15,11 @@ No necesita dependencias para verse o publicarse: los archivos optimizados de
 producción ya están incluidos. Opciones:
 
 ```bash
-# Opción 1: abrir directamente
-open index.html
+# Genera también las fichas y categorías rastreables
+bash scripts/package-cloudflare.sh
 
-# Opción 2: servidor local (recomendado)
-python3 -m http.server 8080
+# Vista local con las mismas rutas sin extensión de producción
+npx wrangler pages dev .cloudflare-pages --port 8080
 # → http://localhost:8080
 ```
 
@@ -115,6 +115,69 @@ documentación del repositorio.
 | `scripts/update-csp-hashes.sh` | Recalcula los hashes CSP del JSON-LD y los propaga a los cuatro sitios que declaran la política |
 | `scripts/package-production.sh` | Genera una carpeta publicable y un comprimido único con manifiesto SHA-256 |
 | `scripts/package-cloudflare.sh` | Genera y valida `.cloudflare-pages/` para el despliegue automático, sin archivos exclusivos de Apache |
+
+## Búsquedas de marca: Racing Hobbies
+
+La portada identifica a Racing Hobbies Ecuador en texto visible y vincula
+`WebSite`, `WebPage` y la tienda mediante IDs estables. Inicio y Contacto
+comparten `https://racinghobbies.net/#store`, el teléfono fijo, el celular de
+atención, el mapa, la dirección y los horarios publicados. Los enlaces internos
+usan las mismas rutas sin extensión que las etiquetas canónicas y el sitemap.
+Los datos estructurados ayudan a identificar el negocio; no garantizan una
+posición concreta en Google.
+
+La comprobación HTTP del 30 de noviembre de 2026 encontró:
+
+- `https://racinghobbies.net/`: 200 y canonical hacia sí misma.
+- `https://www.racinghobbies.net/`: 200, sin redirección, con canonical al dominio sin www.
+- `https://racinghobbiesec.com/`: 200, título de Miniapolis #3 y canonical propio.
+- `robots.txt` permite rastrear y declara el sitemap de racinghobbies.net.
+
+Después de integrar y desplegar los cambios, quedan estas acciones en cuentas
+externas, que el código del repositorio no configura:
+
+1. **Cloudflare:** configurar una redirección permanente de
+   `www.racinghobbies.net` a `https://racinghobbies.net`, conservando rutas y
+   parámetros de consulta. La guía oficial usa Bulk Redirects: activar
+   **Subpath matching**, **Preserve path suffix** y **Preserve query string**, y
+   crear la regla que active la lista. No sustituir el registro DNS actual sin
+   revisar la configuración existente. `_redirects` de Pages no admite reglas
+   por dominio: no introducir ahí una regla de www ni una redirección global
+   que también afecte al dominio principal o a las vistas de prueba.
+2. **Perfil de Empresa de Google:** comprobar que el enlace de sitio web sea
+   `https://racinghobbies.net/`. La captura del propietario muestra N40-348,
+   mientras el sitio publica N40-413; confirmar la dirección física correcta
+   y unificarla en la web, el perfil y los directorios. Revisar también horarios
+   y el fijo 02 334-1561. No inventar reseñas ni modificar el nombre comercial
+   para añadir palabras clave.
+3. **Miniapolis / dominio anterior:** confirmar quién controla
+   racinghobbiesec.com. Si sigue siendo del negocio y mantiene la pista, añadir
+   un enlace visible y contextual hacia la tienda con el nombre Racing Hobbies.
+   Redirigir solo antiguas URLs de la tienda que tengan un equivalente real en
+   .net. Conservar las páginas vigentes de la pista; no redirigir todo ese sitio
+   ni usar Search Console «Cambio de dirección» para dos webs distintas.
+4. **Redes y enlaces de marca:** usar la URL .net en las biografías y enlaces
+   oficiales. Corregir enlaces antiguos de distribuidores y directorios cuando
+   se tenga acceso; no comprar enlaces.
+5. **Search Console:** en la propiedad de racinghobbies.net, enviar
+   `https://racinghobbies.net/sitemap.xml`; inspeccionar la portada y usar
+   «Probar URL publicada» y «Solicitar indexación» tras el despliegue. Comprobar
+   la canónica elegida por Google frente a la declarada. Revisar el rendimiento
+   para «racing hobbies» y sus variantes, con país Ecuador y dispositivo móvil;
+   comparar clics, impresiones, CTR y posición en períodos equivalentes. Una
+   captura aislada no representa todas las búsquedas.
+
+Verificar www con `curl -I https://www.racinghobbies.net/` y con una ruta
+interna que contenga parámetros. Debe devolver 301/308 con `Location` en .net
+sin www, conservar la ruta y los parámetros, y terminar en 200 sin bucles.
+El nuevo rastreo puede tardar días o semanas; repetir la solicitud no acelera
+el proceso ni garantiza la indexación o el primer puesto.
+
+Referencias: [nombre del sitio](https://developers.google.com/search/docs/appearance/site-names),
+[URLs canónicas](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls),
+[redirección www en Cloudflare](https://developers.cloudflare.com/pages/how-to/www-redirect/),
+[posicionamiento local](https://support.google.com/business/answer/7091?hl=es) y
+[solicitud de rastreo](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
 
 ## Datos reales configurados
 
