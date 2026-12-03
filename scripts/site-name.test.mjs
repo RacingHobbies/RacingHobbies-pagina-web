@@ -19,7 +19,10 @@ test('la portada identifica un solo sitio con el nombre de marca y la URL canón
   assert.equal(site.name, 'Racing Hobbies Ecuador');
   assert.equal(site.url, 'https://racinghobbies.net/');
   assert.equal(site['@id'], site.url + '#website');
-  assert.equal(site.alternateName, undefined);
+  // «Racing Hobbies» es el nombre de la marca en su Perfil de Empresa de Google, Instagram y
+  // Facebook. Google usa alternateName como respaldo cuando no confía en el nombre principal;
+  // además, una copia vieja en racinghobbies.rf.gd usa «Racing Hobbies Ecuador» y no se puede retirar.
+  assert.equal(site.alternateName, 'Racing Hobbies');
   assert.match(home, /<link rel="canonical" href="https:\/\/racinghobbies\.net\/">/);
   assert.match(home, /<meta property="og:site_name" content="Racing Hobbies Ecuador">/);
   assert.match(home, /<title>Racing Hobbies Ecuador/);
@@ -29,7 +32,7 @@ test('la portada identifica un solo sitio con el nombre de marca y la URL canón
   assert.equal(publisher?.['@type'], 'Store');
   assert.equal(publisher?.name, site.name);
   assert.equal(publisher?.url, site.url);
-  assert.equal(publisher?.alternateName, undefined);
+  assert.equal(publisher?.alternateName, 'Racing Hobbies');
 });
 
 test('los datos del nombre del sitio están autorizados en ambas directivas CSP de cada hosting', () => {
