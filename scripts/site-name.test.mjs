@@ -19,17 +19,17 @@ test('la portada identifica un solo sitio con el nombre de marca y la URL canón
   assert.equal(site.name, 'Racing Hobbies Ecuador');
   assert.equal(site.url, 'https://racinghobbies.net/');
   assert.equal(site['@id'], site.url + '#website');
-  const alternates = Array.isArray(site.alternateName) ? site.alternateName : [site.alternateName];
-  assert.ok(alternates.includes('Racing Hobbies'));
-  assert.ok(!alternates.includes('racinghobbies.net'), 'el dominio no debe proponerse como nombre alternativo de marca');
+  assert.equal(site.alternateName, undefined);
   assert.match(home, /<link rel="canonical" href="https:\/\/racinghobbies\.net\/">/);
   assert.match(home, /<meta property="og:site_name" content="Racing Hobbies Ecuador">/);
   assert.match(home, /<title>Racing Hobbies Ecuador/);
   assert.match(home, /aria-label="Racing Hobbies Ecuador — Inicio"/);
+  assert.match(home, /<p class="statement-sub"><span class="rc">Racing Hobbies Ecuador<\/span>/);
   const publisher = nodes.find(node => node['@id'] === site.publisher['@id']);
   assert.equal(publisher?.['@type'], 'Store');
   assert.equal(publisher?.name, site.name);
   assert.equal(publisher?.url, site.url);
+  assert.equal(publisher?.alternateName, undefined);
 });
 
 test('los datos del nombre del sitio están autorizados en ambas directivas CSP de cada hosting', () => {
