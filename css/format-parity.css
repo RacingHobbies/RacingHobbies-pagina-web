@@ -3753,3 +3753,205 @@ html.lando-anim .sec-title.rh-has-diacritic,
     pointer-events: none !important;
   }
 }
+
+/* ===========================================================================
+   AJUSTES DE PANTALLA ESTRECHA, APAISADA Y DE FOCO
+   Siete defectos (A-G) medidos con Chrome en veinte formatos, en el rango que
+   las capas anteriores no llegaron a cubrir.
+
+   A, B, C y D son de formato y no alcanzan al de referencia: A y C entran por
+   ancho (599px y 680px), B por debajo de 374px y D sólo con el teléfono
+   girado (menos de 500px de alto). De 600px en adelante la geometría del hero
+   es idéntica a la de antes, valor por valor. En el teléfono vertical habitual
+   sólo actúa A, y lo hace sobre el único término que tenía holgura: las
+   acciones bajan 26px en 390x844 para dejar de pisar la última línea de la
+   bajada sin llegar al botón flotante.
+
+   E, F y G sí alcanzan al escritorio, porque el defecto también estaba ahí:
+   dos controles sin anillo de foco, los nombres de producto que se cortaban a
+   mitad de palabra y el botón del catálogo que perdía 22px de etiqueta en
+   1440 y 89px en 1920. Ninguna de las tres cambia color, cuerpo ni
+   espaciado: devuelven el anillo que la hoja ya definía, permiten el corte de
+   palabra y dan al botón el ancho de su propia etiqueta.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   A. La bajada de la portada pisaba los botones
+   `--home-sub-gap` y `--home-cta-gap` colocan la bajada y las acciones por
+   separado, ambas desde la base del titular, con una distancia fija de 48px
+   entre ellas. Esa distancia da para dos líneas de bajada. Por debajo de
+   600px la frase ocupa tres (cuatro en 320), así que la última línea quedaba
+   detrás de los botones: en 320x568 se perdía la palabra "Quito." entera y el
+   usuario leía una frase cortada ("...servicio técnico en").
+
+   Se sube sólo el término de las acciones, que es el que tiene holgura hacia
+   abajo; la bajada no se mueve.
+
+   El margen hacia abajo no es libre: el botón flotante de WhatsApp es `fixed`
+   y ocupa siempre la esquina inferior derecha, así que la fila de acciones
+   tiene un techo (la última línea de la bajada) y un suelo (el borde superior
+   del flotante), y éste depende sólo del alto de la ventana. Barriendo el
+   valor de 50 a 140px en catorce formatos, el óptimo —el punto donde la fila
+   queda centrada entre ambos— resulta casi lineal con el alto: 86px en 740,
+   104px en 844, 118px en 915. De ahí `17.7svh - 45px`, que reproduce ese
+   óptimo con 2px de error en todo el tramo de 640 a 960.
+
+   Medido tras el cambio: 15-32px de aire por arriba y por abajo en 375x812,
+   390x844, 412x915, 414x896, 430x932 y 540x960; 4-10px en 360x740, 480x800 y
+   540x720. Por debajo de 700px de alto no hay valor que despeje las dos
+   cosas a la vez —el hero sencillamente no cabe—, así que el suelo de 84px
+   da prioridad a que la frase se lea entera y deja el flotante montado sobre
+   la esquina del segundo botón, como ya ocurría antes de este cambio.
+   -------------------------------------------------------------------------- */
+@media (max-width: 599px) and (orientation: portrait) {
+  .page-home .hero,
+  .page-home .hero > .container {
+    --home-cta-gap: clamp(84px, calc(17.7svh - 45px), 132px);
+  }
+}
+
+/* En 320 la bajada llega a cuatro líneas y necesita un escalón más: con 99px
+   quedan 4px de aire bajo la última línea, que es todo lo que da la pantalla
+   más estrecha en uso. */
+@media (max-width: 359px) and (orientation: portrait) {
+  .page-home .hero,
+  .page-home .hero > .container {
+    --home-cta-gap: clamp(99px, calc(17.7svh - 45px), 132px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   B. Etiquetas de botón cortadas
+   `.btn` es `nowrap` con `overflow: hidden`: cuando la etiqueta no cabe no se
+   parte ni se encoge, se corta sin aviso. Medido en 320 y 360: "Ver catálogo"
+   perdía 9px, "Servicio técnico" 11px y "Explorar el catálogo" (Nosotros) 7px.
+
+   Se recupera el ancho del canal y del interletraje, que es de donde sobra en
+   un teléfono estrecho. El cuerpo de la letra no se toca.
+   -------------------------------------------------------------------------- */
+@media (max-width: 374px) {
+  .page-home .hero .hero-ctas .btn {
+    padding-inline: clamp(12px, 4vw, 20px) !important;
+    letter-spacing: 0.09em !important;
+  }
+}
+
+@media (max-width: 359px) {
+  .btn {
+    padding-inline: 14px !important;
+    letter-spacing: 0.1em !important;
+  }
+
+  /* Las dos acciones de la portada comparten una fila de 292px: aquí el canal
+     y el interletraje se aprietan un punto más para que "Servicio técnico"
+     entre entero. */
+  .page-home .hero .hero-ctas .btn {
+    padding-inline: 10px !important;
+    letter-spacing: 0.07em !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   C. "Aceptar analítica" cortado en el aviso de medición
+   Las dos acciones van en una rejilla de dos columnas iguales. "Rechazar"
+   ocupa 75px y "Aceptar analítica" 140px: con mitades exactas la primera
+   sobraba canal y la segunda perdía 8px de etiqueta. Se reparte en proporción
+   al texto; siguen siendo una sola fila del mismo alto.
+   -------------------------------------------------------------------------- */
+@media (max-width: 680px) and (min-width: 351px) {
+  .consent-banner-actions {
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   D. Teléfono en apaisado: la fila de redes quedaba fuera de la sección
+   El bloque de pantallas bajas (arriba, "PANTALLAS BAJAS") ya aprieta el
+   relleno de estas secciones, pero lo hace con `.page-home .community-section`
+   (0,2,0) y pierde contra `html body main > section.race-sector...` (0,2,4),
+   que fija 118px arriba y 52px abajo. Esos 170px son el 44% de un teléfono
+   girado: en 844x390 el contenido pedía 472px dentro de una caja de 390 con
+   `overflow: hidden`, y los botones de Instagram, TikTok y Facebook quedaban
+   82px por debajo del corte, invisibles e inalcanzables.
+
+   Se repite aquí la misma intención con la especificidad que hace falta. El
+   relleno sigue librando el logo flotante (acaba en 62px) y por encima de
+   500px de alto no cambia nada.
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 500px) {
+  html body main > section.race-sector.community-section,
+  html body main > section.race-sector.service-cta-section,
+  html body main > section.race-sector.about-vision-section,
+  html body main > section.race-sector.pit-band {
+    padding-top: clamp(64px, 17svh, 118px) !important;
+    padding-bottom: clamp(16px, 5svh, 52px) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   E. Dos controles sin foco de teclado visible
+   El sitio marca el foco con el anillo verde de marca, pero dos controles lo
+   habían perdido por orden de cascada, no por decisión:
+
+   · `.collage-item` (las cinco fichas de "Categorías" de la portada) se queda
+     con `outline: none` y sin sombra: al tabular por la portada el recorrido
+     se volvía invisible durante cinco paradas seguidas.
+   · `.sort-select` y `.brand-select` del catálogo declaran su anillo en
+     `.sort-select:focus` (línea ~4977 de styles.css), pero
+     `.page-catalog .sort-select`, con la misma especificidad y más abajo en la
+     hoja, reescribe `box-shadow` y lo borra. El buscador de al lado sí lo
+     conserva, así que los tres controles de la misma barra se comportaban
+     distinto.
+
+   Se reponen con el mismo lenguaje que ya usa el buscador (anillo verde de
+   3px) y el que pide la guía de estilo para un contorno (2.5px). Sólo se
+   pintan con `:focus-visible`, así que el ratón no los ve nunca.
+   -------------------------------------------------------------------------- */
+.editorial-garage .collage-item:focus-visible,
+html.js .editorial-garage .collage-item.reveal.in:focus-visible,
+html.lando-anim .editorial-garage .collage-item:focus-visible {
+  outline: 2.5px solid var(--volt) !important;
+  outline-offset: 2px !important;
+}
+
+.toolbar .sort-select:focus-visible,
+.toolbar .brand-select:focus-visible,
+.page-catalog .sort-select:focus-visible,
+.page-catalog .brand-select:focus-visible {
+  border-color: var(--volt) !important;
+  box-shadow: 0 0 0 3px rgba(75, 255, 78, 0.18) !important;
+}
+
+/* --------------------------------------------------------------------------
+   F. Nombres de producto cortados a mitad de palabra
+   Las fichas Louis traen referencias sin espacios —"Shock
+   Spring(1.2X22mm)Yellow-Medium"— y el navegador no tiene dónde partirlas: la
+   palabra mide 183px dentro de una tarjeta de 149px y, con `overflow: hidden`
+   en la ficha, el resto desaparecía sin puntos suspensivos ni aviso. Medido
+   en 320, 360 y 375.
+
+   `anywhere` sólo entra cuando la palabra no cabe de ninguna otra forma, así
+   que los nombres normales siguen partiendo por los espacios de siempre.
+   -------------------------------------------------------------------------- */
+.prod-card .prod-name,
+.prod-card .prod-name a,
+.prod-body .prod-name,
+.tile .tile-name {
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   G. "Pedir por WhatsApp" cortado en el catálogo
+   La banda vive en una rejilla `1fr auto`. El titular de 64px tiene un
+   min-content muy ancho y come el reparto, así que la columna `auto` se
+   quedaba en 184px para una etiqueta que pide 204: se perdían 22px en 1440 y
+   hasta 89 en 1920. El botón es `nowrap`, de modo que el recorte era de
+   letras, no de holgura. Con `max-content` la columna deja de encogerse; el
+   titular ya tiene a dónde partir. Por debajo de 900px la banda se apila en
+   una sola columna y esta regla no interviene.
+   -------------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .pit-band .container > .btn {
+    min-width: max-content;
+  }
+}
