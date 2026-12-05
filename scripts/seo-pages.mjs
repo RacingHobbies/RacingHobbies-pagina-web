@@ -9,6 +9,11 @@ const money = value => new Intl.NumberFormat('es-EC', { style: 'currency', curre
 const productPath = product => '/productos/' + product.id;
 const categoryPath = category => '/categorias/' + category.slug;
 
+// Páginas de primer nivel: ya están en sitemap.xml y en _redirects, así que el
+// generador sólo las reescribe a rutas limpias; no añade sus URLs al sitemap.
+export const topLevelPages = Object.freeze(['index.html', 'catalogo.html', 'contacto.html',
+  'nosotros.html', 'servicio-tecnico.html', 'garantia.html', 'privacidad.html', '404.html']);
+
 // Descripciones de ayuda sobre las categorías reales; no crean inventario,
 // sucursales, garantías, edades recomendadas ni prestaciones de producto.
 const introductions = {
@@ -86,9 +91,16 @@ export function generateSeoPages(root) {
   const categoryLinks = `<nav class="seo-categories" aria-label="Explorar categorías RC">${categories.map(category => `<a href="${categoryPath(category)}">${escape(category.label)}</a>`).join('')}</nav>`;
   // El HTML servido contiene inventario real incluso antes de ejecutar JS.
   // El catálogo interactivo reemplaza esta rejilla al iniciar sus filtros.
-  output.set('catalogo.html', source.replace('<div class="prod-grid" id="catalog-grid"></div>', `<div class="prod-grid" id="catalog-grid">${products.map(card).join('\n')}</div>`)
+  output.set('catalogo.html', rootUrls(source.replace('<div class="prod-grid" id="catalog-grid"></div>', `<div class="prod-grid" id="catalog-grid">${products.map(card).join('\n')}</div>`)
     .replace('<div class="toolbar">', `${categoryLinks}\n        <div class="toolbar">`)
-    .replace('</head>', `  ${cssLink}\n</head>`));
+    .replace('</head>', `  ${cssLink}\n</head>`)));
+  // Cada `href="pagina.html"` costaba un 308 a cada visita y a cada rastreo,
+  // porque los canónicos y el sitemap ya declaran la ruta limpia. Se reescriben
+  // al empaquetar para que el preview local siga sirviendo archivos sueltos.
+  for (const file of topLevelPages) {
+    if (output.has(file)) continue;
+    output.set(file, rootUrls(fs.readFileSync(root + '/' + file, 'utf8')));
+  }
   for (const category of categories) {
     const items = products.filter(product => product.cat === category.slug);
     if (!items.length) continue;
@@ -99,7 +111,10 @@ export function generateSeoPages(root) {
   for (const product of products) {
     const category = categoryFor(product);
     const soldOut = product.availability === 'agotado';
-    const offer = priced(product) ? `<div itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="priceCurrency" content="USD"><meta itemprop="price" content="${product.price}"><link itemprop="url" href="${origin}${productPath(product)}">${soldOut ? '<link itemprop="availability" href="https://schema.org/OutOfStock">' : ''}<p class="seo-price">${escape(money(product.price))} USD</p></div>` : '<p class="seo-price">Consultar precio</p>';
+    // `availability` sale del inventario: data.js marca lo agotado, así que el
+    // resto está disponible. Sin esta propiedad Google descarta la oferta y la
+    // ficha no opta al resultado enriquecido de producto.
+    const offer = priced(product) ? `<div itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="priceCurrency" content="USD"><meta itemprop="price" content="${product.price}"><link itemprop="url" href="${origin}${productPath(product)}"><link itemprop="availability" href="https://schema.org/${soldOut ? 'OutOfStock' : 'InStock'}"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><p class="seo-price">${escape(money(product.price))} USD</p></div>` : '<p class="seo-price">Consultar precio</p>';
     const message = 'Hola, quisiera consultar ' + product.name + (product.code ? ' (código ' + product.code + ')' : '') + '.';
     const related = products.filter(other => other.cat === product.cat && other.id !== product.id).slice(0, 3);
     const description = `${product.name} en Racing Hobbies, Quito, Ecuador. ${priced(product) ? money(product.price) + ' USD. ' : ''}${product.desc}`.slice(0, 300);
@@ -107,7 +122,7 @@ export function generateSeoPages(root) {
     output.set('productos/' + product.id + '.html', page(productPath(product), product.name + ' en Ecuador | Racing Hobbies', description, main, product.img));
   }
   const baseSitemap = fs.readFileSync(root + '/sitemap.xml', 'utf8');
-  const extraUrls = [...output.keys()].filter(file => file !== 'catalogo.html').map(file => `  <url><loc>${origin}/${file.slice(0, -5)}</loc></url>`).join('\n');
+  const extraUrls = [...output.keys()].filter(file => !topLevelPages.includes(file)).map(file => `  <url><loc>${origin}/${file.slice(0, -5)}</loc></url>`).join('\n');
   output.set('sitemap.xml', baseSitemap.replace('</urlset>', extraUrls + '\n</urlset>'));
   return output;
 }

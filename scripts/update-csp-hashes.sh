@@ -22,7 +22,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 
 // El orden importa: es el que queda escrito en la directiva.
-const jsonLdPages = ["index.html", "contacto.html"];
+const jsonLdPages = ["index.html", "contacto.html", "servicio-tecnico.html"];
 const blockPattern = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/;
 
 const hashes = jsonLdPages.map((file) => {

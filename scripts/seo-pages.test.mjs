@@ -107,3 +107,57 @@ test('el arte de secciones se resuelve desde la carpeta CSS también dentro de p
   vm.runInContext(helper, context);
   assert.equal(context.sectorArtURL({}), 'https://racinghobbies.net/assets/img/menu-catalog.webp');
 });
+
+// Los canónicos y el sitemap declaran rutas limpias, pero los enlaces internos
+// apuntaban a «pagina.html»: 134 saltos 308 que pagaba cada visita y cada
+// rastreo. El paquete publicado no debe conservar ninguno.
+test('ninguna página publicada enlaza con rutas .html que provoquen un 308', () => {
+  for (const [file, html] of pages) {
+    if (!file.endsWith('.html')) continue;
+    const hops = [...html.matchAll(/\b(?:href|src)="(?![a-z]+:|\/|#)([^"]*\.html[^"]*)"/g)].map(match => match[1]);
+    assert.deepEqual(hops, [], file + ' conserva enlaces con extensión: ' + hops.join(', '));
+  }
+  const home = pages.get('index.html');
+  assert.match(home, /href="\/catalogo"/);
+  assert.doesNotMatch(home, /href="(?:\.\/)?index\.html"/);
+});
+
+// La reescritura a rutas limpias recorre todo el HTML, incluido el <head>. Si
+// llegara a tocar un bloque JSON-LD cambiaría su hash y la CSP bloquearía los
+// datos estructurados sin más aviso que la consola.
+test('la reescritura de rutas no altera los bloques JSON-LD autorizados en la CSP', () => {
+  const blocksOf = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => match[1]);
+  for (const file of ['index.html', 'contacto.html', 'servicio-tecnico.html']) {
+    const published = pages.get(file);
+    assert.ok(published, file);
+    const before = blocksOf(fs.readFileSync(root + '/' + file, 'utf8'));
+    assert.ok(before.length, file + ' debería declarar datos estructurados');
+    assert.deepEqual(blocksOf(published), before, file + ': el JSON-LD publicado no coincide con el fuente auditado');
+  }
+});
+
+// Sin `availability` Google descarta la oferta y la ficha no opta al resultado
+// enriquecido de producto; antes sólo se declaraba al estar agotado.
+test('cada ficha con precio declara disponibilidad y estado del producto', () => {
+  for (const product of products) {
+    const html = pages.get('productos/' + product.id + '.html');
+    if (!(Number.isFinite(product.price) && product.price > 0)) {
+      assert.doesNotMatch(html, /itemprop="availability"/, product.id);
+      continue;
+    }
+    const expected = product.availability === 'agotado' ? 'OutOfStock' : 'InStock';
+    assert.ok(html.includes('itemprop="availability" href="https://schema.org/' + expected + '"'), product.id);
+    assert.ok(html.includes('itemprop="itemCondition" href="https://schema.org/NewCondition"'), product.id);
+  }
+});
+
+// El sitemap base ya lista las páginas de primer nivel: al pasarlas por el
+// generador no deben colarse rutas inventadas como /index o /404.
+test('el sitemap no inventa rutas para las páginas de primer nivel', () => {
+  const urls = [...pages.get('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  for (const route of ['/index', '/404', '/catalogo.html']) {
+    assert.ok(!urls.includes('https://racinghobbies.net' + route), route);
+  }
+  assert.ok(urls.includes('https://racinghobbies.net/'));
+  assert.ok(urls.includes('https://racinghobbies.net/catalogo'));
+});

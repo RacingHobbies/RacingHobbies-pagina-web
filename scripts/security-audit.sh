@@ -217,7 +217,7 @@ done
 # alojamientos. Los cuatro tienen que declarar el mismo par de hashes: cuando
 # sólo se comprobaba \`_headers\`, los otros tres se quedaron atrás sin ruido.
 csp_carriers=( "${html_files[@]}" _headers .htaccess nginx-security-headers.conf.example )
-for file in index.html contacto.html; do
+for file in index.html contacto.html servicio-tecnico.html; do
   hash="$({
     perl -0777 -ne 'if (/<script type="application\/ld\+json">(.*?)<\/script>/s) { print $1 }' "$file"
   } | openssl dgst -sha256 -binary | openssl base64 -A)"

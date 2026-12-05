@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-EC">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-uijL61FiXJ50QdvqUVACZzSTwbXA4nowLqD7KeHMX68=' 'sha256-N2FS6MZ0JgCchCDwbdbdiaRPREK86qNUmIggugeF6Ks='; script-src-elem 'self' https://www.googletagmanager.com 'sha256-uijL61FiXJ50QdvqUVACZzSTwbXA4nowLqD7KeHMX68=' 'sha256-N2FS6MZ0JgCchCDwbdbdiaRPREK86qNUmIggugeF6Ks='; script-src-attr 'none'; style-src 'self'; style-src-elem 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; manifest-src 'self'; media-src 'self'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+        content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-uijL61FiXJ50QdvqUVACZzSTwbXA4nowLqD7KeHMX68=' 'sha256-N2FS6MZ0JgCchCDwbdbdiaRPREK86qNUmIggugeF6Ks=' 'sha256-4GPgCLjgf713wNHQCcynnSvCDzkb6EAmIASq5VMOw4M='; script-src-elem 'self' https://www.googletagmanager.com 'sha256-uijL61FiXJ50QdvqUVACZzSTwbXA4nowLqD7KeHMX68=' 'sha256-N2FS6MZ0JgCchCDwbdbdiaRPREK86qNUmIggugeF6Ks=' 'sha256-4GPgCLjgf713wNHQCcynnSvCDzkb6EAmIASq5VMOw4M='; script-src-attr 'none'; style-src 'self'; style-src-elem 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; manifest-src 'self'; media-src 'self'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script src="js/frame-guard.min.js?v=a267ea16d6122e00" integrity="sha256-omfqFtYSLgAsJEbmFHczRiUdMurlrdQToP6ZK1foFsg="></script>
   <script defer src="js/consent.min.js?v=67d1da01aaebea37" integrity="sha256-Z9HaAarr6jcJ6Y1xuK0Wwt9/AHvw17OA6iH3A8Bh9mA="></script>
@@ -28,7 +28,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_EC">
   <meta property="og:site_name" content="Racing Hobbies Ecuador">
-  <meta property="og:title" content="Servicio Técnico RC — Racing Hobbies Ecuador">
+  <meta property="og:title" content="Servicio técnico de autos RC en Quito">
   <meta property="og:description" content="Diagnóstico, reparación, mantenimiento, repuestos y upgrades RC en Quito.">
   <meta property="og:url" content="https://racinghobbies.net/servicio-tecnico">
   <meta property="og:image" content="https://racinghobbies.net/assets/img/racing-hobbies-ecuador-square.png">
@@ -37,11 +37,71 @@
   <meta property="og:image:height" content="1024">
   <meta property="og:image:alt" content="Racing Hobbies Ecuador">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Servicio Técnico RC — Racing Hobbies Ecuador">
+  <meta name="twitter:title" content="Servicio técnico de autos RC en Quito">
   <meta name="twitter:description" content="Diagnóstico, reparación, mantenimiento, repuestos y upgrades RC en Quito.">
   <meta name="twitter:image" content="https://racinghobbies.net/assets/img/racing-hobbies-ecuador-square.png">
   <meta name="twitter:image:alt" content="Racing Hobbies Ecuador — Adrenalina a control remoto">
-  <title>Servicio Técnico — Racing Hobbies Ecuador</title>
+  <title>Servicio técnico de autos RC en Quito | Racing Hobbies</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://racinghobbies.net/servicio-tecnico#servicio",
+    "name": "Servicio técnico de modelos RC",
+    "serviceType": "Reparación y mantenimiento de vehículos a radio control",
+    "description": "Diagnóstico, reparación, mantenimiento y repuestos para autos, aviones y helicópteros a radio control, con taller propio en Quito.",
+    "url": "https://racinghobbies.net/servicio-tecnico",
+    "inLanguage": "es-EC",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Ecuador"
+    },
+    "provider": {
+      "@id": "https://racinghobbies.net/#store",
+      "@type": "Store",
+      "name": "Racing Hobbies Ecuador",
+      "url": "https://racinghobbies.net/"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servicios del taller",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Diagnóstico",
+            "description": "Evaluación precisa de electrónica, motor y transmisión para detectar el problema real, no solo el síntoma."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Reparación",
+            "description": "Solución profesional para fallas mecánicas y eléctricas, con repuestos originales y compatibles."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Mantenimiento",
+            "description": "Limpieza profunda, ajuste y revisión completa para que tu RC rinda al 100% cada fin de semana."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Piezas y upgrades",
+            "description": "Repuestos originales y compatibles para RC, más mejoras de rendimiento para llevar tu máquina al siguiente nivel."
+          }
+        }
+      ]
+    }
+  }
+  </script>
 </head>
 <body class="page-service">
   <a class="skip-link" href="#main">Saltar al contenido</a>
