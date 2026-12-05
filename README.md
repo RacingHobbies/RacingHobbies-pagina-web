@@ -27,18 +27,44 @@ python3 -m http.server 8080
 
 ### Producción en Cloudflare Pages
 
-El sitio se publica desde Cloudflare Pages y se actualiza automáticamente con
-cada cambio enviado a la rama `main` de
-[`RacingHobbies/RacingHobbies.github.io`](https://github.com/RacingHobbies/RacingHobbies.github.io).
+El sitio se publica desde Cloudflare Pages. El repositorio es
+[`RacingHobbies/RacingHobbies-pagina-web`](https://github.com/RacingHobbies/RacingHobbies-pagina-web)
+(antes `RacingHobbies.github.io`; GitHub redirige el nombre viejo).
 El proyecto usa `scripts/package-cloudflare.sh` como comando de compilación y
 publica exclusivamente `.cloudflare-pages/`; así no se exponen scripts, notas ni
 otros archivos de trabajo del repositorio.
+
+> **Atención (5 dic 2026): el despliegue NO es automático hoy.** El proyecto de
+> Pages que sirve el dominio no tiene conexión Git, así que **empujar a `main`
+> no publica nada**; alguien sube el paquete a mano. Comprobado: GitHub no
+> registra despliegues de Cloudflare (los últimos son `github-pages`, de
+> septiembre) y el repo no tiene webhooks.
+>
+> Para que cada push despliegue solo hay que conectar el repositorio desde el
+> panel: *Workers & Pages → el proyecto → Settings → Builds & deployments →
+> Connect to Git*, con esta configuración exacta:
+>
+> | Ajuste | Valor |
+> |---|---|
+> | Production branch | `main` |
+> | Build command | `bash scripts/package-cloudflare.sh` |
+> | Build output directory | `.cloudflare-pages` |
+> | Versión de Node | la toma de `.node-version` (22.16.0) |
+>
+> El build solo necesita Node: no instala dependencias ni usa `npx`. Pages
+> excluye del paquete los archivos que empiezan por punto salvo `.well-known/`,
+> que sí se publica (`security.txt`).
+>
+> Ojo: el dominio `racinghobbies.net` y el proyecto de Pages que lo sirve están
+> en una cuenta de Cloudflare distinta de la que tiene el proyecto
+> `racing-hobbies-preview` (ese está obsoleto, sin dominio y sin Git).
 
 Cloudflare aplica las reglas de `_headers`, incluidas CSP estricta, HSTS,
 protección anti-clickjacking y políticas de permisos. GitHub Pages queda
 deshabilitado para que no haya una segunda copia pública del sitio.
 
-Para actualizar basta con empujar a `main`:
+Flujo para publicar un cambio (una vez conectado Git; mientras no lo esté,
+después del push hay que subir `.cloudflare-pages/` a mano):
 
 ```bash
 bash scripts/build-production.sh   # si tocaste css/*.css o js/*.js
@@ -49,7 +75,9 @@ bash scripts/update-sri.sh         # recalcula integrity y la URL de caché;
                                    # update-csp-hashes.sh; ejecútalos sueltos
                                    # sólo si editaste HTML a mano)
 ./scripts/security-audit.sh        # debe decir OK antes de publicar
-git add -A && git commit -m "…" && git push
+# Suele haber varias sesiones editando esta carpeta: añade TUS rutas,
+# nunca `git add -A`, o publicarás el trabajo a medias de otra.
+git add <tus-archivos> && git commit -m "…" && git push
 ```
 
 ### Seguridad según el hosting
