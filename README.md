@@ -30,41 +30,50 @@ python3 -m http.server 8080
 El sitio se publica desde Cloudflare Pages. El repositorio es
 [`RacingHobbies/RacingHobbies-pagina-web`](https://github.com/RacingHobbies/RacingHobbies-pagina-web)
 (antes `RacingHobbies.github.io`; GitHub redirige el nombre viejo).
-El proyecto usa `scripts/package-cloudflare.sh` como comando de compilación y
-publica exclusivamente `.cloudflare-pages/`; así no se exponen scripts, notas ni
-otros archivos de trabajo del repositorio.
+El proyecto compila con `node scripts/package-production.mjs --target=cloudflare`
+y publica exclusivamente `.cloudflare-pages/`; así no se exponen scripts, notas
+ni otros archivos de trabajo del repositorio.
 
-> **Atención (5 dic 2026): el despliegue NO es automático hoy.** El proyecto de
-> Pages que sirve el dominio no tiene conexión Git, así que **empujar a `main`
-> no publica nada**; alguien sube el paquete a mano. Comprobado: GitHub no
-> registra despliegues de Cloudflare (los últimos son `github-pages`, de
-> septiembre) y el repo no tiene webhooks.
->
-> Para que cada push despliegue solo hay que conectar el repositorio desde el
-> panel: *Workers & Pages → el proyecto → Settings → Builds & deployments →
-> Connect to Git*, con esta configuración exacta:
->
-> | Ajuste | Valor |
-> |---|---|
-> | Production branch | `main` |
-> | Build command | `bash scripts/package-cloudflare.sh` |
-> | Build output directory | `.cloudflare-pages` |
-> | Versión de Node | la toma de `.node-version` (22.16.0) |
->
-> El build solo necesita Node: no instala dependencias ni usa `npx`. Pages
-> excluye del paquete los archivos que empiezan por punto salvo `.well-known/`,
-> que sí se publica (`security.txt`).
->
-> Ojo: el dominio `racinghobbies.net` y el proyecto de Pages que lo sirve están
-> en una cuenta de Cloudflare distinta de la que tiene el proyecto
-> `racing-hobbies-preview` (ese está obsoleto, sin dominio y sin Git).
+**El despliegue es automático.** El proyecto de Pages está conectado al
+repositorio: cada push a `main` publica en producción, y las demás ramas generan
+un despliegue de vista previa con su propia URL `*.pages.dev`. Configuración
+real del panel (*Workers & Pages → racing-hobbies → Settings → Build*),
+comprobada el 5 dic 2026:
+
+| Ajuste | Valor |
+|---|---|
+| Repositorio | `RacingHobbies/RacingHobbies-pagina-web` |
+| Production branch | `main` |
+| Automatic deployments | Enabled |
+| Build command | `node scripts/package-production.mjs --target=cloudflare` |
+| Build output directory | `.cloudflare-pages` |
+| Root directory | (vacío: la raíz del repositorio) |
+| Build watch paths | `*` |
+| Build system version | 3 |
+| Versión de Node | la toma de `.node-version` (22.16.0) |
+
+`scripts/package-cloudflare.sh` es un envoltorio de ese mismo comando, por si lo
+ejecutas a mano. El build solo necesita Node: no instala dependencias ni usa
+`npx`. Pages excluye del paquete los archivos que empiezan por punto salvo
+`.well-known/`, que sí se publica (`security.txt`).
+
+> **Si un push no aparece publicado**, abre su despliegue en el panel y mira el
+> paso `initialize`. `Failed: unable to submit build job` es un fallo de la
+> infraestructura de Cloudflare: el trabajo no llegó a encolarse, así que
+> `clone repo` y `build` ni se ejecutan. No lo causa el repositorio ni la
+> conexión con GitHub —pasó con `82d68d1` y `fe39f6a` el 5 dic 2026, mientras
+> otros despliegues de esa misma hora salieron bien— y se arregla con el botón
+> **Retry deployment**, sin tocar el código ni hacer un commit vacío.
+
+Ojo: el dominio `racinghobbies.net` y el proyecto de Pages que lo sirve están en
+una cuenta de Cloudflare distinta de la que tiene el proyecto
+`racing-hobbies-preview` (ese está obsoleto, sin dominio y sin Git).
 
 Cloudflare aplica las reglas de `_headers`, incluidas CSP estricta, HSTS,
 protección anti-clickjacking y políticas de permisos. GitHub Pages queda
 deshabilitado para que no haya una segunda copia pública del sitio.
 
-Flujo para publicar un cambio (una vez conectado Git; mientras no lo esté,
-después del push hay que subir `.cloudflare-pages/` a mano):
+Flujo para publicar un cambio (el push es el despliegue):
 
 ```bash
 bash scripts/build-production.sh   # si tocaste css/*.css o js/*.js
