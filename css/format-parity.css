@@ -5560,3 +5560,41 @@ body.page-home.menu-open .site-header.header-away .logo {
     max-height: 34svh;
   }
 }
+
+/* --------------------------------------------------------------------------
+   X. El «Agregar» del carril recibe la misma caja que el del catálogo
+   --------------------------------------------------------------------------
+   El mismo control, «Agregar», estaba en dos medidas distintas según la
+   página. Medido en producción (461da45) a 320, 375 y 430 de ancho, con las
+   fichas del catálogo ya pintadas:
+
+     catálogo  `.prod-grid .add-btn`   n=207  min-height 44px, padding 9px
+                                              -> 44,0px reales en los tres anchos
+     portada   carril del showcase     n=  5  min-height 42px, padding 8px
+                                              -> 42,0 / 39,4 / 36,1px reales
+
+   Los 207 del catálogo ya los subió el bloque de la línea ~2143 de 40 a 44.
+   Los cinco del carril se quedaron en los 42px de la regla de arriba, que es
+   la que este bloque repite para superarla (misma lista de selectores, más
+   abajo en la hoja).
+
+   **Los tres altos del carril son un solo botón a tres profundidades.** No es
+   un defecto de adaptación: los cinco llevan `min-height` idéntico y el
+   `span.rh-card` que los envuelve tiene `scale` 1,000 / 0,94 / 0,86, así que
+   el mismo control de 42px se pinta a 42,0, 39,4 y 36,1. Por eso NO se
+   persigue aquí que la ficha del fondo llegue a 44 reales: haría falta una
+   caja de 51px (44 / 0,86), o sea +22% en la ficha de delante, y eso es
+   rediseñar la perspectiva del carril, no ponerlo a la par. Lo que sí se
+   arregla es la disparidad real: la ficha de delante pasa a 44,0 —idéntica a
+   la del catálogo— y las dos siguientes suben a ~41,4 y ~37,8.
+
+   Comprobado que los 2px no mueven nada más: el botón no se sale del `.tile`
+   (0px por fuera, 358px de ficha, `overflow: visible`), el documento sigue en
+   320px de ancho y la geometría del carril no cambia. */
+@media (max-width: 899px) {
+  html.lando-anim [data-lando-htrack] .add-btn,
+  .vitrina-grid .tile .add-btn {
+    min-height: 44px !important;
+    padding-block: 9px !important;
+  }
+}
