@@ -4208,4 +4208,15 @@ html.lando-anim .brands-marquee {
   .store-status {
     font-size: 0.63rem !important;
   }
+
+  /* La píldora de estado de la tarjeta de contacto es el mismo caso: 8.5px
+     hasta 899 y 9.9px desde 1024. Se fijó en 8.5px cuando medía 184px de
+     ancho natural dentro de una ficha de 133px, pero ese mismo ajuste le
+     añadió `max-width: 100%`, `min-width: 0` y `white-space: normal`, así que
+     ya se pliega. Medido a 9.9px: ancho 117 en una ficha de 137 (320), 145 en
+     165 (375), 154 en 174 (899) y cero desborde, ni en la píldora ni en la
+     ficha ni en el documento. */
+  .info-item .store-status {
+    font-size: 0.62rem !important;
+  }
 }
