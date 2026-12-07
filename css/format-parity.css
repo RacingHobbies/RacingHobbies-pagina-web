@@ -1038,10 +1038,28 @@
   }
 }
 
-/* En teléfonos muy estrechos y bajos (por ejemplo 320 × 568), el control
-   flotante coincidía con la segunda acción del hero. Se conserva un objetivo
-   táctil de 44 px y se apoya en el borde inferior para liberar el CTA. */
-@media (orientation: portrait) and (max-width: 340px) and (max-height: 650px) {
+/* En teléfonos bajos, el control flotante y la segunda acción del hero se
+   pelean por el mismo rincón. Se conserva un objetivo táctil de 44 px y se
+   apoya en el borde inferior para liberar el CTA.
+
+   El ajuste existía para 320 × 568, pero el solape se da en todo el rango
+   bajo. Margen entre la fila de CTAs y el flotante, medido en Chrome sobre la
+   portada, antes y después de aplicarlo:
+
+     formato     antes   después
+     360×640      -24      +4
+     375×667      -16     +12
+     390×664      -17     +11
+     430×700       -6     +22
+     360×700       -6     +22
+
+   Por eso la condición pasa a ser sólo la altura: el solape aparece y
+   desaparece con el alto, no con el ancho. De 701 px de alto en adelante la
+   regla no entra y nada cambia, porque ahí ya había margen: +3 px a 414×736,
+   0 a 540×720, +20 a 390×844 y +66 a 768×1024.
+   Por debajo de 599 px de ancho esto únicamente se ve en la portada, porque
+   en las otras seis páginas el flotante ya está oculto (reglas de arriba). */
+@media (orientation: portrait) and (max-height: 700px) {
   .wa-float {
     right: 4px !important;
     bottom: 0 !important;
@@ -1053,6 +1071,23 @@
   .wa-float::before {
     width: 23px !important;
     height: 23px !important;
+  }
+}
+
+/* A 320 px de ancho ni el objetivo táctil mínimo entra: bajo la fila de CTAs
+   quedan 11 px (320 × 568) y 33 px (320 × 640), y 44 px no caben en ninguno
+   de los dos. La alternativa sería encoger el titular del hero, que es
+   dirección de arte. En lugar de tapar el CTA, el flotante entra con el
+   primer gesto de scroll, cuando la fila ya ha subido y deja el rincón libre.
+
+   Se apoya en la clase que el header ya conmuta a partir de 12 px de scroll
+   (js/main.js, initHeader) y en la transición de `transform` que el flotante
+   ya declara, así que no introduce ninguna propiedad animada nueva y con
+   `prefers-reduced-motion: reduce` aparece sin animación. */
+@media (orientation: portrait) and (max-width: 340px) and (max-height: 700px) {
+  body.page-home:not(:has(.site-header.scrolled)) .wa-float {
+    transform: translateY(calc(100% + 8px)) !important;
+    pointer-events: none !important;
   }
 }
 
