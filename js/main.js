@@ -3628,6 +3628,74 @@
         // bajando con el dedo o con la rueda.
         attachLateralGesture(sec, scrollTween.scrollTrigger, travelFactor);
 
+        /* --- Encaje de ficha al soltar ---------------------------------
+           El carril se recorre con `scrub`, así que a media escena el borde
+           de la pantalla cae donde toque: se leen dos medias fichas y el
+           párrafo se parte a media palabra. Es lo que se venía describiendo
+           como "se mueve un montón" —el encuadre, no el ritmo—, y por eso
+           igualar los anchos de ficha no lo resolvió del todo.
+
+           Al quedarse el scroll quieto se lleva la fila al múltiplo de paso
+           más cercano, de modo que toda parada deja UNA ficha encuadrada.
+           Tres cosas lo hacen inofensivo:
+           - no toca el gesto: sólo actúa tras SETTLE_MS sin un solo evento
+             de scroll, así que mientras el dedo o la rueda se mueven el
+             recorrido es exactamente el de antes;
+           - no cuesta nada por frame: las dos medidas se leen únicamente en
+             el momento de encajar, no en el ticker;
+           - empuja con `lenis.scrollTo`, no con `window.scrollTo`. El snap
+             de ScrollTrigger escribe el scroll nativo a espaldas de Lenis,
+             que en el siguiente `raf` tira de vuelta hacia su propio
+             destino: las dos animaciones se pelean y el carril tiembla. */
+        const SETTLE_MS = 170;
+        let settleTimer = null;
+        let settling = false;
+
+        const cardStep = () =>
+          cards.length < 2 ? 0 : Math.abs(cards[1].offsetLeft - cards[0].offsetLeft);
+
+        const settleRail = () => {
+          settleTimer = null;
+          const st = scrollTween.scrollTrigger;
+          if (REDUCED || settling || !st || !st.isActive) return;
+          const lenis = window.rhLenis;
+          // Sin Lenis no hay a quién pedirle el empujón suave, y parado
+          // significa que otra cosa manda sobre el scroll (menú, carrito o
+          // la pausa de 250 ms entre secciones): no es momento de encajar.
+          if (!lenis || lenis.isStopped) return;
+          const step = cardStep();
+          const travel = distance();
+          if (step <= 1 || travel <= 1) return;
+          const target = Math.min(travel, Math.round((st.progress * travel) / step) * step);
+          const scrollTarget = st.start + (target / travel) * (st.end - st.start);
+          const delta = scrollTarget - lenis.targetScroll;
+          // Ni un ajuste imperceptible, ni un salto mayor que media ficha:
+          // lo segundo sólo puede significar que la escena ya no mide lo que
+          // medía cuando se calculó el paso.
+          if (Math.abs(delta) < 3 || Math.abs(delta) > step * travelFactor() * 0.75) return;
+          settling = true;
+          const release = () => {
+            settling = false;
+          };
+          lenis.scrollTo(scrollTarget, {
+            duration: 0.42,
+            easing: (t) => 1 - Math.pow(1 - t, 3),
+            onComplete: release,
+          });
+          // Cerrojo de seguridad: si el destino coincide con el actual o algo
+          // bloquea el scroll a mitad, `onComplete` puede no llegar nunca.
+          window.setTimeout(release, 700);
+        };
+
+        const queueSettle = () => {
+          if (settleTimer) window.clearTimeout(settleTimer);
+          settleTimer = window.setTimeout(settleRail, SETTLE_MS);
+        };
+
+        // Lenis mueve el scroll nativo, así que el evento de siempre vale y
+        // no hace falta esperar a que su instancia exista para suscribirse.
+        window.addEventListener("scroll", queueSettle, { passive: true });
+
         // Sin parallax de la foto dentro del marco. Lo hubo, pero nunca se vio:
         // las fotos de los pasos y los valores viven en `.step-media img`, que
         // la hoja de estilos fija con `transform: none !important`. GSAP
