@@ -5672,3 +5672,77 @@ body.page-home.menu-open .site-header.header-away .logo {
      borra el minificador y no sirven para refrescar la URL. */
   --rh-parity-build: 2;
 }
+
+/* --------------------------------------------------------------------------
+   Y. El menú en apaisado ancho se queda sin suelo táctil
+   --------------------------------------------------------------------------
+   El menú desplegado en un teléfono apaisado lo gobiernan DOS reglas que no
+   cubren el mismo tramo, y entre las dos queda un hueco:
+
+     styles.css      `(max-width: 719px) and (landscape) and (max-height: 500px)`
+                     -> `.rh-nav-link { min-height: 34px }` y el panel con
+                        `padding-top: 66px` en vez de los 104px del vertical.
+     format-parity   `(landscape) and (max-height: 500px)`  (sin tope de ancho)
+                     -> sólo el cuerpo: `font-size: min(10.6vw, 7.2svh)`.
+
+   Un apaisado MÁS ancho de 719px recibe el cuerpo reducido pero no el suelo.
+   Medido en producción con el menú ABIERTO —que es la única forma de ver
+   esto, porque el panel no existe plegado—:
+
+     853x400   los 5 enlaces a 28,2px de alto   «Inicio» mide 90x28
+     800x420                      29,6px                  94x30
+     740x380                      26,8px                  85x27
+     720x500                      35,3px                 112x35
+
+   O sea por debajo del suelo de 34px que el propio autor fijó para el tramo
+   estrecho, y además con la caja al ancho del texto —el enlace es un bloque
+   dentro de un flex con `align-items: center`, así que encoge—, de modo que
+   la navegación principal queda en objetivos de 90x28. Es un descuido entre
+   dos media queries, no una decisión: nadie escribió nunca una regla para
+   este tramo.
+
+   Aquí se le da el suelo de 44px (Apple HIG y WCAG 2.5.5 AAA) centrando el
+   texto en la caja. El cuerpo, la familia, el color y el interletraje NO se
+   tocan: lo único que cambia es el alto de la caja y, con él, el aire entre
+   enlaces. Comprobado en los cuatro formatos del hueco y en tres controles:
+
+     853x400   28,2 -> 44     800x420   29,6 -> 44
+     740x380   26,8 -> 44     720x500   35,3 -> 44
+     667x375   34 -> 34  intacto    568x320  34 -> 34  intacto
+     1440x900  71,7 -> 71,7 intacto
+
+   Los glifos no se mueven ni un píxel en X en ninguno de los siete.
+
+   **Por qué 568 y 667 NO suben a 44.** El comentario de `styles.css` dice que
+   ahí «prima que el menú sea de un vistazo, sin obligar a desplazarse para
+   encontrar Contacto», y a 568x320 el panel YA se desplaza (335px de
+   contenido en 320 de pantalla). Subir los cinco enlaces a 44 añadiría 50px
+   y empeoraría justo lo que esa decisión buscaba. 34px cumple el mínimo
+   exigible —WCAG 2.5.8 AA pide 24x24— y la caja ahí mide 430px de ancho, no
+   90. Así que el suelo de 44 se reserva al tramo que no tenía ninguno.
+
+   `.rh-nav-meta` pierde su `margin-top: 2svh` en este tramo para devolver los
+   píxeles que gana el aire de los enlaces: con él, la fila de redes caía 6px
+   por debajo del pliegue a 853x400. Sin él, el texto de las tres redes queda
+   dentro de la pantalla en los cuatro formatos.
+
+   El roll-up del enlace no estorba: `.rh-nav-link > span::after` computa
+   `display: none` y `content: none` en apaisado, y el enlace computa
+   `overflow: visible`, así que agrandar la caja no desengancha la etiqueta
+   duplicada. (Medido; `getComputedStyle(...).top` devuelve el literal `100%`
+   y no sirve para comprobarlo.) El marcador de página actual
+   `.rh-nav-link[aria-current="page"]::before` va en `top: 50%`, así que sigue
+   centrado sobre el texto, y en `left: -28px` sobre una caja cuyo ancho no
+   cambia. */
+@media (max-width: 899px) and (min-width: 720px) and (orientation: landscape) and (max-height: 500px) {
+  .rh-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .rh-nav-meta {
+    margin-top: 0 !important;
+  }
+}
