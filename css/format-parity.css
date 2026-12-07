@@ -117,7 +117,10 @@
   }
 
   .page-error .hero-ctas .btn {
-    min-height: 42px !important;
+    /* 44 y no 42: medida la holgura del hero apaisado tras #43/#45 sobran
+       de 22 a 94px y los botones van en UNA fila, así que los 2px caben.
+       La razón vieja («a 46 se salían») se midió antes de aquel arreglo. */
+    min-height: 44px !important;
     padding-inline: 16px !important;
   }
 
@@ -840,7 +843,10 @@
   .page-home .home-location .map-card .map-cta {
     left: 14px !important;
     bottom: 12px !important;
-    min-height: 42px !important;
+    /* 44 y no 42: medida la holgura del hero apaisado tras #43/#45 sobran
+       de 22 a 94px y los botones van en UNA fila, así que los 2px caben.
+       La razón vieja («a 46 se salían») se midió antes de aquel arreglo. */
+    min-height: 44px !important;
     padding-inline: 16px !important;
     font-size: 0.62rem !important;
   }
@@ -875,7 +881,10 @@
   }
 
   .page-home .hero .hero-ctas .btn {
-    min-height: 42px !important;
+    /* 44 y no 42: medida la holgura del hero apaisado tras #43/#45 sobran
+       de 22 a 94px y los botones van en UNA fila, así que los 2px caben.
+       La razón vieja («a 46 se salían») se midió antes de aquel arreglo. */
+    min-height: 44px !important;
   }
 
   /* Los últimos 14px de ubicación a 667x375. */
@@ -912,7 +921,10 @@
 
   /* Por debajo de 600 los botones seguían a 46px y eran los que se salían. */
   .page-home .hero .hero-ctas .btn {
-    min-height: 42px !important;
+    /* 44 y no 42: medida la holgura del hero apaisado tras #43/#45 sobran
+       de 22 a 94px y los botones van en UNA fila, así que los 2px caben.
+       La razón vieja («a 46 se salían») se midió antes de aquel arreglo. */
+    min-height: 44px !important;
   }
 }
 
