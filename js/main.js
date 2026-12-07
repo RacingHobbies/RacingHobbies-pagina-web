@@ -4484,6 +4484,122 @@
     unobserveReveals,
   };
 
+  /* El acceso fijo de WhatsApp no puede sentarse encima de un CTA.
+     Esa regla ya estaba escrita en `format-parity.css` de tres maneras
+     distintas —oculto en seis de las siete páginas, encogido a 44px en
+     vertical de pantalla baja, y apartado en la portada hasta el primer
+     scroll por debajo de 340px—, pero todas eran aproximaciones por formato:
+     adivinaban dónde caería el choque en lugar de mirarlo.
+
+     Medido con la sección del producto protagonista en reposo (está fijada al
+     viewport, así que esa es la postura en la que se lee, no un instante del
+     scroll), el flotante caía encima del botón «Ver ficha» 22px a 568 de alto
+     y 10px a 375x568, y eso era así desde antes de tocar nada.
+
+     Aquí se mira de verdad: el `rootMargin` encoge la raíz del observador
+     hasta dejarla del tamaño exacto del flotante, así que una fila de CTAs
+     "interseca" sólo cuando de verdad se le echa encima. Mientras eso pasa,
+     el flotante se aparta con el mismo `transform` que ya usaba la regla de
+     los 340px —no una propiedad nueva—, así que `prefers-reduced-motion`
+     sigue recortando la transición igual que antes.
+
+     La caja del flotante se calcula desde `right`/`bottom`/tamaño y NO desde
+     `getBoundingClientRect()`, porque cuando está apartado su rect ya lleva
+     el `transform` dentro y mediría el sitio equivocado. */
+  function initFlotanteSinTaparCTA() {
+    const flotante = document.querySelector(".wa-float");
+    const filas = Array.prototype.slice.call(
+      document.querySelectorAll(".hero-ctas")
+    );
+    if (!flotante || !filas.length || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    const enTelefono = () =>
+      window.matchMedia("(max-width: 899px) and (orientation: portrait)")
+        .matches;
+
+    const tocando = new Set();
+    let observador = null;
+    let puesto = false;
+
+    // Sólo se escribe la clase cuando cambia de verdad: `classList.toggle`
+    // reescribe el atributo aunque el resultado sea el mismo, y en esta casa
+    // eso ya costó una tormenta de `ScrollTrigger.refresh` con un
+    // MutationObserver escuchando.
+    const pintar = () => {
+      const toca = tocando.size > 0;
+      if (toca === puesto) return;
+      puesto = toca;
+      document.body.classList.toggle("rh-cta-bajo-flotante", toca);
+    };
+
+    // Caja en reposo del flotante, a prueba de `transform`.
+    const cajaFlotante = () => {
+      const cs = getComputedStyle(flotante);
+      const an = flotante.offsetWidth;
+      const al = flotante.offsetHeight;
+      const der = parseFloat(cs.right);
+      const aba = parseFloat(cs.bottom);
+      if (!an || !al || !isFinite(der) || !isFinite(aba)) {
+        const r = flotante.getBoundingClientRect();
+        return { arriba: r.top, dcha: r.right, abajo: r.bottom, izda: r.left };
+      }
+      const dcha = window.innerWidth - der;
+      const abajo = window.innerHeight - aba;
+      return { arriba: abajo - al, dcha, abajo, izda: dcha - an };
+    };
+
+    const rearmar = () => {
+      if (observador) {
+        observador.disconnect();
+        observador = null;
+      }
+      tocando.clear();
+      pintar();
+      if (!enTelefono()) return;
+
+      const c = cajaFlotante();
+      const margen = [
+        -Math.max(0, Math.round(c.arriba)),
+        -Math.max(0, Math.round(window.innerWidth - c.dcha)),
+        -Math.max(0, Math.round(window.innerHeight - c.abajo)),
+        -Math.max(0, Math.round(c.izda)),
+      ]
+        .map((n) => n + "px")
+        .join(" ");
+
+      observador = new IntersectionObserver(
+        (entradas) => {
+          for (const e of entradas) {
+            if (e.isIntersecting) {
+              tocando.add(e.target);
+            } else {
+              tocando.delete(e.target);
+            }
+          }
+          pintar();
+        },
+        { rootMargin: margen, threshold: 0 }
+      );
+      filas.forEach((f) => observador.observe(f));
+    };
+
+    rearmar();
+
+    // El flotante cambia de tamaño y de esquina con el formato, así que la
+    // raíz hay que recalcularla. Un solo temporizador, sin trabajo por scroll.
+    let reloj = 0;
+    const volverAArmar = () => {
+      clearTimeout(reloj);
+      reloj = setTimeout(rearmar, 180);
+    };
+    window.addEventListener("resize", volverAArmar, { passive: true });
+    window.addEventListener("orientationchange", volverAArmar, {
+      passive: true,
+    });
+  }
+
   /* ---------- Init ---------- */
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -4500,6 +4616,7 @@
     initMapConsent();
     initRacingAtmosphere();
     renderFeatured();
+    initFlotanteSinTaparCTA();
     renderCartUI(false);
     initStatement();
     initStagger();
