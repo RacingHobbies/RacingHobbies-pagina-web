@@ -42,13 +42,51 @@ https://:version.:project.pages.dev/*
 /assets/favicon.svg
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
-# PRUEBA: `no-transform` le pide a Cloudflare que no reescriba el HTML. Se
-# aplica sólo a la portada a propósito; /catalogo queda como control.
+# --- `no-transform`: el HTML sale de aquí tal y como se audita -------------
+# Cloudflare inyectaba en el borde el beacon de Web Analytics
+# (static.cloudflareinsights.com) en cada página servida por el dominio. No
+# está en este repositorio —`curl` sin agente de navegador no lo ve— y la CSP
+# del propio sitio lo bloqueaba, así que cada carga dejaba dos violaciones en
+# consola y el script nunca llegaba a ejecutarse.
+#
+# `no-transform` (RFC 9111) le pide a cualquier intermediario que no reescriba
+# el cuerpo de la respuesta, y Cloudflare lo respeta. Medido el 2026-12-07 con
+# un experimento controlado: con la directiva sólo en la portada, `/` salía sin
+# beacon y `/catalogo` seguía con él. Las dos vías alternativas eran peores:
+# apagarlo en el panel es un ajuste de cuenta fuera del repositorio, y permitir
+# el dominio en la CSP lo haría ejecutarse saltándose el banner de
+# consentimiento, en contra de la política de privacidad que publica el sitio.
+#
+# Encaja además con el resto de la postura del sitio: con SRI en todos los
+# recursos y una CSP estricta, que nadie reescriba el HTML por el camino es
+# justo lo que se quiere. No afecta a la compresión ni a la caché: sólo se
+# añade la directiva a los valores que ya había.
+#
+# Las rutas limpias se listan una a una a propósito: `/*` tocaría también los
+# estáticos y les pisaría su caché larga.
 /
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
+/catalogo
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/servicio-tecnico
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/nosotros
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/contacto
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/garantia
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/privacidad
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
 /*.html
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /js/*
   Cache-Control: public, max-age=3600, must-revalidate
