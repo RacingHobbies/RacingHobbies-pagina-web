@@ -5173,3 +5173,42 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
     height: auto !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   V133 · LA PORTADA ENTRA EN LA REGLA DEL LOGOTIPO QUE SE APARTA
+
+   La regla 8 de más arriba aparta el logotipo mientras se baja, y #27 dejó la
+   portada fuera dando por hecho que «allí debajo hay fotografía a sangre y no
+   tapa ningún texto». Medido con cada escena asentada, no es así: el logotipo
+   y el carrito se posan sobre
+
+     .ln-manifesto    «Racing Hobbies» 117x11px y «Quito — Ecuador» 56x11px,
+                      TAPADOS ENTEROS, y en los seis formatos probados —1440
+                      y 1024 incluidos, no es cosa del teléfono
+     .feature-hero    el kicker «La bestia de la casa»
+     .brands-strip    «Marcas originales que trabajamos»
+     .home-location   el kicker «Visítanos», 66x12px
+
+   (Se descartó por el camino lo que sí es filigrana: «T-MAXX» a 217px va en
+   `rgba(245,247,255,0.055)` y está para que el logotipo pase por encima.)
+
+   Como las escenas de la portada van ancladas a 100svh, ese texto no pasa por
+   debajo del logotipo: se queda ahí mientras dure la escena. De ahí que entre
+   por el mismo aro que el resto del sitio.
+
+   Mismo mecanismo, misma transición, ninguna animación nueva: sólo se le
+   quita la excepción. El umbral de 180px del manejador deja intacta la
+   composición del hero, que es donde el logotipo sí forma parte de la escena.
+   ═══════════════════════════════════════════════════════════════════════════ */
+body.page-home .site-header.header-away .logo {
+  transform: translate3d(0, calc(-100% - 24px), 0) !important;
+  pointer-events: none;
+}
+
+/* Con el menú abierto vuelve a su sitio: ahí es el ancla de la navegación y
+   no hay texto debajo que pueda tapar. La regla equivalente de arriba lleva
+   `body.menu-open`, que en la portada convive con `.page-home`. */
+body.page-home.menu-open .site-header.header-away .logo {
+  transform: none !important;
+  pointer-events: auto;
+}
