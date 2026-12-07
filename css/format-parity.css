@@ -5598,3 +5598,36 @@ body.page-home.menu-open .site-header.header-away .logo {
     padding-block: 9px !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   V139 · LAS INSIGNIAS DEL CATÁLOGO SE VEN
+
+   «TOP VENTAS», «NUEVO» y «OFERTA» —las ocho `span.prod-tag` del catálogo—
+   estaban pintadas DEBAJO de la foto del producto. No se veían en ningún
+   tamaño: medido a 360x480 y a 1440x900, las seis insignias en pantalla
+   daban 0% de superficie propia, y contando píxeles en el rectángulo donde
+   va la insignia salían 0 verdes de 2208.
+
+   La causa es el orden de pintado. Dentro de `article.prod-card` los tres
+   hijos están posicionados y ninguno declara `z-index`:
+
+     span.prod-tag      position: absolute   z-index: auto   <- primero
+     button.prod-media  position: relative   z-index: auto
+     div.prod-body      position: relative   z-index: auto
+
+   Con `z-index: auto` los tres pintan en el mismo paso y gana el último del
+   DOM, así que `.prod-media` tapa la insignia entera. `.prod-media` recibe
+   su `position: relative` en `styles.css` («contiene el .prod-tag absoluto»),
+   que es justo lo que la mete en ese paso.
+
+   No se toca el posicionado de nadie: basta con sacar la insignia del
+   empate. Medido después, mismas posiciones: 100% de superficie propia y
+   1739 píxeles verdes de 2208 (el resto es el texto negro encima).
+
+   Las que siguen saliendo tapadas a 1440x900 están debajo de la BARRA DE
+   FILTROS pegada (`input`, `select.sort-select`), que es una capa legítima
+   sobre la rejilla y se despeja al seguir bajando. No es este defecto.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.prod-card .prod-tag {
+  z-index: 2;
+}
