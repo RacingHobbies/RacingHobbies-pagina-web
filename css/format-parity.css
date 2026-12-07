@@ -3991,6 +3991,152 @@ html.lando-anim .editorial-garage .collage-item:focus-visible {
   }
 }
 
+/* ==========================================================================
+   V128 — SOLAPES Y REMATES DE BORDE
+
+   Este bloque NO es paridad de formatos: son correcciones de defectos que se
+   dan en TODAS las anchuras. Vive aquí porque esta hoja carga la última en las
+   ocho páginas y así el arreglo no depende de en qué capa de `styles.css`
+   cayera el valor que lo provoca. Cada regla explica qué medida la motiva.
+   ========================================================================== */
+
+/* --- 1. El código de producto no puede pesar más que su nombre ------------
+   `.prod-sku` llevaba 0.72rem fijos mientras la categoría y el nombre sí
+   bajan por formato. A 768px el resultado era un código de 11,5px sobre un
+   nombre de 10px: la referencia interna gritaba más que el producto. Se le
+   pone la misma escala que a `.prod-cat`, que es la línea con la que forma
+   pareja. (El solape vertical entre ambas se corrigió en su origen, quitando
+   el margen negativo de `.prod-sku` en `styles.css`.) */
+@media (max-width: 899px) {
+  .prod-grid .prod-sku {
+    font-size: 8px !important;
+    letter-spacing: 0.06em !important;
+  }
+}
+
+@media (max-width: 599px) {
+  .prod-grid .prod-sku {
+    font-size: 9px !important;
+  }
+}
+
+/* --- 2. El número de ficha y la etiqueta no comparten esquina -------------
+   `.rh-card-num` —el ordinal que el JS inyecta en cada ficha de carril— se
+   coloca arriba a la izquierda, y `.tile-tag` ("Top ventas") también: 12px y
+   14px del mismo borde. Medido, se pisaban el 82% a 390px, el 53% a 768px y
+   el 68% a 1440px, con la píldora sólida encima del ordinal. La etiqueta pasa
+   al lado contrario: el número manda en una esquina y la etiqueta en la otra.
+   Sólo dentro de los carriles, que es donde existe el ordinal. */
+html.lando-anim [data-lando-htrack] .tile-tag {
+  right: 12px !important;
+  left: auto !important;
+}
+
+/* --- 3. Las fichas se desvanecen en el borde, no se cortan a cuchillo -----
+   Un carril avanza con `transform`, así que a media escena el recorte cae
+   donde toque: en Servicio Técnico la ficha 04 partía su párrafo a media
+   palabra contra el filo de la pantalla. El velo se pone en la SECCIÓN, que
+   es quien recorta (`overflow-x: hidden`) y no se mueve; puesto en la fila lo
+   arrastraría el propio desplazamiento y no serviría de nada.
+
+   El ancho del velo acompaña al margen del contenedor, así que nunca alcanza
+   la columna del titular: 15px a 390, donde el texto arranca en 14.
+
+   Va sólo hasta 899px, y no por formato sino por coste medido: una máscara
+   sobre una sección fijada del tamaño de la pantalla obliga a componer esa
+   capa en cada fotograma. A/B dentro de la misma carga, tres rondas de 632
+   fotogramas a 1440: 302/322/281 fotogramas por encima de 33ms con velo
+   contra 265/263/242 sin él, un 15% más de tirones. En escritorio tampoco
+   hacía falta: la fila vive en un contenedor centrado con 60px de margen, así
+   que el corte cae lejos del texto. En el teléfono, donde la ficha sí llega
+   al filo y partía el párrafo a media palabra, el scroll se mantiene en 60fps
+   clavados (16,67ms de media, cero fotogramas largos). */
+@media (max-width: 899px) {
+html.lando-anim [data-lando-horizontal].rh-rail-built {
+  --rh-rail-fade: clamp(14px, 4vw, 30px);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 var(--rh-rail-fade),
+    #000 calc(100% - var(--rh-rail-fade)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 var(--rh-rail-fade),
+    #000 calc(100% - var(--rh-rail-fade)),
+    transparent 100%
+  );
+}
+}
+
+/* --- 4. Lo mismo para la marquesina de marcas -----------------------------
+   `.brands-marquee` es una fila continua movida por JS dentro de un
+   `overflow: hidden`: el primer logotipo aparecía siempre partido por la
+   mitad contra el borde del contenedor. El velo va en la marquesina, que es
+   la que recorta y no se mueve. */
+html.lando-anim .brands-marquee {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 clamp(24px, 6vw, 96px),
+    #000 calc(100% - clamp(24px, 6vw, 96px)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 clamp(24px, 6vw, 96px),
+    #000 calc(100% - clamp(24px, 6vw, 96px)),
+    transparent 100%
+  );
+}
+
+/* En el teléfono apaisado la marquesina deja de correr y se reparte en una
+   rejilla de seis marcas completas: ahí el velo sólo apagaría la primera y la
+   última sin ningún borde que suavizar. */
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 500px) {
+  html.lando-anim .page-home .brands-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* --- 5. El pie medía 774px para 412px de contenido ------------------------
+   Tres valores se sumaban sin saber unos de otros: `min-height: 86svh`,
+   `padding-top: clamp(110px, 13vw, 180px)` y otro `padding-top: 8vw` en
+   `.footer-grid`. A 1440 eso dejaba 295px de negro vacío entre la última
+   sección y el filete del pie, y el alto mínimo impedía que el pie encogiera
+   aunque se recortara el relleno. Por debajo de 600px ya estaba resuelto
+   (bloque de arriba); esto cubre tableta y escritorio. */
+@media (min-width: 600px) {
+  html .site-footer {
+    min-height: 0 !important;
+    padding-top: clamp(84px, 9vw, 128px) !important;
+  }
+
+  html .site-footer .footer-grid {
+    padding-top: clamp(46px, 4.4vw, 64px) !important;
+  }
+}
+
+/* --- 6. Por qué NO hay velo bajo la cabecera (probado y descartado) ------
+   `.site-header` mide 0 de alto y una capa anterior apaga sus dos
+   pseudoelementos, así que el fondo y el filete verde del estado `.scrolled`
+   no se pintan nunca: el logotipo y los botones flotan solos en
+   `position: fixed`. En garantía o privacidad el logotipo se come las
+   primeras letras del titular que pasa por debajo.
+
+   Se probó aquí un velo oscuro (gradiente en `::after`, sin ningún `z-index`
+   negativo, para no repetir el tinte verde que documenta «SIN VELO BAJO LA
+   CABECERA»). Montado y mirado: no arregla nada. El fondo de esas páginas ya
+   es casi negro, así que oscurecer la franja no devuelve el titular —que
+   sigue debajo del logotipo, tapado— y de paso apaga sus primeras letras.
+   Lo que estorba es la oclusión, no el contraste, y eso sólo lo resolvería
+   una barra sólida, que es justo lo que este diseño no quiere.
+   Queda escrito para que nadie lo vuelva a intentar por tercera vez. */
+
 /* --------------------------------------------------------------------------
    H. Etiquetas que se encogían en el teléfono
    Ocho elementos renderizaban MÁS PEQUEÑOS en el móvil que en el escritorio,

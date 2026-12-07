@@ -3008,7 +3008,12 @@ section {
 }
 
 .prod-sku {
-  margin: -0.45rem 0 0;
+  /* El -0.45rem se escribió cuando `.prod-body` todavía no era una columna
+     flex con `gap`. Hoy resta 7,2px por encima de un hueco de 3-7px y la
+     línea del código se monta sobre la de la categoría: medido con
+     getBoundingClientRect, 5px de solape a 768, 3px a 390 y 1px a 1440. El
+     hueco de la columna ya separa las dos líneas. */
+  margin: 0;
   color: var(--muted);
   font-size: 0.72rem;
   font-weight: 700;
