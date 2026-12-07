@@ -118,6 +118,14 @@ export function buildRelease(root, options = {}) {
     }, null, 2) + '\n', { flag: 'wx', mode: 0o644 });
     checkDestination();
     if (exists(destination)) {
+      // Conservar solo el respaldo del build anterior. Antes quedaba uno por
+      // cada publicacion y el arbol acumulaba miles de ficheros que el
+      // servicio de sincronizacion volvia a subir en cada build.
+      const backupPrefix = '.' + workPrefix + '-backup-';
+      for (const entry of fs.readdirSync(root)) {
+        if (!entry.startsWith(backupPrefix) || entry === backupPrefix) continue;
+        fs.rmSync(path.join(root, entry), { recursive: true, force: true });
+      }
       const backupDir = fs.mkdtempSync(path.join(root, '.' + workPrefix + '-backup-'));
       backup = path.join(backupDir, 'previous');
       fs.renameSync(destination, backup);
