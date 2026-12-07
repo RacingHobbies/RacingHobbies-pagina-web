@@ -1791,6 +1791,23 @@
       let lastScrolled = null;
       let lastBackTop = null;
       let lastProgressStr = null;
+      /* En las páginas de texto la cabecera mide 0 y no tiene barra: el
+         logotipo flota en `fixed` sobre el contenido y se come las primeras
+         letras de cada titular que le pasa por debajo —"GARANTÍA DEL
+         FABRICANTE" se leía "TÍA DEL FABRICANTE"—. Oscurecer esa franja no
+         sirve de nada, porque el problema es oclusión y no contraste; lo que
+         funciona es apartarlo mientras se baja y devolverlo al primer gesto
+         hacia arriba, que es donde el usuario va a buscarlo.
+
+         En portada no se aplica: allí debajo hay fotografía a sangre, el
+         logotipo forma parte de la escena y no tapa ningún texto. */
+      const isHome = document.body.classList.contains("page-home");
+      // Por debajo de este umbral el gesto es temblor, no intención.
+      const AWAY_HYSTERESIS = 8;
+      // Y por encima de esta altura ya se está leyendo, no mirando la cabecera.
+      const AWAY_FROM = 180;
+      let lastAwayScroll = 0;
+      let lastAway = false;
       const onScroll = () => {
         if (headerFrame) return;
         headerFrame = requestAnimationFrame(() => {
@@ -1807,6 +1824,26 @@
               lastBackTop = isBackTop;
             }
           }
+          if (!isHome) {
+            if (sy <= AWAY_FROM) {
+              if (lastAway) {
+                header.classList.remove("header-away");
+                lastAway = false;
+              }
+              lastAwayScroll = sy;
+            } else {
+              const delta = sy - lastAwayScroll;
+              if (Math.abs(delta) > AWAY_HYSTERESIS) {
+                const away = delta > 0;
+                if (away !== lastAway) {
+                  header.classList.toggle("header-away", away);
+                  lastAway = away;
+                }
+                lastAwayScroll = sy;
+              }
+            }
+          }
+
           const max = scrollRange();
           const progress = max > 0 ? Math.min(1, sy / max) : 0;
           const progressStr = progress.toFixed(4);
