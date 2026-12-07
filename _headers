@@ -25,6 +25,7 @@ https://:version.:project.pages.dev/*
   X-Download-Options: noopen
   X-Permitted-Cross-Domain-Policies: none
   X-Frame-Options: DENY
+  Cache-Control: no-store, no-transform
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
@@ -83,6 +84,9 @@ https://:version.:project.pages.dev/*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /privacidad
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/404
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /*.html
