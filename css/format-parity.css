@@ -5119,3 +5119,96 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
     font-size: 0.7rem !important;
   }
 }
+/* ═══════════════════════════════════════════════════════════════════════════
+   V132 · PORTADA EN APAISADO BAJO: LAS ESCENAS DEJAN DE RECORTAR SU CONTENIDO
+
+   Medido a 568x320 sobre la portada publicada: `.home-location` encierra 670px
+   de contenido en una caja de 320px con `overflow: hidden`, y el resultado es
+   que no se ve ni se alcanza
+
+     · el titular «Encuéntranos en la pista»  →  90px POR ENCIMA del borde
+     · el botón «Cargar mapa»                 →  152px por debajo
+     · el botón «Cómo llegar»                 →  196px por debajo
+
+   La sección no desplaza: recorta. Quien abra la tienda con el teléfono en
+   horizontal se queda sin el mapa y sin la ruta hasta el local. Lo mismo le
+   ocurre a `.community-section`, que pierde el titular y los tres botones
+   sociales (13px a 375px de alto).
+
+   Se arregla dejándolas crecer. Es seguro porque NINGUNA de las dos está
+   fijada por ScrollTrigger: a 568x320 ambas siguen en `position: relative`
+   durante todo el recorrido (sólo se fijan los carriles `.home-showcase` y
+   `.editorial-garage`, que esta regla no toca).
+
+   `min-height` en lugar de `height` conserva la escena a pantalla completa:
+   mientras el contenido quepa, la regla es la identidad y no cambia ni un
+   píxel. Sólo crece la sección que, si no, cortaría.
+   Sobre la especificidad: quien impone el recorte es
+
+     html.rh-mobile-motion .page-home .home-location   →  (0,3,1)
+
+   dentro de `@media (width <= 899px) and (orientation: landscape) and
+   (height <= 500px)`. Ir por detrás en el archivo no basta contra un
+   `!important` de más peso, así que el selector de abajo repite la clase de
+   movimiento y añade el tipo `section` para quedar en (0,3,2). Se mantiene
+   además la variante sin `.rh-mobile-motion`, para cuando esa clase no está
+   puesta (movimiento reducido), donde la rival es sólo (0,2,0).
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (orientation: landscape) and (max-height: 500px) {
+  html .page-home section.home-location,
+  html .page-home section.community-section,
+  html.rh-mobile-motion .page-home section.home-location,
+  html.rh-mobile-motion .page-home section.community-section {
+    height: auto !important;
+    min-height: 100svh !important;
+    max-height: none !important;
+  }
+
+  /* El telón `.race-art` lleva alto fijo de una pantalla. Sin esto, la franja
+     que la sección gana se quedaría sin fondo y se vería la costura. */
+  html .page-home section.home-location > .race-art,
+  html .page-home section.community-section > .race-art,
+  html.rh-mobile-motion .page-home section.home-location > .race-art,
+  html.rh-mobile-motion .page-home section.community-section > .race-art {
+    height: auto !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   V133 · LA PORTADA ENTRA EN LA REGLA DEL LOGOTIPO QUE SE APARTA
+
+   La regla 8 de más arriba aparta el logotipo mientras se baja, y #27 dejó la
+   portada fuera dando por hecho que «allí debajo hay fotografía a sangre y no
+   tapa ningún texto». Medido con cada escena asentada, no es así: el logotipo
+   y el carrito se posan sobre
+
+     .ln-manifesto    «Racing Hobbies» 117x11px y «Quito — Ecuador» 56x11px,
+                      TAPADOS ENTEROS, y en los seis formatos probados —1440
+                      y 1024 incluidos, no es cosa del teléfono
+     .feature-hero    el kicker «La bestia de la casa»
+     .brands-strip    «Marcas originales que trabajamos»
+     .home-location   el kicker «Visítanos», 66x12px
+
+   (Se descartó por el camino lo que sí es filigrana: «T-MAXX» a 217px va en
+   `rgba(245,247,255,0.055)` y está para que el logotipo pase por encima.)
+
+   Como las escenas de la portada van ancladas a 100svh, ese texto no pasa por
+   debajo del logotipo: se queda ahí mientras dure la escena. De ahí que entre
+   por el mismo aro que el resto del sitio.
+
+   Mismo mecanismo, misma transición, ninguna animación nueva: sólo se le
+   quita la excepción. El umbral de 180px del manejador deja intacta la
+   composición del hero, que es donde el logotipo sí forma parte de la escena.
+   ═══════════════════════════════════════════════════════════════════════════ */
+body.page-home .site-header.header-away .logo {
+  transform: translate3d(0, calc(-100% - 24px), 0) !important;
+  pointer-events: none;
+}
+
+/* Con el menú abierto vuelve a su sitio: ahí es el ancla de la navegación y
+   no hay texto debajo que pueda tapar. La regla equivalente de arriba lleva
+   `body.menu-open`, que en la portada convive con `.page-home`. */
+body.page-home.menu-open .site-header.header-away .logo {
+  transform: none !important;
+  pointer-events: auto;
+}

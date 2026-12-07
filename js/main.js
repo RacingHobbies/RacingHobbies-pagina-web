@@ -1799,9 +1799,21 @@
          funciona es apartarlo mientras se baja y devolverlo al primer gesto
          hacia arriba, que es donde el usuario va a buscarlo.
 
-         En portada no se aplica: allí debajo hay fotografía a sangre, el
-         logotipo forma parte de la escena y no tapa ningún texto. */
-      const isHome = document.body.classList.contains("page-home");
+         #27 dejó la portada fuera dando por hecho que "allí debajo hay
+         fotografía a sangre y no tapa ningún texto". Medido, no es así: con
+         cada escena asentada el logotipo y el carrito se posan sobre
+
+           .ln-manifesto    "Racing Hobbies" 117x11px y "Quito - Ecuador"
+                            56x11px, TAPADOS ENTEROS, y en los seis formatos
+                            probados, 1440 y 1024 incluidos
+           .feature-hero    el kicker "La bestia de la casa"
+           .brands-strip    "Marcas originales que trabajamos"
+           .home-location   el kicker "Visitanos", 66x12px
+
+         Como las escenas van ancladas a 100svh, el texto no pasa por debajo:
+         se queda ahí. Así que la portada entra por el mismo aro que el resto
+         del sitio. El umbral de 180px deja intacta la composición del hero,
+         que es donde el logotipo sí forma parte de la escena. */
       // Por debajo de este umbral el gesto es temblor, no intención.
       const AWAY_HYSTERESIS = 8;
       // Y por encima de esta altura ya se está leyendo, no mirando la cabecera.
@@ -1824,23 +1836,21 @@
               lastBackTop = isBackTop;
             }
           }
-          if (!isHome) {
-            if (sy <= AWAY_FROM) {
-              if (lastAway) {
-                header.classList.remove("header-away");
-                lastAway = false;
+          if (sy <= AWAY_FROM) {
+            if (lastAway) {
+              header.classList.remove("header-away");
+              lastAway = false;
+            }
+            lastAwayScroll = sy;
+          } else {
+            const delta = sy - lastAwayScroll;
+            if (Math.abs(delta) > AWAY_HYSTERESIS) {
+              const away = delta > 0;
+              if (away !== lastAway) {
+                header.classList.toggle("header-away", away);
+                lastAway = away;
               }
               lastAwayScroll = sy;
-            } else {
-              const delta = sy - lastAwayScroll;
-              if (Math.abs(delta) > AWAY_HYSTERESIS) {
-                const away = delta > 0;
-                if (away !== lastAway) {
-                  header.classList.toggle("header-away", away);
-                  lastAway = away;
-                }
-                lastAwayScroll = sy;
-              }
             }
           }
 
