@@ -4635,7 +4635,18 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
    demuestra que por debajo de 800px el flotante de WhatsApp cae encima del
    botón apilado.
    -------------------------------------------------------------------------- */
-@media (max-width: 419px) and (min-height: 800px) {
+@media (max-width: 349px) and (min-height: 667px) {
+  .page-home .feature-hero .hero-ctas {
+    flex-wrap: wrap !important;
+  }
+
+  .page-home .feature-hero .hero-ctas .btn {
+    flex: 1 1 100% !important;
+    font-size: 0.76rem !important;
+  }
+}
+
+@media (min-width: 350px) and (max-width: 419px) and (min-height: 620px) {
   .page-home .feature-hero .hero-ctas {
     flex-wrap: wrap !important;
   }
@@ -4700,7 +4711,7 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
    `body.rh-rail-active` con los carriles—, y eso es JavaScript y un cambio de
    comportamiento en la portada, no un ajuste de formato.
    -------------------------------------------------------------------------- */
-@media (orientation: portrait) and (max-width: 349px) and (min-height: 800px) {
+@media (orientation: portrait) and (max-width: 349px) and (min-height: 667px) {
   body.page-home .wa-float {
     right: 4px !important;
     bottom: 0 !important;
@@ -4712,5 +4723,48 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
   body.page-home .wa-float::before {
     width: 23px !important;
     height: 23px !important;
+  }
+}
+/* --------------------------------------------------------------------------
+   P. El flotante se aparta cuando de verdad cae sobre un CTA
+   --------------------------------------------------------------------------
+   Esta hoja ya decía tres veces que el acceso fijo de WhatsApp no puede tapar
+   un CTA: oculto en seis de las siete páginas, encogido a 44px en vertical de
+   pantalla baja, y apartado en la portada hasta el primer scroll por debajo
+   de 340px. Las tres son aproximaciones por formato: adivinan dónde caerá el
+   choque. Medido, no lo adivinaban bien —la sección del producto protagonista
+   está FIJADA al viewport, así que su postura en reposo es la que se lee:
+
+     formato      flotante sobre «Ver ficha», antes de nada de esto
+      320x568      22px encima
+      375x568      10px encima
+      414x568      11px encima
+
+   `initFlotanteSinTaparCTA` (js/main.js) lo mira de verdad: encoge la raíz de
+   un IntersectionObserver hasta el tamaño exacto del flotante, de modo que una
+   fila de CTAs "interseca" sólo cuando se le echa encima, y entonces marca
+   `body.rh-cta-bajo-flotante`. Sin trabajo por scroll: el observador avisa.
+
+   El apartado usa el MISMO `transform` que ya usaba la regla de los 340px, así
+   que no hay ninguna propiedad animada nueva y `prefers-reduced-motion` sigue
+   recortando la transición igual.
+
+   Con el rincón ya resuelto, el apilado del bloque N deja de depender de él y
+   pasa a depender sólo de si cabe: medido forzándolo, la sección desborda por
+   debajo de 667px de alto a 320px de ancho y por debajo de 620px de 350px en
+   adelante. Ésos son los dos cortes nuevos, y son geometría, no el flotante.
+
+     alto   desborde de la sección con el CTA apilado
+            320    375    414
+      568    24     11     12
+      600    14      1      2
+      620     7      0      0
+      640     1      0      0
+      667     0      0      0
+   -------------------------------------------------------------------------- */
+@media (orientation: portrait) and (max-width: 899px) {
+  body.rh-cta-bajo-flotante .wa-float {
+    transform: translateY(calc(100% + 8px)) !important;
+    pointer-events: none !important;
   }
 }
