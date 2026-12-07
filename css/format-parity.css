@@ -4291,3 +4291,34 @@ body.menu-open .site-header.header-away .logo {
     line-height: 1.18 !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   I. La imagen de la ficha salía descentrada en escritorio
+   `.prod-media` lleva `width: 100%` (styles.css:2949) y ADEMÁS
+   `margin: 7px 7px 0 !important` (styles.css:13032). Su caja mide entonces el
+   ancho completo del contenido MÁS los 14px de márgenes: se sale por la
+   derecha y la ficha, que recorta, se come esos 14px — con ellos la esquina
+   redondeada de `3px 18px 3px 18px`.
+
+   Medido en Chrome sobre el catálogo:
+
+     ancho   margen izq / der   recorta la ficha
+      375        7 / 7                0      <- el teléfono ya está bien
+      768        6 / 6                0
+      899        6 / 6                0
+     1024        8 / -6              14
+     1280        8 / -6              14
+     1440        8 / -6              14
+     1920        8 / -6              14
+
+   El teléfono no lo sufre porque sus capas ya le ponen `width: auto`. Se hace
+   lo mismo de 900 en adelante y los márgenes pasan a 8/8 con recorte 0 en los
+   cuatro anchos: la imagen queda centrada en su ficha y la esquina redondeada
+   vuelve a verse entera. No afecta al carril de la portada, que usa
+   `.rh-hcard .rh-card > .prod-media` y tiene su propio `width`.
+   -------------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .prod-grid .prod-media {
+    width: auto !important;
+  }
+}
