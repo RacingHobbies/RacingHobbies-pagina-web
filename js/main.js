@@ -4508,8 +4508,18 @@
      el `transform` dentro y mediría el sitio equivocado. */
   function initFlotanteSinTaparCTA() {
     const flotante = document.querySelector(".wa-float");
+    // `.hero-ctas` son las dos filas de los heroes; `.map-cta` es el «Cómo
+    // llegar» de la tarjeta de ubicación, que también es un CTA a pantalla
+    // completa y al que el flotante se subía encima. Medido en reposo:
+    //
+    //   320x640  34px encima      375x667  17px encima
+    //   320x667  23px encima      414x736  22px encima
+    //   320x700   7px encima      360x640  28px encima
+    //
+    // En cuatro de esos seis, un toque en la esquina del botón se lo llevaba
+    // el flotante en vez del botón.
     const filas = Array.prototype.slice.call(
-      document.querySelectorAll(".hero-ctas")
+      document.querySelectorAll(".hero-ctas, .map-card .map-cta")
     );
     if (!flotante || !filas.length || !("IntersectionObserver" in window)) {
       return;
