@@ -5019,3 +5019,67 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
     font-size: 0.72rem !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   T. Objetivos táctiles por debajo del mínimo
+   --------------------------------------------------------------------------
+   Barrido de todos los controles a 320px en las 8 páginas: ocho quedaban por
+   debajo de 44x44. Dos de ellos ni siquiera llegaban a los 24px de alto que
+   pide el mínimo de la WCAG 2.5.8:
+
+     tamaño      control                              dónde
+     128x13   a dentro de h3.tile-name            portada, nombre del modelo
+     262x19   a de .consent-banner-actions        aviso de cookies, «Privacidad»
+     205x38   button.catalog-share                catálogo, «Compartir selección»
+     262x42   .consent-banner .btn                aviso de cookies, los dos
+     120x43   button.chip                         catálogo, filtros
+     104x42   button.add-btn                      portada, «Agregar»
+     215x16   a dentro de un párrafo              privacidad, el correo
+      87x37   a.accent dentro de un párrafo       portada, «redes»
+
+   Los dos últimos enlaces van **dentro de una frase**, que es justo la
+   excepción que el criterio contempla: agrandarlos descoloca la línea de
+   texto. Se quedan. `button.add-btn` se queda también: a 42px cumple el
+   mínimo, y lo que fija su alto no cede a `min-height` desde esta hoja.
+
+   Los otros cinco sí, y el coste medido es éste:
+
+     control                 alto        lo que se mueve
+     .tile-name a           13 -> 43     NADA: es inline, y el padding
+                                         vertical no toca la caja de línea.
+                                         `h3` 31->31 y la tarjeta 448->448
+                                         en 320, 375, 768 y 1440.
+     .consent-banner a      19 -> 27     el aviso +8px en teléfono
+                                         (235->243 a 320, 183->191 a 375),
+                                         nada en 768 ni 1440
+     .consent-banner-actions
+       .btn                 42 -> 44     el aviso +4px (235->239). Éste pide
+                                         `!important` y el selector exacto:
+                                         `styles.css:20865` lo clava en 42 con
+                                         `!important` y especificidad (0,2,0),
+                                         así que un `.consent-banner .btn` sin
+                                         `!important` pierde en silencio.
+     button.chip            43 -> 44     la fila de filtros +1px (57->58)
+     button.catalog-share   38 -> 44     su fila +6px (38->44)
+
+   Ninguno mueve la ficha de producto (315px y 326px antes y después) ni el
+   alto del documento más allá de esos píxeles.
+   -------------------------------------------------------------------------- */
+.tile-name a {
+  padding-block: 6px 7px;
+}
+
+@media (max-width: 899px) {
+  .consent-banner-actions a {
+    padding-block: 4px;
+  }
+
+  .consent-banner-actions .btn {
+    min-height: 44px !important;
+  }
+
+  button.chip,
+  button.catalog-share {
+    min-height: 44px;
+  }
+}
