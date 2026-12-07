@@ -1038,10 +1038,28 @@
   }
 }
 
-/* En teléfonos muy estrechos y bajos (por ejemplo 320 × 568), el control
-   flotante coincidía con la segunda acción del hero. Se conserva un objetivo
-   táctil de 44 px y se apoya en el borde inferior para liberar el CTA. */
-@media (orientation: portrait) and (max-width: 340px) and (max-height: 650px) {
+/* En teléfonos bajos, el control flotante y la segunda acción del hero se
+   pelean por el mismo rincón. Se conserva un objetivo táctil de 44 px y se
+   apoya en el borde inferior para liberar el CTA.
+
+   El ajuste existía para 320 × 568, pero el solape se da en todo el rango
+   bajo. Margen entre la fila de CTAs y el flotante, medido en Chrome sobre la
+   portada, antes y después de aplicarlo:
+
+     formato     antes   después
+     360×640      -24      +4
+     375×667      -16     +12
+     390×664      -17     +11
+     430×700       -6     +22
+     360×700       -6     +22
+
+   Por eso la condición pasa a ser sólo la altura: el solape aparece y
+   desaparece con el alto, no con el ancho. De 701 px de alto en adelante la
+   regla no entra y nada cambia, porque ahí ya había margen: +3 px a 414×736,
+   0 a 540×720, +20 a 390×844 y +66 a 768×1024.
+   Por debajo de 599 px de ancho esto únicamente se ve en la portada, porque
+   en las otras seis páginas el flotante ya está oculto (reglas de arriba). */
+@media (orientation: portrait) and (max-height: 700px) {
   .wa-float {
     right: 4px !important;
     bottom: 0 !important;
@@ -1053,6 +1071,23 @@
   .wa-float::before {
     width: 23px !important;
     height: 23px !important;
+  }
+}
+
+/* A 320 px de ancho ni el objetivo táctil mínimo entra: bajo la fila de CTAs
+   quedan 11 px (320 × 568) y 33 px (320 × 640), y 44 px no caben en ninguno
+   de los dos. La alternativa sería encoger el titular del hero, que es
+   dirección de arte. En lugar de tapar el CTA, el flotante entra con el
+   primer gesto de scroll, cuando la fila ya ha subido y deja el rincón libre.
+
+   Se apoya en la clase que el header ya conmuta a partir de 12 px de scroll
+   (js/main.js, initHeader) y en la transición de `transform` que el flotante
+   ya declara, así que no introduce ninguna propiedad animada nueva y con
+   `prefers-reduced-motion: reduce` aparece sin animación. */
+@media (orientation: portrait) and (max-width: 340px) and (max-height: 700px) {
+  body.page-home:not(:has(.site-header.scrolled)) .wa-float {
+    transform: translateY(calc(100% + 8px)) !important;
+    pointer-events: none !important;
   }
 }
 
@@ -4139,4 +4174,151 @@ body:not(.page-home) .site-header.header-away .logo {
 body.menu-open .site-header.header-away .logo {
   transform: none !important;
   pointer-events: auto;
+}
+/* --------------------------------------------------------------------------
+   H. Etiquetas que se encogían en el teléfono
+   Ocho elementos renderizaban MÁS PEQUEÑOS en el móvil que en el escritorio,
+   justo al revés de lo que pide la legibilidad. Medido en Chrome sobre la
+   portada y el catálogo, en siete anchos:
+
+     elemento          móvil   escritorio
+     .tile-tag          8.0       9.9
+     .prod-cat          8.0       11.5    (9.0 por debajo de 600)
+     .prod-tag          8.5       9.9
+     .tile-cat          9.0       11.5
+     small              9.3       10.2
+     .store-status      9.3       10.1    (sólo por debajo de 600)
+     .hero-meta-loc     9.8       10.9    (sólo por debajo de 600)
+     .add-btn          10.0       12.2
+
+   Esto no introduce ningún tamaño nuevo: son los valores que el formato de
+   referencia ya usa, devueltos al teléfono. Es exactamente para lo que
+   existe esta hoja. El corte va en 1023px porque es ahí donde las capas
+   anteriores bajan el cuerpo; de 1024 en adelante no cambia absolutamente
+   nada.
+
+   El botón de la ficha de la portada hace falta nombrarlo con su selector
+   completo (`html.lando-anim [data-lando-htrack] .add-btn`): la regla de 10px
+   que lo fijaba tiene más especificidad que `.add-btn` a secas, así que una
+   regla corta no la tocaba. Medido a 12.2px en nueve anchos (320→1440) sobre
+   los cinco botones de la portada y los 207 del catálogo: cero desborde. El
+   ancho útil del botón en teléfono es de 92 a 113px y la etiqueta "Agregar"
+   cabe de sobra.
+
+   No se tocan `.hero-ctas .btn` (11.5), `.kicker` (12), `.chip-count` (9.7)
+   ni `.pit-band .btn` (12.2): ésos ya eran idénticos en ambos formatos, y
+   subir los del hero empujaría las etiquetas bajo el botón flotante.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  small {
+    font-size: 0.64rem !important;
+  }
+
+  .tile-tag,
+  .prod-tag,
+  .prod-grid .prod-tag,
+  html.lando-anim [data-lando-htrack] .tile-tag {
+    font-size: 0.62rem !important;
+  }
+
+  .tile-cat,
+  .prod-cat,
+  .prod-grid .prod-cat,
+  html.lando-anim [data-lando-htrack] .tile-cat {
+    font-size: 0.72rem !important;
+  }
+
+  .add-btn,
+  .prod-grid .add-btn,
+  html.lando-anim [data-lando-htrack] .add-btn {
+    font-size: 0.76rem !important;
+  }
+
+  .prod-grid .prod-price small {
+    font-size: 0.64rem !important;
+  }
+
+  .page-home .hero-meta-loc {
+    font-size: 0.68rem !important;
+  }
+
+  .page-home .hero-meta .store-status,
+  .store-status {
+    font-size: 0.63rem !important;
+  }
+
+  /* La píldora de estado de la tarjeta de contacto es el mismo caso: 8.5px
+     hasta 899 y 9.9px desde 1024. Se fijó en 8.5px cuando medía 184px de
+     ancho natural dentro de una ficha de 133px, pero ese mismo ajuste le
+     añadió `max-width: 100%`, `min-width: 0` y `white-space: normal`, así que
+     ya se pliega. Medido a 9.9px: ancho 117 en una ficha de 137 (320), 145 en
+     165 (375), 154 en 174 (899) y cero desborde, ni en la píldora ni en la
+     ficha ni en el documento. */
+  .info-item .store-status {
+    font-size: 0.62rem !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   H bis. La banda de 600 a 899 dejaba el nombre del producto en 10px
+   Es el único tramo donde la ficha es MÁS ancha y el nombre MÁS pequeño:
+
+     ancho   ficha    nombre
+      320    141px     14px
+      414    188px     14px
+      768    235px     10px   <-- aquí
+      899    278px     10px   <-- y aquí
+     1024    312px     16px
+
+   Con la categoría devuelta a 11.5px por el bloque anterior, en esa banda
+   quedaría POR ENCIMA del nombre e invertiría la jerarquía de la ficha. Se
+   iguala a los 14px que el teléfono ya usa, de modo que el nombre crece de
+   forma monótona con el ancho: 14 hasta 1023 y 16 desde 1024.
+
+   Medido a 14px en esa banda: alto de ficha 367-384 (768) y 411-428 (899),
+   sin recorte de nombre y sin desborde del documento. La dispersión de altos
+   pasa de 0 a 17px, exactamente la misma que el teléfono ya tiene a 320.
+
+   Nota para quien venga después: `.prod-grid .prod-name button` (9px) y
+   `.prod-grid .prod-sku` son reglas MUERTAS. El JS crea
+   `<h3 class="prod-name"><a>…</a></h3>`, no un `button`, y sólo añade
+   `.prod-sku` cuando el producto trae `code`, que hoy ninguno trae. Por eso
+   el `-webkit-line-clamp: 3` tampoco está actuando.
+   -------------------------------------------------------------------------- */
+@media (min-width: 600px) and (max-width: 899px) {
+  .prod-grid .prod-name {
+    font-size: 0.88rem !important;
+    line-height: 1.18 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   I. La imagen de la ficha salía descentrada en escritorio
+   `.prod-media` lleva `width: 100%` (styles.css:2949) y ADEMÁS
+   `margin: 7px 7px 0 !important` (styles.css:13032). Su caja mide entonces el
+   ancho completo del contenido MÁS los 14px de márgenes: se sale por la
+   derecha y la ficha, que recorta, se come esos 14px — con ellos la esquina
+   redondeada de `3px 18px 3px 18px`.
+
+   Medido en Chrome sobre el catálogo:
+
+     ancho   margen izq / der   recorta la ficha
+      375        7 / 7                0      <- el teléfono ya está bien
+      768        6 / 6                0
+      899        6 / 6                0
+     1024        8 / -6              14
+     1280        8 / -6              14
+     1440        8 / -6              14
+     1920        8 / -6              14
+
+   El teléfono no lo sufre porque sus capas ya le ponen `width: auto`. Se hace
+   lo mismo de 900 en adelante y los márgenes pasan a 8/8 con recorte 0 en los
+   cuatro anchos: la imagen queda centrada en su ficha y la esquina redondeada
+   vuelve a verse entera. No afecta al carril de la portada, que usa
+   `.rh-hcard .rh-card > .prod-media` y tiene su propio `width`.
+   -------------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .prod-grid .prod-media {
+    width: auto !important;
+  }
 }
