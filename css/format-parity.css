@@ -4562,3 +4562,87 @@ a.rh-nav-link:focus-visible,
 a.rh-nav-link[aria-current="page"]:focus-visible {
   box-shadow: var(--rh-ring) !important;
 }
+
+/* --------------------------------------------------------------------------
+   N. «Agregar al carrito» / «Ver ficha» vuelven al tamaño de la guía
+   --------------------------------------------------------------------------
+   `.github/STYLE_GUIDE.md` fija el tamaño de exactamente dos elementos, y uno
+   es `.btn`: **0.76rem**. Estos dos botones llevaban
+   `clamp(0.55rem, 2.7vw, 0.72rem)` (`styles.css:19151`), o sea 8,8px a 320px:
+   0.55rem, muy por debajo de lo escrito, en el CTA principal de la portada.
+
+     ancho    antes
+      320      8,8px
+      360      9,7px
+      375     10,1px
+      390     10,5px
+      414     11,2px
+      768     11,5px     <- ni en tableta llegaba a 0.76rem
+
+   No se podía arreglar sólo subiendo el número. Los dos comparten una fila con
+   `flex: 1 1 0`, así que al crecer el texto se sale del botón. Medido como
+   ancho real del texto menos el hueco interior, a 0.76rem:
+
+     ancho   holgura        ancho   holgura
+      390    -7,7px          414    +4,3px
+      396    -4,7px          420    +7,3px
+      400    -2,7px          430   +12,3px
+      404    -0,7px          768  +171,3px
+
+   Por debajo de ~404px no cabe, y entre 404 y 414 cabe con menos de 5px de
+   margen. Subirlo hasta el límite habría ganado 0,3px a 320 dejando 0,2px de
+   holgura: eso no es un arreglo, es una apuesta con el texto del CTA.
+
+   Así que por debajo de 420px se apilan, cada uno a todo el ancho, y a partir
+   de 420 se quedan en una fila con 7,3px de holgura o más. Apilados no cuesta
+   nada, porque `.feature-hero` está clavada al viewport y absorbe el
+   crecimiento:
+
+     ancho   alto sección   fila    hueco precio→fila   fila→fondo   solape
+      320     812 → 812    52→114      26 → 26           82 → 51      no
+      360     812 → 812    52→114      26 → 26           95 → 64      no
+      375     812 → 812    52→114      26 → 26           95 → 64      no
+      390     812 → 812    52→114      26 → 26           95 → 64      no
+      414     812 → 812    52→114      26 → 26           93 → 62      no
+
+   El hueco nombre→precio no se mueve (329px en todos), no hay desborde de la
+   sección ni scroll horizontal, y el botón verde queda arriba, que es el orden
+   del DOM y la prioridad correcta.
+
+   La franja apaisada de pantalla corta (`max-height: 500px`) se queda **como
+   estaba**, y los dos bloques piden `min-height: 501px` para no entrar ahí.
+   Esto no es una precaución teórica: la primera versión de este bloque sólo se
+   lo pedía al apilado, y medido en el preview con el CSS ya publicado, el de
+   tamaño sí alcanzaba la franja y cortaba el texto de verdad —en 568x320 se
+   comía la «A» inicial y la «O» final de «AGREGAR AL CARRITO»:
+
+     formato      texto que se sale del botón
+                  hoy (11,5px)   con 0.76rem   con min-height
+      568x320        10px           14px           10px
+      667x375         0px            3px            0px
+      736x414         0px            0px            0px
+      844x390         0px            0px            0px
+
+   Ahí no hay ningún tamaño que cumpla la guía y quepa: a 568x320 el texto sólo
+   entra limpio a 10px, y el alto disponible ya está desbordado 17px antes de
+   tocar nada, así que apilar tampoco es opción. La columna «hoy» deja ver que
+   a 568x320 el texto ya iba pegado a los bordes antes de esta ronda; es un
+   apretón anterior a este cambio y se queda tal cual, porque arreglarlo pedía
+   bajar la letra o tocar el interletrado, y las dos cosas son rediseño.
+   -------------------------------------------------------------------------- */
+@media (max-width: 419px) and (min-height: 501px) {
+  .page-home .feature-hero .hero-ctas {
+    flex-wrap: wrap !important;
+  }
+
+  .page-home .feature-hero .hero-ctas .btn {
+    flex: 1 1 100% !important;
+    font-size: 0.76rem !important;
+  }
+}
+
+@media (min-width: 420px) and (max-width: 899px) and (min-height: 501px) {
+  .page-home .feature-hero .hero-ctas .btn {
+    font-size: 0.76rem !important;
+  }
+}
