@@ -16,9 +16,10 @@ set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_DIR"
 
-# Las mismas versiones fijadas que usa scripts/build-production.sh.
-LIGHTNINGCSS_VERSION="1.33.0"
-TERSER_VERSION="5.49.0"
+# Los mismos parámetros que usa scripts/build-production.sh, desde el fichero
+# que comparten: si el build cambia cómo compila, este comprobador lo hereda.
+# shellcheck source=scripts/build-config.sh
+source "${PROJECT_DIR}/scripts/build-config.sh"
 
 command -v npx >/dev/null 2>&1 || {
   echo "ERROR: npx es necesario para recompilar los artefactos." >&2
@@ -43,7 +44,7 @@ for source in config data main catalog contact analytics consent gtm-loader fram
 done
 
 for source in styles typography community-fix home-responsive format-parity cta-cards; do
-  npx --yes "lightningcss-cli@${LIGHTNINGCSS_VERSION}" --minify "css/${source}.css" \
+  npx --yes "lightningcss-cli@${LIGHTNINGCSS_VERSION}" --minify --targets "${CSS_TARGETS}" "css/${source}.css" \
     -o "${work}/${source}.min.css" >/dev/null 2>&1
   if cmp -s "${work}/${source}.min.css" "css/${source}.min.css"; then
     echo "OK        css/${source}.min.css"
