@@ -4322,3 +4322,41 @@ body.menu-open .site-header.header-away .logo {
     width: auto !important;
   }
 }
+
+/* ===========================================================================
+   V129 — EN TABLETA, LAS DOS FILAS VUELVEN A MEDIR LO MISMO
+   ---------------------------------------------------------------------------
+   El bloque de reparto en rejilla (`html.rh-mobile-motion ... > .collage-item,
+   ... > .tile`) pone `width: auto !important` a las fichas. La excepción que
+   devuelve la geometría a los carriles montados (`.rh-rail-built`) restaura la
+   sección, el contenedor y la pista, pero NO el ancho de la ficha, así que
+   cada fila se queda midiéndose por su contenido.
+
+   En teléfono eso no se nota: las dos filas salen a 306px. En la banda de
+   tableta sí, y mucho: medido a 768x1024, "Explora por categoría" daba fichas
+   de 230px y "Modelos destacados" de 378px —1,64x— en la misma pantalla y con
+   el mismo gesto. La primera quedaba pequeña y flotando en un hueco vacío.
+
+   A cualquier otro ancho las dos filas miden exactamente igual (306 a 390,
+   324 a 1024, 406 a 1440, 412 a 1920). Esta regla restablece ese invariante
+   en el único tramo donde se rompía, usando la misma variable que ya calcula
+   el ancho en el resto del sitio: `--rh-card-w`, que en esta banda vale
+   min(clamp(300px, 26vw, 380px), 44vw) = 300px a 768. Son las "dos enteras y
+   el arranque de la tercera" que documenta el bloque de la variable.
+
+   Acotado a 600-899 EN VERTICAL a propósito: por debajo de 600 manda el ajuste
+   de paridad del teléfono, que está medido aparte, y en apaisado manda el
+   bloque de pantallas bajas, que dimensiona la ficha por alto.
+
+   La especificidad (0,5,1) es deliberada: tiene que ganar al `width: auto`
+   del reparto, que está empatado a (0,4,1) con las reglas por sección y va
+   después en el archivo. Cuelga de `.rh-rail-built`, así que una sección sin
+   escena montada sigue viendo la rejilla intacta.
+   ========================================================================== */
+@media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
+  html.rh-mobile-motion [data-lando-horizontal].rh-rail-built [data-lando-htrack] > .rh-hcard {
+    flex: 0 0 auto !important;
+    width: var(--rh-card-w) !important;
+    min-width: 0 !important;
+  }
+}
