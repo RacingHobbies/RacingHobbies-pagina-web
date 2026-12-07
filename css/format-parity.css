@@ -4157,9 +4157,12 @@ html.lando-anim .brands-marquee {
 /* --- 8. El logotipo se aparta mientras se baja en las páginas de texto ---
    La contraparte de la regla 6: si el velo no resuelve la oclusión, lo que la
    resuelve es quitar de en medio lo que ocluye. `header-away` lo pone el
-   manejador de la cabecera cuando se baja por debajo de los 180px en
-   cualquier página que no sea la portada, y lo quita al primer gesto hacia
-   arriba o al volver arriba del todo.
+   manejador de la cabecera en cuanto se baja (umbral de 16px, que con la
+   histéresis se reconoce hacia los 24px) en cualquier página que no sea la
+   portada, y lo quita al primer gesto hacia arriba o al volver arriba del
+   todo. El umbral fue 180px hasta que se midió que el primer cruce del
+   logotipo con texto empieza a los 40px de scroll: ver el comentario de
+   `initHeader` en js/main.js.
 
    Sube con el `transform` que el logotipo ya tenía en transición (0,45s,
    cubic-bezier(.16,1,.3,1)), así que no estrena ninguna animación. Lleva
@@ -5200,8 +5203,9 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
    por el mismo aro que el resto del sitio.
 
    Mismo mecanismo, misma transición, ninguna animación nueva: sólo se le
-   quita la excepción. El umbral de 180px del manejador deja intacta la
-   composición del hero, que es donde el logotipo sí forma parte de la escena.
+   quita la excepción. El umbral del manejador (16px) deja el logotipo en su
+   sitio en reposo, que es donde forma parte de la escena del hero, y lo
+   aparta en cuanto se baja, que es cuando tapaba "Velocidad" al 72%.
    ═══════════════════════════════════════════════════════════════════════════ */
 body.page-home .site-header.header-away .logo {
   transform: translate3d(0, calc(-100% - 24px), 0) !important;

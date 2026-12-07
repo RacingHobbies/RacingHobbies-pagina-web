@@ -1812,12 +1812,29 @@
 
          Como las escenas van ancladas a 100svh, el texto no pasa por debajo:
          se queda ahí. Así que la portada entra por el mismo aro que el resto
-         del sitio. El umbral de 180px deja intacta la composición del hero,
-         que es donde el logotipo sí forma parte de la escena. */
+         del sitio.
+
+         El umbral fue 180px, elegido para «dejar intacta la composición del
+         hero». Medido en producción, esos 180px eran justo lo que dejaba el
+         defecto dentro: el primer cruce del logotipo con texto empieza a los
+         40px de scroll, y en la banda protegida había TITULARES TAPADOS AL
+         100% —"Tu pit stop" en servicio técnico, "No vendemos juguetes" en
+         nosotros, "Línea directa" en contacto— además de "Velocidad" al 72%
+         en la propia portada. Siete de las ocho páginas, a 320 y 360px.
+
+         Ahora el umbral va por debajo de ese primer cruce. Con la histéresis
+         de 8px el gesto se reconoce hacia los 24px de scroll, y la transición
+         de 0,45s es un ease-out que recorre casi todo al principio, así que
+         el logotipo está fuera antes de que llegue el primer titular. La
+         composición del hero no se toca donde importa, que es en reposo: a
+         scroll 0 el logotipo sigue en su sitio, y vuelve al primer gesto
+         hacia arriba. Lo que se pierde es su presencia mientras se baja, que
+         es exactamente cuando estorba. */
       // Por debajo de este umbral el gesto es temblor, no intención.
       const AWAY_HYSTERESIS = 8;
       // Y por encima de esta altura ya se está leyendo, no mirando la cabecera.
-      const AWAY_FROM = 180;
+      // Tiene que quedar por debajo de los 40px del primer cruce: ver arriba.
+      const AWAY_FROM = 16;
       let lastAwayScroll = 0;
       let lastAway = false;
       const onScroll = () => {
