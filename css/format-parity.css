@@ -4220,3 +4220,36 @@ html.lando-anim .brands-marquee {
     font-size: 0.62rem !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   H bis. La banda de 600 a 899 dejaba el nombre del producto en 10px
+   Es el único tramo donde la ficha es MÁS ancha y el nombre MÁS pequeño:
+
+     ancho   ficha    nombre
+      320    141px     14px
+      414    188px     14px
+      768    235px     10px   <-- aquí
+      899    278px     10px   <-- y aquí
+     1024    312px     16px
+
+   Con la categoría devuelta a 11.5px por el bloque anterior, en esa banda
+   quedaría POR ENCIMA del nombre e invertiría la jerarquía de la ficha. Se
+   iguala a los 14px que el teléfono ya usa, de modo que el nombre crece de
+   forma monótona con el ancho: 14 hasta 1023 y 16 desde 1024.
+
+   Medido a 14px en esa banda: alto de ficha 367-384 (768) y 411-428 (899),
+   sin recorte de nombre y sin desborde del documento. La dispersión de altos
+   pasa de 0 a 17px, exactamente la misma que el teléfono ya tiene a 320.
+
+   Nota para quien venga después: `.prod-grid .prod-name button` (9px) y
+   `.prod-grid .prod-sku` son reglas MUERTAS. El JS crea
+   `<h3 class="prod-name"><a>…</a></h3>`, no un `button`, y sólo añade
+   `.prod-sku` cuando el producto trae `code`, que hoy ninguno trae. Por eso
+   el `-webkit-line-clamp: 3` tampoco está actuando.
+   -------------------------------------------------------------------------- */
+@media (min-width: 600px) and (max-width: 899px) {
+  .prod-grid .prod-name {
+    font-size: 0.88rem !important;
+    line-height: 1.18 !important;
+  }
+}
