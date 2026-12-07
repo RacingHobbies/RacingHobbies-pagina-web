@@ -5045,10 +5045,13 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
    Los otros cinco sí, y el coste medido es éste:
 
      control                 alto        lo que se mueve
-     .tile-name a           13 -> 43     NADA: es inline, y el padding
+     .tile-name a           13 -> 27     NADA: es inline, y el padding
                                          vertical no toca la caja de línea.
                                          `h3` 31->31 y la tarjeta 448->448
-                                         en 320, 375, 768 y 1440.
+                                         en 320, 375, 768 y 1440. (6/7 dejaba
+                                         los nombres de UNA línea en 23px, a
+                                         1px del mínimo: medir todos, no el
+                                         primero.)
      .consent-banner a      19 -> 27     el aviso +8px en teléfono
                                          (235->243 a 320, 183->191 a 375),
                                          nada en 768 ni 1440
@@ -5066,7 +5069,7 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
    alto del documento más allá de esos píxeles.
    -------------------------------------------------------------------------- */
 .tile-name a {
-  padding-block: 6px 7px;
+  padding-block: 8px 9px;
 }
 
 @media (max-width: 899px) {
@@ -5081,5 +5084,38 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
   button.chip,
   button.catalog-share {
     min-height: 44px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   U. Los sociales del menú eran de 15px, y en el teléfono encogían
+   --------------------------------------------------------------------------
+   `.rh-nav-meta` son Instagram, TikTok y WhatsApp, al pie del panel del menú.
+   Los barridos no los veían porque sólo existen con el menú abierto. Medidos
+   con el menú desplegado:
+
+     formato        enlace        tamaño de letra
+      320x568     72x15px            9,92px
+      320x640     72x15px            9,92px
+      360x640     72x15px            9,92px
+      375x667     72x15px            9,92px
+      390x844     72x15px            9,92px
+      1440x900    83x17px           11,2px    <- el valor de la hoja base
+
+   O sea dos cosas a la vez: un objetivo táctil de 15px de alto en el menú
+   principal —la navegación de un teléfono, donde sólo se toca— y una letra
+   que encoge de 11,2 a 9,92px sólo en el teléfono (`styles.css:19867`).
+
+   Devolverles los 0.7rem de la hoja base y darles relleno vertical los deja
+   en 45x81px, y **cabe incluso en el teléfono más corto**: el panel no
+   desborda en ninguno (568/568, 640/640, 667/667, 844/844), el contenido pasa
+   de 342 a 374px dentro de esos 568, la fila no gana ancho (280px y
+   `scrollWidth` 280, sin envolver) y no queda ningún enlace fuera de pantalla
+   ni antes ni después.
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+  .rh-nav-meta a {
+    padding-block: 14px !important;
+    font-size: 0.7rem !important;
   }
 }
