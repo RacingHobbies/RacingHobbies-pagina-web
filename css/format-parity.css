@@ -5356,3 +5356,66 @@ body.page-home.menu-open .site-header.header-away .logo {
     max-height: none !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   V136 · EL HERO DE PORTADA CABE EN PANTALLAS BAJAS
+
+   Con el teléfono de pie y poco alto, los dos CTA del hero —«Ver catálogo» y
+   «Servicio técnico»— caían por debajo del borde de una sección con
+   `overflow: clip`, es decir, invisibles:
+
+     320x480   CTAs 478..532   52px fuera
+     360x480   CTAs 463..517   37px fuera
+     375x480   CTAs 463..517   37px fuera
+     414x480   CTAs 463..517   37px fuera
+     320x520   CTAs 489..543   23px fuera
+     320x545   CTAs 496..550    5px fuera
+     320x568   dentro, pero con 11px de aire
+
+   El eje es el ALTO, no el ancho: falla igual en los cuatro anchos. Y la
+   causa no es que sobre contenido, sino los SUELOS de los `clamp`. La
+   posición de la fila es un modelo de alturas (`home-responsive.css:230`):
+
+     top = --home-title-top + --home-copy-size * 3.52 + --home-cta-gap
+
+   y a 320x480 da 240 + 39,36*3,52 + 99 = 477,5, que es exactamente el
+   `top: 477.547px` que reporta el navegador. De esos tres términos:
+
+   · `--home-title-top: clamp(240px, 42svh, 520px)` — 42svh son 201,6px en
+     480, así que manda el suelo de 240. Ese suelo está calibrado para
+     teléfonos altos y aquí empuja el titular 38px de más.
+   · `--home-cta-gap` mantiene su suelo de 99px porque NO es hueco muerto:
+     ahí vive la bajada (95,5px de las cuatro líneas). Bajarlo mete los
+     botones encima del texto — probado: con 76px se solapan 20px.
+   · `--home-copy-size` es quien da el resto. Su término por alto pasa de
+     8,2svh a 6,6svh SÓLO en este tramo.
+
+   No se toca `--home-brand-top`: subir la marca la mete encima de
+   `.hero-meta` a 320 (medido, 40x47px). Dejándola donde está, la marca se
+   adapta sola al hueco nuevo (de 70px a 35px de alto).
+
+   Resultado medido:
+
+     320x480   CTAs 415..469   dentro, 11px de aire   sin solapes nuevos
+     360x480   CTAs 400..454   dentro, 26px de aire   sin solapes
+     414x480   CTAs 400..454   dentro, 26px de aire   sin solapes
+
+   El roce `meta`/`marca` de 4px de alto a 320 es ANTERIOR a este cambio
+   —está igual en 320x480 y 320x568 sin tocar nada, 76x4— y aquí se queda
+   en 20x4, es decir, mejora.
+
+   Sobre la puerta: va en `max-height: 600px` y no en 560 a propósito. Las
+   media queries de alto miden el viewport GRANDE, mientras que `svh` mide el
+   pequeño; en un iPhone SE real la barra del navegador deja el `svh` muy por
+   debajo de los 568 nominales, así que una puerta ajustada no se abriría
+   justo donde hace falta. Los valores van en `svh` para que salgan bien sea
+   cual sea el alto real, y la puerta sólo decide dónde se aplican. De 667
+   para arriba no cambia absolutamente nada.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (orientation: portrait) and (max-height: 600px) {
+  html .page-home .hero,
+  html .page-home .hero > .container {
+    --home-title-top: clamp(150px, 42.7svh, 520px);
+    --home-copy-size: clamp(1.9rem, min(17.4vw, 6.6svh), 5.6rem);
+  }
+}
