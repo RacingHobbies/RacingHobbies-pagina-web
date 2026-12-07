@@ -25,7 +25,6 @@ https://:version.:project.pages.dev/*
   X-Download-Options: noopen
   X-Permitted-Cross-Domain-Policies: none
   X-Frame-Options: DENY
-  Cache-Control: no-store, no-transform
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
