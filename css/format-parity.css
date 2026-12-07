@@ -5280,3 +5280,79 @@ body.page-home.menu-open .site-header.header-away .logo {
     justify-content: center !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   V134 · LA FIRMA DEL MANIFIESTO SALE DE DEBAJO DEL CARRITO
+
+   `.ln-manifesto-meta` es la firma que cruza lo alto de la escena: «Racing
+   Hobbies» a la izquierda y «Quito — Ecuador» a la derecha, en una fila
+   `space-between` alineada con los márgenes de la cabecera.
+
+   Nace en `top: 34px`, que es justo la banda donde flotan el carrito y el
+   menú (y=22..78 a 1440, y=14..62 en teléfono). El extremo derecho quedaba
+   partido en fragmentos ilegibles: se leía «Q … E …», con el carrito tapando
+   el centro de la palabra y el menú el final.
+
+   Era simétrico mientras el logotipo tapaba también el extremo izquierdo, y
+   por eso pasaba por decoración. Al apartarse el logotipo (V133), «Racing
+   Hobbies» se lee entero y el contraste deja la derecha en evidencia: no es
+   una firma velada, es una firma rota.
+
+   Bajarla 54px la saca de la banda entera. Es `position: absolute`, así que
+   no empuja nada: no toca el flujo ni puede desbordar las escenas ancladas.
+
+   Medido con la escena asentada, mobiliario contra la caja de la firma:
+
+     1440x900   mobiliario hasta y=78   firma 89..105   libre por 11px
+     568x320    mobiliario hasta y=62   firma 109..125  libre por 47px
+     375x667    mobiliario hasta y=62   firma 96..112   libre por 34px
+     390x844    mobiliario hasta y=62   firma 93..109   libre por 31px
+
+   En los cuatro: ningún solape con la cabecera y sin pisar el texto del
+   manifiesto (comprobado con los rectángulos reales de cada línea, no con
+   las cajas de los elementos, que aquí abarcan toda la escena y mienten).
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ln-manifesto .ln-manifesto-meta {
+  top: 88px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   V135 · A 320px DE ANCHO, LA FICHA DESTACADA DEJA DE DESBORDAR POR ARRIBA
+
+   `.feature-inner` es un flex centrado dentro de una sección anclada a
+   100svh. Cuando su contenido no cabe, no se recorta por abajo: se desborda
+   por los DOS extremos a la vez, y el de arriba cae justo en la banda donde
+   flotan el carrito y el menú (y hasta 62px). En las pantallas de 320px:
+
+     320x568   el rótulo «La bestia de la casa» sale en y 34..50 y el carrito
+               se le come la palabra «CASA» — se lee «LA BESTIA DE LA…»
+     320x480   además de eso, los dos CTA se van a y 461..513 contra un borde
+               de sección en 493: «Agregar al carrito» cortado por abajo
+
+   El reparto del relleno no lo arregla: con 24/24 en vez de 72/82 el rótulo
+   sólo baja 5px, porque lo que sobra es contenido, no relleno. Lo que sí lo
+   arregla es dejar crecer la sección, como en V132: entonces el contenido se
+   maqueta desde arriba y el rótulo arranca pasado el relleno, por debajo del
+   mobiliario.
+
+   Es seguro por lo mismo que V132: `.feature-hero` NO está fijada por
+   ScrollTrigger — a 320x568 sigue en `position: relative` todo el recorrido.
+
+   Medido, con la escena asentada:
+
+     320x568   rótulo 34..50 (choca)  ->  95..110, libre por 33px
+     320x480   rótulo -3..13 y los CTA 20px fuera  ->  85..101, nada fuera
+
+   El corte va en 340px a propósito. De 360 en adelante no hay ningún defecto
+   que arreglar, y ahí la regla sí cambiaría algo —la sección crecería 51px
+   sin motivo—, así que se queda fuera. Dentro de los 320, en pantallas altas
+   manda `min-height` y la regla vuelve a ser la identidad.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 340px) {
+  html body.page-home section.feature-hero,
+  html.rh-mobile-motion body.page-home section.feature-hero {
+    height: auto !important;
+    min-height: 100svh !important;
+    max-height: none !important;
+  }
+}
