@@ -5467,3 +5467,96 @@ body.page-home.menu-open .site-header.header-away .logo {
     padding-inline: 18px !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   V137 · LA FICHA DESTACADA CABE EN PANTALLAS BAJAS
+
+   El V135 arregló este mismo defecto, pero lo cerró por ANCHO (`max-width:
+   340px`) cuando el eje es el ALTO. Aquella nota afirmaba que «de 360 en
+   adelante no hay ningún defecto que arreglar»; medido ahora de 440 a 640 de
+   alto en cinco anchos, es falso: el defecto no depende del ancho, sólo de
+   que la pantalla sea baja.
+
+   `.feature-inner` es un flex centrado en una sección anclada a 100svh con
+   `overflow: hidden`. Cuando el contenido no cabe se desborda por los DOS
+   extremos, y el de arriba se corta contra el borde de la sección. Lo que
+   sobresale es el rótulo «La bestia de la casa» (`p.feature-tag`, 12px):
+
+          440   480   520   560   600   640
+     320   ok    ok    ok    ok    ok    ok      (ya lo cubre el V135)
+     360  +19,6 +3,2   ok    ok    ok    ok
+     375  +19,6 +3,2   ok    ok    ok    ok
+     390  +19,6 +3,2   ok    ok    ok    ok
+     414  +20,9 +4,5   ok    ok    ok    ok
+
+   No es sólo caja: a 360x480 se come una fila de tinta de las mayúsculas.
+   Contando filas con tinta en la franja del rótulo, la altura de caja
+   completa son 9 (a 360x560, tinta en y 24..32); a 360x480 sólo sobreviven
+   8 (y 0..7). Se ve el corte en las astas de «LA BESTIA DE LA CASA».
+
+   La solución es la del V132 y el V135: dejar crecer la sección, para que el
+   contenido se maquete desde arriba en vez de centrarse y rebosar. Es seguro
+   porque `.feature-hero` NO está fijada por ScrollTrigger en estos tamaños
+   —sigue en `position: relative` todo el recorrido—, y porque el corte en
+   500px deja fuera los 520 y de ahí para arriba, donde la regla cambiaría
+   la maqueta sin ningún defecto que justificarlo.
+
+   El corte se mide con `max-height`, que en el teléfono real se resuelve
+   contra el viewport GRANDE: es el alto que estas medidas usan.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (orientation: portrait) and (max-height: 500px) {
+  html body.page-home section.feature-hero,
+  html.rh-mobile-motion body.page-home section.feature-hero {
+    height: auto !important;
+    min-height: 100svh !important;
+    max-height: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   V138 · EN PANTALLAS BAJAS, LA FICHA DEL CARRIL NO SE COME SU PROPIO RÓTULO
+
+   Misma familia que el V137 y el mismo corte de 500px, pero este carril NO se
+   puede dejar crecer: `.editorial-garage` SÍ está fijada por ScrollTrigger
+   —alterna `relative` y `fixed` dentro de un `.pin-spacer`—, y cambiarle el
+   alto le rompe la geometría del anclaje. Hay que hacer que el contenido
+   quepa, no que la caja crezca.
+
+   Dónde se va el espacio, a 360x480 y con la escena asentada:
+
+     section.editorial-garage   480px  (relleno 74 arriba / 24 abajo)
+       div.container            382px   63..445
+         div.collage            245px  200..445
+           a.collage-item       245px  200..445   flex: 0 0 266,4px
+             span.rh-card       272px  244..516   <- 27px más alta que su hueco
+               img              229px  244..473   aspect-ratio 1/1, object-fit: contain
+               span.caption      43px  473..516   <- cae 47px por debajo del borde
+
+   La causa es que la imagen es CUADRADA y tan ancha como la ficha: el alto de
+   la ficha sale del ancho de la ficha, que no depende del alto de pantalla.
+   Por eso el rótulo «MONSTER / 4x4, 1/10» sale partido por la mitad contra el
+   borde de la sección.
+
+   Se limita el alto de la imagen, que con `object-fit: contain` sólo deja más
+   aire alrededor del producto: no recorta la foto. Y sobre todo NO toca el
+   ancho de ficha ni los huecos, así que el ritmo del carril —px de carril por
+   px de scroll, y scroll por ficha— se queda exactamente igual.
+
+   Medido en todo el documento, de 50 en 50px, exigiendo que la banda oculta
+   caiga dentro del viewport (si no, se cuentan recortes que nadie ve):
+
+                 antes              después
+     320x440     40px partido       limpio
+     360x440     72px               limpio
+     360x480     32px               limpio
+     390x480     63px               limpio
+     414x480     87px               limpio
+     320x480     limpio             limpio
+     320x520     limpio             limpio   (fuera del corte)
+     360x520     limpio             limpio   (fuera del corte)
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (orientation: portrait) and (max-height: 500px) {
+  .editorial-garage .collage-item .rh-card > img {
+    max-height: 34svh;
+  }
+}
