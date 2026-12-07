@@ -5631,3 +5631,44 @@ body.page-home.menu-open .site-header.header-away .logo {
 .prod-card .prod-tag {
   z-index: 2;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NOTA DE DESPLIEGUE · POR QUÉ ESTE FICHERO CAMBIA DE HASH SIN CAMBIAR DE
+   REGLAS
+
+   Al fusionar el #47 el borde de Cloudflare se quedó con el CUERPO VIEJO de
+   `format-parity.min.css` guardado bajo la URL NUEVA. Comprobado:
+
+     ?v=a4ccc88d1c410ad2   cf-cache-status: HIT   67747 bytes   sin la regla
+     ?nocache=<aleatorio>  cf-cache-status: MISS  67778 bytes   con la regla
+
+   El origen estaba bien —el sha256 del fichero servido sin caché coincidía
+   con el `integrity` del HTML y con el build local—, así que no era un
+   despliegue a medias: es el borde, que guardó bytes viejos bajo la URL
+   nueva durante la ventana de propagación.
+
+   El efecto no es cosmético. El `integrity` del HTML es el del fichero
+   nuevo, así que el navegador RECHAZA la hoja entera: toda la capa de
+   paridad deja de aplicarse. Y la respuesta trae `max-age=14400` —cuatro
+   horas— aunque `_headers` pida 3600 para `/css/*`, porque hay un TTL de
+   caché de navegador puesto en el panel de Cloudflare que manda sobre el
+   fichero. O sea que la entrada envenenada no se cura sola hasta 4 horas.
+
+   Lo único que se puede hacer desde el repositorio es cambiar el hash para
+   que el HTML apunte a una URL que ese borde no tiene guardada. Eso hace
+   este comentario, y por eso existe.
+
+   PARA NO REPETIRLO, el orden de comprobación tras un despliegue es:
+     1. esperar a que el HTML sirva el `?v=` nuevo;
+     2. pedir el CSS con una query ALEATORIA y comprobar que el origen trae
+        el fichero nuevo (sha256 == `integrity` del HTML);
+     3. sólo entonces pedir la URL real y abrir la página en el navegador.
+   Pedir la URL real antes del paso 2 es justo lo que guarda los bytes
+   viejos bajo la URL nueva.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Token inerte: no lo lee nadie. Existe sólo para que el fichero
+     minificado cambie y con él el `?v=`, porque los comentarios los
+     borra el minificador y no sirven para refrescar la URL. */
+  --rh-parity-build: 2;
+}
