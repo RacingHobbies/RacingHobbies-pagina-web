@@ -5261,10 +5261,15 @@ body.page-home.menu-open .site-header.header-away .logo {
       900    370x54          370x124  <- el segundo botón baja de línea
       920    370x54          370x124
 
-   O sea: la guía se aplica en todo el tramo donde cabe sin tocar la maqueta, y
-   el escritorio se queda como está porque ahí cumplirla significaría partir en
-   dos la fila de CTAs de la portada, que es rediseño y no es lo que pide la
-   guía.
+   O sea: la guía se aplica en todo el tramo donde cabe sin tocar la maqueta.
+
+   **Corrección (bloque W).** La última frase de este bloque decía que en
+   escritorio «cumplirla significaría partir en dos la fila de CTAs», y es
+   falsa: daba por fijo el canal del botón. Los 384px de la tabla de arriba
+   salen de 0.76rem **con `padding-inline: 24px`**. Recortando el canal, que
+   es de donde sobra —el mismo recurso que ya usa el bloque B en los teléfonos
+   estrechos—, los dos botones caben en los 370px sin partir la fila. Está
+   hecho en el bloque W.
 
    `text-align` y `justify-content` van porque sin ellos las dos líneas salen
    pegadas a la izquierda dentro del botón: el `.btn` es `display: flex` y el
@@ -5417,5 +5422,48 @@ body.page-home.menu-open .site-header.header-away .logo {
   html .page-home .hero > .container {
     --home-title-top: clamp(150px, 42.7svh, 520px);
     --home-copy-size: clamp(1.9rem, min(17.4vw, 6.6svh), 5.6rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   W. El escritorio también cumple el 0.76rem, recortando el canal
+   --------------------------------------------------------------------------
+   Eran los dos últimos `.btn` del sitio por debajo de la guía: «Ver catálogo»
+   y «Servicio técnico» de la portada se quedaban en **11,52px** de 900px de
+   ancho en adelante, contra los 12,16px (0.76rem) que fija
+   `.github/STYLE_GUIDE.md`.
+
+   El bloque V lo dio por imposible porque de 900px en adelante `.hero-ctas`
+   vale `width: 370px` clavados y a 0.76rem los botones suman 384. Pero esos
+   384 son con el canal de 24px que traen de serie. **El cuerpo de la letra y
+   el interletraje son lo que fija la guía; el canal no.** Recortándolo a
+   18px, lo mismo que hace el bloque B en los teléfonos estrechos, las dos
+   etiquetas caben con holgura y la fila no se mueve:
+
+     ancho    fila antes   fila ahora   cuerpo          holgura de etiqueta
+      900     370x54       370x54       11,52 -> 12,16  2px en las dos
+      960     370x54       370x54       11,52 -> 12,16  2px
+      1024    370x54       370x54       11,52 -> 12,16  2px
+      1100    370x54       370x54       11,52 -> 12,16  2px
+      1200    370x54       370x54       11,52 -> 12,16  2px
+      1280    370x54       370x54       11,52 -> 12,16  2px
+      1366    370x54       370x54       11,52 -> 12,16  2px
+      1440    370x54       370x54       11,52 -> 12,16  2px
+      1600    370x54       370x54       11,52 -> 12,16  2px
+      1920    370x54       370x54       11,52 -> 12,16  2px
+
+   «Ver catálogo» pasa de 163 a 157px y «Servicio técnico» de 191 a 187px:
+   157 + 187 + 16 de hueco = 360, diez por debajo de los 370 de la fila. El
+   alto se queda en 54px en los diez anchos, la sección no cambia de alto y no
+   aparece scroll horizontal.
+
+   Probado también con 22 y 26px de canal: ahí sí suman más de 370 y el
+   segundo botón baja de línea (fila a 124px). 18 es el valor más próximo al
+   original que entra.
+   -------------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .page-home .hero .hero-ctas .btn {
+    font-size: 0.76rem !important;
+    padding-inline: 18px !important;
   }
 }
