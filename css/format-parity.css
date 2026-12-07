@@ -4579,9 +4579,9 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
       414     11,2px
       768     11,5px     <- ni en tableta llegaba a 0.76rem
 
-   No se podía arreglar sólo subiendo el número. Los dos comparten una fila con
-   `flex: 1 1 0`, así que al crecer el texto se sale del botón. Medido como
-   ancho real del texto menos el hueco interior, a 0.76rem:
+   No se podía arreglar sólo subiendo el número **en una línea**. Los dos
+   comparten fila con `flex: 1 1 0`, así que a 0.76rem el texto se sale del
+   botón. Medido como ancho real del texto menos el hueco interior:
 
      ancho   holgura        ancho   holgura
       390    -7,7px          414    +4,3px
@@ -4589,81 +4589,70 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
       400    -2,7px          430   +12,3px
       404    -0,7px          768  +171,3px
 
-   Por debajo de ~404px no cabe, y entre 404 y 414 cabe con menos de 5px de
-   margen. Subirlo hasta el límite habría ganado 0,3px a 320 dejando 0,2px de
-   holgura: eso no es un arreglo, es una apuesta con el texto del CTA.
+   La primera versión de este bloque los apilaba por debajo de 420px, cada uno
+   a todo el ancho. Funcionaba, pero subía la fila 62px y por eso llevaba tres
+   franjas distintas de alto mínimo (667, 620, 501) y arrastró al bloque O.
+   Además cambiaba la maqueta: a 320x667 se veían apilados y a 430x932 en
+   fila, dos portadas distintas en dos teléfonos.
 
-   Así que por debajo de 420px se apilan, cada uno a todo el ancho, y a partir
-   de 420 se quedan en una fila con 7,3px de holgura o más. Apilados no cuesta
-   nada, porque `.feature-hero` está clavada al viewport y absorbe el
-   crecimiento:
+   Lo que de verdad hacía falta era **dejar que el texto largo se parta dentro
+   del botón**. `.btn` tiene el alto fijado en 52px y el texto centrado, así
+   que «AGREGAR AL / CARRITO» en dos líneas cabe de sobra sin mover nada:
 
-     ancho   alto sección   fila    hueco precio→fila   fila→fondo   solape
-      320     812 → 812    52→114      26 → 26           82 → 51      no
-      360     812 → 812    52→114      26 → 26           95 → 64      no
-      375     812 → 812    52→114      26 → 26           95 → 64      no
-      390     812 → 812    52→114      26 → 26           95 → 64      no
-      414     812 → 812    52→114      26 → 26           93 → 62      no
+     formato    tamaño      fila      botón      sección   solape flotante
+      320x568   8,8→12,2    52→52     141x52     568/568        0
+      320x640   8,8→12,2    52→52     141x52     640/640        0
+      320x667  12,2→12,2   114→52     141x52     667/667        0
+      360x600   9,7→12,2    52→52     161x52     600/600        0
+      360x640  12,2→12,2   114→52     161x52     640/640        0
+      375x667  12,2→12,2   114→52     169x52     667/667        0
+      414x736  12,2→12,2   114→52     188x52     736/736        0
+      430x932  12,2→12,2    52→52     196x52     932/932        0
 
-   El hueco nombre→precio no se mueve (329px en todos), no hay desborde de la
-   sección ni scroll horizontal, y el botón verde queda arriba, que es el orden
-   del DOM y la prioridad correcta.
+   Ni un formato con `scrollWidth`/`scrollHeight` por encima del hueco interior
+   del botón, ni desborde de la sección, ni scroll horizontal. De 414px para
+   arriba el texto vuelve a entrar en una línea solo, sin regla aparte. Y como
+   la fila ya no crece, desaparece el motivo por el que el apilado chocaba con
+   el flotante de WhatsApp.
 
-   La franja apaisada de pantalla corta (`max-height: 500px`) se queda **como
-   estaba**, y los dos bloques piden `min-height: 501px` para no entrar ahí.
-   Esto no es una precaución teórica: la primera versión de este bloque sólo se
-   lo pedía al apilado, y medido en el preview con el CSS ya publicado, el de
-   tamaño sí alcanzaba la franja y cortaba el texto de verdad —en 568x320 se
-   comía la «A» inicial y la «O» final de «AGREGAR AL CARRITO»:
+   **El 0.76rem sí se queda fuera de la franja apaisada corta**
+   (`max-height: 500px`), y por eso ese trozo pide `min-height: 501px`. No es
+   una precaución teórica: medido en el preview, a 568x320 el 0.76rem se comía
+   la «A» inicial y la «O» final de «AGREGAR AL CARRITO» (14px de texto fuera
+   del botón), y el alto de la sección ya venía desbordado 17px antes de tocar
+   nada.
 
-     formato      texto que se sale del botón
-                  hoy (11,5px)   con 0.76rem   con min-height
-      568x320        10px           14px           10px
-      667x375         0px            3px            0px
-      736x414         0px            0px            0px
-      844x390         0px            0px            0px
+   **Pero el permiso para partir el texto sí entra ahí, y de paso arregla un
+   defecto anterior a esta ronda.** A 568x320, con los 11,5px de hoy, el texto
+   ya se salía del botón sin que nadie lo hubiera tocado:
 
-   Ahí no hay ningún tamaño que cumpla la guía y quepa: a 568x320 el texto sólo
-   entra limpio a 10px, y el alto disponible ya está desbordado 17px antes de
-   tocar nada, así que apilar tampoco es opción. La columna «hoy» deja ver que
-   a 568x320 el texto ya iba pegado a los bordes antes de esta ronda; es un
-   apretón anterior a este cambio y se queda tal cual, porque arreglarlo pedía
-   bajar la letra o tocar el interletrado, y las dos cosas son rediseño.
+     formato    texto / hueco interior     con white-space: normal
+      568x320     157 / 139  se sale         91 / 139  en dos líneas
+      667x375     157 / 159  entra          157 / 159  igual, una línea
+      736x414     157 / 159  entra          157 / 159  igual
+      844x390     157 / 159  entra          157 / 159  igual
+      896x414     157 / 159  entra          157 / 159  igual
 
-   `min-height: 800px` en el apilado no es el valor original (era 501px): lo
-   corrige el bloque O, al final de esta hoja, con el barrido de alturas que
-   demuestra que por debajo de 800px el flotante de WhatsApp cae encima del
-   botón apilado.
+   O sea: sólo cambia donde estaba roto. Y el alto no estorba, porque las dos
+   líneas ocupan 24px dentro de un botón de 52px. (Al comprobarlo en captura,
+   ojo: en apaisado corto el banner de cookies se posa encima de la fila y
+   tapa la primera línea; es el banner, no la maqueta.)
    -------------------------------------------------------------------------- */
-@media (max-width: 349px) and (min-height: 667px) {
-  .page-home .feature-hero .hero-ctas {
-    flex-wrap: wrap !important;
-  }
-
+@media (max-width: 899px) {
   .page-home .feature-hero .hero-ctas .btn {
-    flex: 1 1 100% !important;
-    font-size: 0.76rem !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
   }
 }
 
-@media (min-width: 350px) and (max-width: 419px) and (min-height: 620px) {
-  .page-home .feature-hero .hero-ctas {
-    flex-wrap: wrap !important;
-  }
-
-  .page-home .feature-hero .hero-ctas .btn {
-    flex: 1 1 100% !important;
-    font-size: 0.76rem !important;
-  }
-}
-
-@media (min-width: 420px) and (max-width: 899px) and (min-height: 501px) {
+@media (max-width: 899px) and (min-height: 501px) {
   .page-home .feature-hero .hero-ctas .btn {
     font-size: 0.76rem !important;
   }
 }
+
 /* --------------------------------------------------------------------------
-   O. El flotante de WhatsApp no puede caer sobre el CTA apilado
+   O. El flotante de WhatsApp, a 44px en las pantallas más estrechas
    --------------------------------------------------------------------------
    Al apilar los botones del producto protagonista (bloque N) la fila crece
    62px, y su borde inferior baja justo al rincón donde vive el flotante de
