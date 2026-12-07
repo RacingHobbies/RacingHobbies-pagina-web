@@ -4768,3 +4768,165 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
     pointer-events: none !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   V130. El móvil en horizontal dejaba dos tercios del texto inalcanzables
+   El bloque de arriba (línea ~3603) sujeta cada sección de página interna a
+   una pantalla exacta en móvil apaisado y declara su intención en el
+   comentario: «las secciones largas se desplazan dentro de su propia
+   pantalla». Para que eso funcione, un segundo bloque convierte las ocho
+   secciones con texto largo en scrollers internos (`overflow-y: auto`,
+   `overscroll-behavior: contain`).
+
+   El problema es que ese scroller interno no se puede tocar. Lenis arranca
+   con `syncTouch: true` —lo explica el propio `js/main.js` en la línea 286—
+   y «se apropia del gesto táctil de toda la página»; por eso el carrito y el
+   modal llevan `data-lenis-prevent`. Estas ocho secciones no lo llevan, así
+   que el dedo nunca llega a ellas.
+
+   Medido en producción a 853x400 con gestos táctiles reales por CDP (los
+   fotogramas no lo detectan, el dedo sí). Un barrido hacia arriba dentro de
+   la sección de garantía: `scrollTop` de la sección 0 -> 0, scroll de la
+   página 305 -> 531. El gesto se lo queda la página entera y el contenido de
+   dentro no se mueve ni un píxel:
+
+     garantía    se ven 400px de 1115 ->  715px inalcanzables
+     privacidad  se ven 400px de 1492 -> 1092px inalcanzables
+     nosotros    se ven 400px de 1193 ->  793px inalcanzables
+     contacto    se ven 400px de 1464 -> 1064px inalcanzables
+     catálogo    se ven 400px de  541 ->  141px inalcanzables
+     pit-band    se ven 400px de  470 ->   70px inalcanzables
+
+   No se arregla poniendo `data-lenis-prevent` en las ocho secciones: Lenis
+   mira `closest('[data-lenis-prevent]')` sin comprobar si el elemento tiene
+   algo que desplazar, así que el atributo fijo en el HTML dejaría la rueda
+   muerta sobre esas mismas secciones en escritorio. Tendría que ponerlo y
+   quitarlo JavaScript al rotar, para ganar un scroller anidado de 400px de
+   alto sin indicador visible: más piezas y peor lectura.
+
+   Se deja que crezcan, que es además lo que ya hacen en móvil vertical: el
+   propio autor puso `min-height: auto` para `(width <= 899px)` y este bloque
+   apaisado se lo volvía a quitar. Se conserva `min-height: 100svh` para que
+   la cadencia de una escena por pantalla siga valiendo cuando el contenido
+   es corto; sólo se permite pasar de ahí cuando no cabe.
+
+   `overflow: visible` no reintroduce desborde lateral: `main` ya es
+   `overflow: clip` (comprobado en el nodo, no sólo en la hoja), así que las
+   capas de atmósfera siguen recortadas contra el mismo borde de antes.
+
+   La especificidad lleva `html` delante —(0,2,4) frente a los (0,2,3) de los
+   dos bloques de arriba— para no depender de que esta hoja siga siendo la
+   última. Ver también la nota sobre `max-height` y `svh`: estas media
+   queries usan el viewport grande, por eso el corte está en 500px de alto.
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 500px) {
+  html body:not(.page-home) main > section.catalog-section,
+  html body:not(.page-home) main > section.contact-form-section,
+  html body:not(.page-home) main > section.legal-section,
+  html body:not(.page-home) main > section.about-story-section,
+  html body:not(.page-home) main > section.about-vision-section,
+  html body:not(.page-home) main > section.service-catalog-section,
+  html body:not(.page-home) main > section.service-cta-section,
+  html body:not(.page-home) main > section.pit-band,
+  html body:not(.page-home) main > .pin-spacer > section.catalog-section,
+  html body:not(.page-home) main > .pin-spacer > section.contact-form-section,
+  html body:not(.page-home) main > .pin-spacer > section.legal-section,
+  html body:not(.page-home) main > .pin-spacer > section.about-story-section,
+  html body:not(.page-home) main > .pin-spacer > section.about-vision-section,
+  html body:not(.page-home) main > .pin-spacer > section.service-catalog-section,
+  html body:not(.page-home) main > .pin-spacer > section.service-cta-section,
+  html body:not(.page-home) main > .pin-spacer > section.pit-band {
+    height: auto !important;
+    min-height: 100svh !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overscroll-behavior: auto !important;
+  }
+
+  /* El catálogo necesita las tres piezas sueltas, no sólo la sección.
+
+     El contenedor repetía el mismo tope por su cuenta (`height: 100svh`,
+     línea ~3657) y la rejilla de productos es un hijo flexible con
+     `flex: 1 1 0` y `overflow-y: auto` (`.page-catalog .catalog-section
+     .prod-grid`, línea ~3680). Dentro de un contenedor de 400px, los filtros
+     y el contador se llevan el alto entero y a la rejilla no le queda nada:
+     medido en producción a 853x400, `#catalog-grid` tiene
+     `height: 0px` con `scrollHeight: 29059`. Es decir, el catálogo en
+     horizontal no enseña ni un producto de los 207.
+
+     Soltar sólo la sección lo subía de 0px a 112px, que sigue siendo una
+     mirilla sobre 29059px. Se suelta también la rejilla: en apaisado fluye
+     como en vertical y se recorre con el scroll normal de la página. */
+  html body.page-catalog main > section.catalog-section > .container {
+    height: auto !important;
+    min-height: 100svh !important;
+  }
+
+  html body.page-catalog main > section.catalog-section .prod-grid {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    overflow-y: visible !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   V131. En móvil apaisado el carril pasaba POR DENTRO del titular
+   A `(orientation: landscape) and (height <= 500px)` los dos carriles de la
+   portada dejan de apilar cabecera y pista y pasan a dos carriles laterales:
+
+     grid-template-columns: minmax(178px, .82fr) minmax(0, 2fr)
+
+   La colocación es correcta —medido a 853x400, las columnas resuelven a
+   192.4px y 469.3px, y `.vitrina-head` cae en la primera, x=143..336—. Lo que
+   falla es que esa primera columna es transparente mientras la pista mide
+   2655px y barre la sección entera (x=-1233..1422). La cabecera lleva
+   `z-index: 3`, así que su texto va delante, pero entre las letras se leía la
+   ficha de debajo: sobre «MODELOS DESTACADOS» se veían a la vez el nombre
+   «Tamiya Lancia Delta Integrale TT-02», su categoría y la etiqueta «TOP
+   VENTAS». Dos textos legibles pisados uno encima del otro.
+
+   No es un fallo de colocación, así que no se toca la rejilla: lo que falta
+   es el fondo del carril de la cabecera. Se le da el negro de la sección
+   (`rgb(0, 0, 0)`, leído del nodo) para que las fichas pasen POR DETRÁS, que
+   es como se lee un carril lateral.
+
+   El negro tiene que llegar hasta el borde izquierdo de la sección, no sólo
+   hasta la caja de la cabecera: entre x=0 y x=143 están los 24px de margen
+   del contenedor más sus 119.4px de `padding-left`, y por ahí también
+   asomaban las fichas. Se resuelve con la sombra, no con márgenes negativos
+   —que descuadrarían la columna— ni con un pseudo-elemento posicionado a
+   mano contra unos valores que son `clamp()`:
+
+     box-shadow: -100vw 0 0 100vw #000
+
+   El desplazamiento de -100vw y el mismo valor de extensión dejan el borde
+   derecho de la sombra exactamente donde acaba la cabecera (x=336) y estiran
+   los otros tres lados fuera de la pantalla. El `overflow: hidden` que la
+   sección ya tenía la recorta. La columna 2 arranca en x=360, así que la
+   pista no pierde ni un píxel de los suyos.
+
+   `align-self: stretch` es necesario aparte: la cabecera medía y=74..243
+   dentro de una fila de y=74..376, y por los 133px de abajo se veían el
+   precio y el botón «Agregar» de la ficha que iba pasando.
+   -------------------------------------------------------------------------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  /* El hueco entre columnas (23.9px) quedaba como una ranura por la que
+     seguía asomando la ficha de detrás: con el botón verde «Agregar» justo
+     ahí se leían tres astillas verdes pegadas al borde del carril. Se pone a
+     cero para que la pista empiece donde acaba la cabecera; los `fr` reparten
+     esos 24px entre las dos columnas, así que el carril de la cabecera gana
+     7px y la pista 17px. Nada que recalcular: el recorrido de la pista sale
+     de su `scrollWidth`. */
+  html.lando-anim .page-home .home-showcase.rh-rail-built > .container,
+  html.lando-anim .page-home .editorial-garage.rh-rail-built > .container {
+    column-gap: 0 !important;
+  }
+
+  html.lando-anim .page-home .home-showcase.rh-rail-built > .container > .vitrina-head,
+  html.lando-anim .page-home .editorial-garage.rh-rail-built > .container > .sec-head {
+    align-self: stretch !important;
+    justify-content: center !important;
+    background: #000 !important;
+    box-shadow: -100vw 0 0 100vw #000 !important;
+  }
+}
