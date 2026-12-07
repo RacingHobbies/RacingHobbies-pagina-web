@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/",
+    "/catalogo",
+    "/contacto",
+    "/nosotros",
+    "/servicio-tecnico",
+    "/garantia",
+    "/privacidad",
+    "/404",
+    "/index.html",
+    "/catalogo.html",
+    "/contacto.html",
+    "/nosotros.html",
+    "/servicio-tecnico.html",
+    "/garantia.html",
+    "/privacidad.html",
+    "/404.html",
+    "/assets/*",
+    "/css/*",
+    "/js/*",
+    "/.well-known/*",
+    "/favicon.ico",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/site.webmanifest"
+  ]
+}
