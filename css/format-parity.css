@@ -4205,9 +4205,12 @@ body.menu-open .site-header.header-away .logo {
    ancho útil del botón en teléfono es de 92 a 113px y la etiqueta "Agregar"
    cabe de sobra.
 
-   No se tocan `.hero-ctas .btn` (11.5), `.kicker` (12), `.chip-count` (9.7)
-   ni `.pit-band .btn` (12.2): ésos ya eran idénticos en ambos formatos, y
-   subir los del hero empujaría las etiquetas bajo el botón flotante.
+   No se tocan `.kicker` (12), `.chip-count` (9.7) ni `.pit-band .btn` (12.2):
+   ésos ya eran idénticos en ambos formatos. `.hero-ctas .btn` (11.5) tampoco
+   se tocaba aquí, y la razón que se daba —«subir los del hero empujaría las
+   etiquetas bajo el botón flotante»— **ya no vale**: el flotante se aparta
+   solo desde el bloque P, y medida la fila no crece ni un píxel. Se suben en
+   el bloque V, al final de esta hoja.
    -------------------------------------------------------------------------- */
 @media (max-width: 1023px) {
   small {
@@ -5211,4 +5214,69 @@ body.page-home .site-header.header-away .logo {
 body.page-home.menu-open .site-header.header-away .logo {
   transform: none !important;
   pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   V. Los CTA del hero superior cumplen el 0.76rem de la guía
+   --------------------------------------------------------------------------
+   `.github/STYLE_GUIDE.md` fija `.btn` en **0.76rem** y «Ver catálogo» /
+   «Servicio técnico» iban a 11,5px en vertical y 10,9px en apaisado, en todos
+   los formatos. Eran los dos últimos `.btn` del sitio por debajo de la guía.
+
+   El bloque H los dejó fuera porque subirlos «empujaría las etiquetas bajo el
+   botón flotante». Eso ya no pasa: el flotante se aparta solo (bloque P), y
+   medido ahora **la fila no crece**, porque `.btn` tiene el alto fijado y el
+   texto largo se parte dentro, igual que en el bloque N:
+
+     formato     tamaño        fila      botones          sección   docX
+      320x568   11,5 -> 12,2   54 -> 54  128x54 154x54    568/568   320/320
+      320x640   11,5 -> 12,2   54 -> 54  128x54 154x54    640/640   320/320
+      320x667   11,5 -> 12,2   54 -> 54  128x54 154x54    667/667   320/320
+      360x640   11,5 -> 12,2   54 -> 54  144x54 172x54    640/640   360/360
+      375x667   11,5 -> 12,2   54 -> 54  153x54 182x54    667/667   375/375
+      375x812   11,5 -> 12,2   54 -> 54  153x54 182x54    812/812   375/375
+      390x844   11,5 -> 12,2   54 -> 54  160x54 190x54    844/844   390/390
+      414x736   11,5 -> 12,2   54 -> 54  162x54 192x54    736/736   414/414
+      430x932   11,5 -> 12,2   54 -> 54  164x54 194x54    932/932   430/430
+      568x320   10,9 -> 12,2   42 -> 42  150x42 181x42    320/320   568/568
+      667x375   10,9 -> 12,2   42 -> 42  155x42 186x42    375/375   667/667
+      768x1024  11,5 -> 12,2   54 -> 54  169x54 199x54      ok      768/768
+      820x1180  11,5 -> 12,2   54 -> 54  169x54 199x54      ok      820/820
+
+   Ni un recorte (texto contra el hueco interior, ancho y alto), ni desborde de
+   sección, ni scroll horizontal.
+
+   **El corte en 899px no es por si acaso.** De 900px en adelante `.hero-ctas`
+   deja de medirse por su contenido y pasa a `width: 370px` clavados, que es
+   justo lo que suman los dos botones a 11,5px más los 16px de hueco. A
+   0.76rem suman 384, así que el segundo CTA se iría a una segunda línea y la
+   fila pasaría de 54 a 124px. Medido en los dos lados del corte:
+
+     ancho   fila antes      fila con 0.76rem
+      830    370x54          384x54   (crece a lo ancho, una sola línea)
+      850    370x54          384x54
+      870    370x54          384x54
+      890    370x54          384x54
+      899    370x54          384x54
+      900    370x54          370x124  <- el segundo botón baja de línea
+      920    370x54          370x124
+
+   O sea: la guía se aplica en todo el tramo donde cabe sin tocar la maqueta, y
+   el escritorio se queda como está porque ahí cumplirla significaría partir en
+   dos la fila de CTAs de la portada, que es rediseño y no es lo que pide la
+   guía.
+
+   `text-align` y `justify-content` van porque sin ellos las dos líneas salen
+   pegadas a la izquierda dentro del botón: el `.btn` es `display: flex` y el
+   texto suelto se alinea al principio. Con ellos, el desplazamiento del texto
+   en los que siguen en una línea cambia como mucho 1px.
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+  .page-home .hero .hero-ctas .btn {
+    font-size: 0.76rem !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
 }
