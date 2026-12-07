@@ -4279,11 +4279,12 @@ body.menu-open .site-header.header-away .logo {
    sin recorte de nombre y sin desborde del documento. La dispersión de altos
    pasa de 0 a 17px, exactamente la misma que el teléfono ya tiene a 320.
 
-   Nota para quien venga después: `.prod-grid .prod-name button` (9px) y
-   `.prod-grid .prod-sku` son reglas MUERTAS. El JS crea
-   `<h3 class="prod-name"><a>…</a></h3>`, no un `button`, y sólo añade
-   `.prod-sku` cuando el producto trae `code`, que hoy ninguno trae. Por eso
-   el `-webkit-line-clamp: 3` tampoco está actuando.
+   Nota para quien venga después: `.prod-grid .prod-name button` (9px) es una
+   regla MUERTA. El JS crea `<h3 class="prod-name"><a>…</a></h3>`, no un
+   `button`, y por eso el `-webkit-line-clamp: 3` tampoco está actuando.
+   (Aquí decía además que `.prod-grid .prod-sku` estaba muerta «porque ningún
+   producto trae `code`»: era falso, lo traen 146 de 207. Corregido en el
+   bloque J, al final de este fichero.)
    -------------------------------------------------------------------------- */
 @media (min-width: 600px) and (max-width: 899px) {
   .prod-grid .prod-name {
@@ -4358,5 +4359,147 @@ body.menu-open .site-header.header-away .logo {
     flex: 0 0 auto !important;
     width: var(--rh-card-w) !important;
     min-width: 0 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   J. El código de producto salía a 8-9px, y la nota que decía que esta
+      regla estaba muerta era falsa
+   --------------------------------------------------------------------------
+   En el bloque H bis de más arriba dejé escrito que `.prod-grid .prod-sku`
+   era una regla muerta «porque ningún producto trae `code`». **Es falso.**
+   `js/data.js` guarda los 146 productos del monomarca Louis con las claves
+   entre comillas (`"code":"LNBA205"`), de modo que buscar `\bcode\s*:` no
+   devuelve ninguno y parece que no existen. Los hay: 146 de 207 fichas
+   imprimen su código, y se lee «Código LNBA205» a 320px en el catálogo.
+
+   Lo que esas reglas hacían, medido con getComputedStyle sobre el `<p>`:
+
+     ancho    tamaño
+      320      9px
+      375      9px
+      600      8px      <- el valor más pequeño de todo el sitio
+      768      8px
+      899      8px
+     1024     11,5px
+     1440     11,5px
+
+   Dos defectos a la vez: 3,5px menos que en escritorio, y una inversión
+   dentro del propio teléfono (8px en la tableta, por debajo de los 9px de un
+   móvil estrecho). Se devuelve al tamaño de escritorio, `0.72rem`.
+
+   Por qué 11px por debajo de 360px y no 0.72rem también ahí: la ficha mide
+   141px a 320 y el código más largo deja de caber en una línea justo entre
+   11 y 11,5px. Simulado sobre los 146 códigos en el catálogo real:
+
+     ancho   ficha    9,5px        11px         11,5px
+      320    141px   1 línea      1 línea      2 líneas   <- se parte
+      360    161px   1 línea      1 línea      1 línea
+      375    169px   1 línea      1 línea      1 línea
+      414    188px   1 línea      1 línea      1 línea
+      600    179px   1 línea      1 línea      1 línea
+      768    235px   1 línea      1 línea      1 línea
+      899    278px   1 línea      1 línea      1 línea
+
+   El alto de ficha sube 2px a 320 y 1px en el resto, y como la cuadrícula
+   iguala los altos de cada fila no cambia la simetría. No se toca el
+   `letter-spacing: 0.06em` que ya traía el teléfono: el defecto era el
+   tamaño, no el interletraje.
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+  .prod-grid .prod-sku {
+    font-size: 0.72rem !important;
+  }
+}
+
+@media (max-width: 359px) {
+  .prod-grid .prod-sku {
+    font-size: 11px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   K. Los rótulos de /contacto ("Dirección", "Teléfonos"…) salían a 9px
+   --------------------------------------------------------------------------
+   `.info-item h3` es el rótulo de cada dato de contacto. En escritorio mide
+   los 0.78rem que le da `typography.css`; por debajo de 900px una regla de
+   este mismo fichero lo bajaba a 9px fijos:
+
+     ancho    tamaño
+      320      9px
+      375      9px
+      768      9px
+     1440     12,5px
+
+   3,5px de diferencia en el rótulo que organiza toda la columna de datos.
+   Simulado sobre los rótulos reales de /contacto.html, devolverlo a 0.78rem
+   no parte ninguno ni desborda la tarjeta en ningún ancho; sólo la hace
+   1-3px más alta:
+
+     ancho   alto tarjeta a 9px → a 12,5px
+      320          193  →  196
+      360          186  →  189
+      375          173  →  177
+      414          154  →  157
+      600          143  →  147
+      768          128  →  131
+      899          185  →  188
+
+   Se acota a `body.page-contact` a propósito. El otro sitio donde vive
+   `.info-item` es la sección «Estamos en Quito» de la portada, que tiene su
+   propio presupuesto de alto («una pantalla, no una y media») y sus propias
+   reglas por `max-height`: ésas no se tocan. Tampoco se toca el
+   `letter-spacing: 0.07em` del teléfono; el defecto era el tamaño.
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+  body.page-contact .info-item h3 {
+    font-size: 0.78rem !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   L. Instagram / TikTok / Facebook se leían a 8,3px en el teléfono
+   --------------------------------------------------------------------------
+   `styles.css` le pone a los tres enlaces de comunidad
+   `font-size: clamp(0.52rem, 2.3vw, 0.72rem)`. El suelo de ese clamp —0.52rem,
+   8,32px— es el texto más pequeño de todo el sitio después del código de
+   producto, y son **botones**: `AGENTS.md` fija `.btn` en 0.76rem.
+
+     ancho    tamaño
+      320      8,3px
+      375      8,6px
+      414      9,5px
+      768     11,5px
+     1440     12,2px
+
+   El clamp se escribió junto a un `flex-wrap: nowrap` para que los tres no se
+   partieran en dos filas por debajo de ~390px (sumaban 56px de alto y sacaban
+   la sección de la pantalla). Ese riesgo lo cubre el `nowrap`, no el tamaño:
+   con `nowrap` los botones ya no pueden envolver, sólo encogerse, y lo que
+   hay que vigilar es que el texto no se corte dentro del botón. Medido en el
+   sitio real como `scrollWidth − clientWidth` de cada botón, subiéndolos a
+   12,2px:
+
+     ancho   texto cortado   desborde de fila   alto de sección   scroll h.
+      320          0                0              sin cambio         0
+      360          0                0              sin cambio         0
+      375          0                0              sin cambio         0
+      390          0                0              sin cambio         0
+      414          0                0              sin cambio         0
+      430          0                0              sin cambio         0
+      540          0                0              sin cambio         0
+      768          0                0              sin cambio         0
+
+   El indicador no es complaciente: aplicado a los dos botones del producto
+   protagonista («Agregar al carrito» / «Ver ficha»), que sí van apretados,
+   delata 7, 13, 17 y 22px de texto cortado a 320px. Ésos se quedan como
+   están, con su clamp, porque ahí el suelo es necesario de verdad.
+
+   El `min-height: 50px` del botón no cambia, así que el alto de la fila y el
+   presupuesto de la escena fijada siguen intactos.
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+  .page-home .community-section .social-links .btn {
+    font-size: 0.76rem !important;
   }
 }
