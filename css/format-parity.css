@@ -4930,3 +4930,103 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
     box-shadow: -100vw 0 0 100vw #000 !important;
   }
 }
+/* --------------------------------------------------------------------------
+   Q. «Cómo llegar» deja de ser más pequeño en el teléfono que en el escritorio
+   --------------------------------------------------------------------------
+   El CTA del mapa es el único control que seguía encogiendo al bajar de
+   tamaño de pantalla: 11,2px en teléfono contra 12,2px de 768px en adelante.
+   Lo fijaba un `0.7rem` de esta misma hoja, puesto por precaución cuando se
+   ajustó el presupuesto de alto de la tarjeta del mapa.
+
+   Esa precaución no hacía falta: el botón tiene alto propio (50px) y sobra
+   ancho. Medido a 0.76rem, nada se mueve —ni el alto del botón, ni el de la
+   tarjeta, ni el de la sección, ni aparece recorte ni desborde:
+
+     formato      alto botón   alto tarjeta   alto sección   recorte
+      320x568      50 -> 50     50 -> 50       642 -> 642      0
+      320x812      50 -> 50     50 -> 50       812 -> 812      0
+      360x640      50 -> 50     50 -> 50       640 -> 640      0
+      375x667      50 -> 50     50 -> 50       667 -> 667      0
+      414x896      50 -> 50     50 -> 50       896 -> 896      0
+      430x932      50 -> 50     50 -> 50       932 -> 932      0
+      599x900      50 -> 50     50 -> 50       900 -> 900      0
+
+   La franja apaisada (`0.62rem` por alto, más arriba) se queda como está: ahí
+   el presupuesto de alto sí es real y la sección ya va justa.
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) and (orientation: portrait) {
+  .page-home .home-location .map-card .map-cta {
+    font-size: 0.76rem !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   R. El nombre del producto deja de ser un objetivo táctil de 15px
+   --------------------------------------------------------------------------
+   En la ficha, el nombre es `<h3 class="prod-name"><a>`, y ese enlace es
+   `display: inline` sin relleno: su caja de toque mide exactamente la línea
+   de texto. Medido en teléfono, 15px de alto cuando el nombre cabe en una
+   línea —por debajo de los 24px que pide la pauta de objetivo táctil—, 32px
+   con dos líneas y 48px con tres.
+
+   La tarjeta tiene otro control grande para el mismo producto (el botón de la
+   imagen, `button.prod-media`), así que no es un callejón sin salida; pero
+   apuntar al nombre con el pulgar en una línea de 15px sí lo era.
+
+   El relleno vertical de un enlace en línea NO afecta a la maqueta —las
+   márgenes verticales no cuentan en una caja en línea, y el relleno sólo
+   agranda la caja de toque—, así que esto no mueve un píxel. Se reparte 4px
+   arriba (el hueco exacto hasta `.prod-cat`) y 6px abajo (el hueco exacto
+   hasta `.prod-foot`), de modo que no se pisa con nada:
+
+     ancho   alto de la caja de toque        alto de la tarjeta
+      320    15/32/48  ->  25/42/58           315 -> 315
+      375    15/32     ->  25/42              326 -> 326
+      414    15/32     ->  25/42              345 -> 345
+
+   Comprobado con `elementFromPoint` en los dos bordes nuevos: devuelven el
+   enlace del nombre, y el botón «Agregar» sigue devolviéndose a sí mismo.
+   -------------------------------------------------------------------------- */
+.prod-card .prod-name a {
+  padding-block: 4px 6px;
+}
+
+/* --------------------------------------------------------------------------
+   S. Dos etiquetas más que encogían en el teléfono
+   --------------------------------------------------------------------------
+   Salieron de un barrido genérico: en vez de una lista de selectores escrita
+   a mano, se recogió el tamaño de letra de TODO elemento visible con texto
+   propio a 1440px y a 320px, en las ocho páginas, y se comparó. De los 107
+   controles y etiquetas de escala UI (<=16px), éstos dos encogían sin que
+   hubiera un motivo de espacio:
+
+     elemento                         escritorio   teléfono
+     `.consent-banner .btn`             12,2px      11,5px     (las ocho páginas)
+     `.home-location .info-item h3`     11,5px       9,6px     (portada)
+
+   Los botones del aviso de cookies son `.btn`, y la guía fija `.btn` en
+   0.76rem; 11,5px es 0.72rem. Medido a 0.76rem no cambia nada: ni el alto del
+   aviso (235/183/164px según formato), ni el de los botones (42px), ni el
+   número de filas, ni aparece recorte.
+
+   El `h3` de la tarjeta de ubicación se quedó fuera de la ronda de paridad
+   anterior por el presupuesto de alto de esa sección. Medido ahora, ese
+   presupuesto aguanta: la sección no se mueve en 320x812, 360x640, 375x667,
+   414x896 ni 599x900, y en 320x568 crece 8px sin desbordar (642 -> 650).
+
+   Lo que NO se toca, y es deliberado: `p.sec-sub`, `p.statement-sub`,
+   `span.rc` y los `li` de garantía también miden menos en el teléfono
+   (16 -> 12,5px el mayor salto). Ésos son texto corrido, no etiquetas de
+   interfaz: su escalado es la rampa tipográfica del sitio y cambiarla es
+   rediseño, no responsive. `p.prod-sku` baja de 11,5 a 11px por debajo de
+   360px de ancho, y eso es el escalón del bloque J, puesto a propósito.
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+  .consent-banner .btn {
+    font-size: 0.76rem !important;
+  }
+
+  .page-home .home-location .info-item h3 {
+    font-size: 0.72rem !important;
+  }
+}
