@@ -4,13 +4,13 @@ set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_DIR"
 
-# Versiones fijadas: compilaciones reproducibles y menor riesgo de cadena
-# de suministro que ejecutar paquetes cambiantes con la etiqueta "latest".
-LIGHTNINGCSS_VERSION="1.33.0"
-TERSER_VERSION="5.49.0"
+# Versiones fijadas y base de navegadores: en un solo sitio para que el
+# verificador de frescura compile EXACTAMENTE igual que este script.
+# shellcheck source=scripts/build-config.sh
+source "${PROJECT_DIR}/scripts/build-config.sh"
 
 for source in styles typography community-fix home-responsive format-parity cta-cards; do
-  npx --yes "lightningcss-cli@${LIGHTNINGCSS_VERSION}" --minify "css/${source}.css" -o "css/${source}.min.css"
+  npx --yes "lightningcss-cli@${LIGHTNINGCSS_VERSION}" --minify --targets "${CSS_TARGETS}" "css/${source}.css" -o "css/${source}.min.css"
 done
 
 for source in config data main catalog contact analytics consent gtm-loader frame-guard; do
