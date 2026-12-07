@@ -4629,8 +4629,13 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
    a 568x320 el texto ya iba pegado a los bordes antes de esta ronda; es un
    apretón anterior a este cambio y se queda tal cual, porque arreglarlo pedía
    bajar la letra o tocar el interletrado, y las dos cosas son rediseño.
+
+   `min-height: 800px` en el apilado no es el valor original (era 501px): lo
+   corrige el bloque O, al final de esta hoja, con el barrido de alturas que
+   demuestra que por debajo de 800px el flotante de WhatsApp cae encima del
+   botón apilado.
    -------------------------------------------------------------------------- */
-@media (max-width: 419px) and (min-height: 501px) {
+@media (max-width: 419px) and (min-height: 800px) {
   .page-home .feature-hero .hero-ctas {
     flex-wrap: wrap !important;
   }
@@ -4644,5 +4649,68 @@ a.rh-nav-link[aria-current="page"]:focus-visible {
 @media (min-width: 420px) and (max-width: 899px) and (min-height: 501px) {
   .page-home .feature-hero .hero-ctas .btn {
     font-size: 0.76rem !important;
+  }
+}
+/* --------------------------------------------------------------------------
+   O. El flotante de WhatsApp no puede caer sobre el CTA apilado
+   --------------------------------------------------------------------------
+   Al apilar los botones del producto protagonista (bloque N) la fila crece
+   62px, y su borde inferior baja justo al rincón donde vive el flotante de
+   WhatsApp. Medido con la sección en reposo —su borde superior alineado con
+   el del viewport, que es como se ve al llegar a ella—, comparando la misma
+   página con y sin el apilado:
+
+     alto    sin apilar          apilado (bloque N tal como se fusionó)
+      568    10..22px encima     34px encima      <- ya pisaba, y peor
+      640    0, justo al ras     19..31px encima  <- lo rompía el apilado
+      700    18..31px libres     12..13px encima  <- lo rompía el apilado
+      812    24..52px libres     7px encima en 341..349
+      896    60..88px libres     29..57px libres
+
+   O sea: el apilado sólo cabe de verdad en los teléfonos altos. El barrido
+   por alturas, ya con el flotante en su forma pequeña por debajo de 350px,
+   da un corte limpio (negativo = pisa):
+
+     alto     320    341    375    414
+      700     -13    -13      0     -1
+      720      -6     -6    -22    -23
+      740      -1     -1    -17    -18
+      760      +5     +5    -11    -12
+      780     +11    +11     -4     -6
+      800     +17    +17     +2     +1
+      812     +21    +21     +5     +4
+
+   De 800px de alto en adelante libra en los cuatro anchos; por debajo, no hay
+   altura que repartir. Así que el apilado se limita a esa franja y el resto de
+   formatos se queda exactamente como estaba antes del bloque N: una fila y el
+   tamaño que ya tenían. Es la parte honesta del arreglo: en un teléfono bajo,
+   cumplir el 0.76rem de la guía costaría poner el flotante encima del CTA, y
+   eso es peor que una letra pequeña.
+
+   Entre 800 y 812px de alto y por debajo de 350px de ancho el flotante todavía
+   rozaría (-7px), así que ahí toma la forma pequeña con la que esta misma hoja
+   ya lo resuelve en vertical de pantalla baja: 44px —el objetivo táctil
+   mínimo—, pegado al borde inferior y a 4px del derecho. No se oculta, como en
+   las otras seis páginas, porque en la portada es el único acceso fijo a
+   WhatsApp.
+
+   Queda sin tocar el solape ANTERIOR a todo esto: a 568px de alto el flotante
+   ya caía 10..22px sobre el botón sin apilar nada. Cerrarlo pide que el
+   flotante se aparte mientras la sección está en pantalla —como ya hace
+   `body.rh-rail-active` con los carriles—, y eso es JavaScript y un cambio de
+   comportamiento en la portada, no un ajuste de formato.
+   -------------------------------------------------------------------------- */
+@media (orientation: portrait) and (max-width: 349px) and (min-height: 800px) {
+  body.page-home .wa-float {
+    right: 4px !important;
+    bottom: 0 !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+  }
+
+  body.page-home .wa-float::before {
+    width: 23px !important;
+    height: 23px !important;
   }
 }
