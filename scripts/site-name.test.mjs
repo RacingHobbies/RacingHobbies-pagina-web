@@ -79,6 +79,22 @@ test('todas las páginas públicas declaran og:site_name y application-name cons
   }
 });
 
+// Google trata el alt de una imagen enlazada como el texto del enlace. El logo de
+// cabecera y pie enlaza a la portada desde todas las páginas: con alt="" esos
+// enlaces no le decían a Google cómo se llama el sitio (el aria-label del <a>
+// sirve a los lectores de pantalla, pero no es texto de enlace para Google).
+test('el logo que enlaza a la portada nombra el sitio en su texto alternativo', () => {
+  const pages = fs.readdirSync(root).filter(file => file.endsWith('.html'));
+  let logos = 0;
+  for (const page of pages) {
+    for (const [link] of read(page).matchAll(/<a class="logo"[^>]*>[\s\S]*?<\/a>/g)) {
+      logos++;
+      assert.match(link, /<img class="logo-img"[^>]*\salt="Racing Hobbies Ecuador"/, page + ': ' + link.slice(0, 120));
+    }
+  }
+  assert.ok(logos >= 13, 'se esperaban los 13 logos de cabecera y pie, hay ' + logos);
+});
+
 test('el manifiesto web declara el nombre de sitio esperado', () => {
   const manifest = JSON.parse(read('site.webmanifest'));
   assert.equal(manifest.name, 'Racing Hobbies Ecuador');
