@@ -23,7 +23,7 @@ function fixture(t) {
   for (const name of ['index', 'catalogo', 'contacto', 'nosotros', 'servicio-tecnico', 'garantia', 'privacidad', '404']) {
     put(name + '.html', '<script src="js/app.js?v=1" integrity="sha256-' + sri + '"></script>');
   }
-  for (const name of ['js/app.js', 'css/app.css', 'assets/image.png', '.well-known/security.txt', '.htaccess', '_headers', '_redirects', '.nojekyll', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'favicon.ico']) put(name);
+  for (const name of ['js/app.js', 'css/app.css', 'assets/image.png', '.well-known/security.txt', '.htaccess', '_headers', '_redirects', '.nojekyll', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'favicon.ico', '_routes.json']) put(name);
   put('js/data.js', 'const RH_PRODUCTS = []; const RH_CATEGORIES = [];');
   put('css/seo.css', '/* fixture */');
   return { root, put };
@@ -119,6 +119,37 @@ test('genera una salida Cloudflare separada sin configuración Apache', t => {
   assert.equal(fs.existsSync(path.join(result.destination, '.htaccess')), false);
   assert.equal(fs.readFileSync(path.join(result.destination, '_headers'), 'utf8'), 'fixture');
   assert.equal(fs.existsSync(path.join(result.destination, 'index.html')), true);
+  // Pages sólo respeta `_routes.json` dentro del directorio de salida.
+  assert.equal(fs.readFileSync(path.join(result.destination, '_routes.json'), 'utf8'), 'fixture');
+});
+
+test('el paquete Apache no arrastra la configuración de rutas de Cloudflare', t => {
+  const { root } = fixture(t);
+  const result = buildRelease(root);
+  assert.equal(fs.existsSync(path.join(result.destination, '_routes.json')), false);
+});
+
+// La auditoría corre en CI, en tuberías y en segundo plano: ninguna de sus
+// comprobaciones puede depender de que la entrada estándar sea una terminal.
+// Con stdin en tubería, un `rg` sin ruta analizaba ese stdin vacío y daba OK.
+test('la auditoría inspecciona los archivos aunque stdin sea una tubería', t => {
+  if (spawnSync('rg', ['--version']).status !== 0) return t.skip('ripgrep no está instalado');
+  const copy = fs.mkdtempSync(path.join(os.tmpdir(), 'rh-audit-test-'));
+  t.after(() => fs.rmSync(copy, { recursive: true, force: true }));
+  const skip = name => name === '.git' || name === 'node_modules' || /^\.(?:release|cloudflare)/.test(name);
+  for (const entry of fs.readdirSync(project)) {
+    if (!skip(entry)) fs.cpSync(path.join(project, entry), path.join(copy, entry), { recursive: true });
+  }
+  const audit = () => spawnSync('bash', [path.join(copy, 'scripts/security-audit.sh')], {
+    cwd: copy, input: '', encoding: 'utf8', timeout: 120000
+  });
+  const clean = audit();
+  assert.equal(clean.status, 0, clean.stdout + clean.stderr);
+  const page = path.join(copy, 'garantia.html');
+  fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace('</main>', '<button onclick="alert(1)">x</button></main>'));
+  const tampered = audit();
+  assert.notEqual(tampered.status, 0);
+  assert.match(tampered.stdout + tampered.stderr, /manejadores de evento inline/);
 });
 
 test('SRI incorrecto conserva intacta la publicación anterior', t => {

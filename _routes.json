@@ -20,6 +20,8 @@
     "/garantia.html",
     "/privacidad.html",
     "/404.html",
+    "/productos/*",
+    "/categorias/*",
     "/assets/*",
     "/css/*",
     "/js/*",

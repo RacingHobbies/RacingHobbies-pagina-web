@@ -7,9 +7,14 @@ propio.
 
 ## Revisión y despliegue continuo en Cloudflare Pages
 
-- Sitio publicado: <https://racing-hobbies.pages.dev/>. Cloudflare Pages está
-  conectado a `RacingHobbies/RacingHobbies.github.io`: cada push a `main`
-  ejecuta el empaquetado y publica automáticamente la nueva versión.
+- Sitio publicado: <https://racinghobbies.net/> (técnico:
+  <https://racing-hobbies.pages.dev/>). Cloudflare Pages está conectado a
+  `RacingHobbies/racinghobbies-pagina-web` (antes `RacingHobbies.github.io`):
+  cada push a `main` ejecuta el empaquetado y publica automáticamente la nueva
+  versión.
+- El paquete de Cloudflare incluye `_routes.json`: Pages solo lo lee desde el
+  directorio de salida, y sin él invocaría `functions/_middleware.js` en todas
+  las peticiones. Con él, el middleware solo corre en rutas inexistentes (404).
 - GitHub Pages está despublicado y usa GitHub Actions sin ningún flujo de Pages
   configurado, por lo que el repositorio no mantiene un segundo hosting público.
 - Despliegue validado: **360 archivos, 8 páginas y 86 referencias SRI**. La
@@ -206,16 +211,16 @@ iframe `noscript` de GTM, para que JavaScript desactivado tampoco pueda iniciar
 una solicitud de medición sin elección. El estado
 inicial de Consent Mode es `analytics_storage=denied`; el visitante puede
 aceptar o rechazar la medición y cambiar esa decisión en la página de
-privacidad. GTM y el cliente oficial de GA4 no se descargan mientras no exista
-una aceptación; solo al aceptar se actualiza el estado a `granted` y se activan
-las etiquetas de medición. El contenedor publicado es `GTM-PHWK4J3L` y la
-propiedad es `G-15799391904`.
+privacidad. El cliente oficial de GA4 no se descarga mientras no exista una
+aceptación; solo al aceptar se actualiza el estado a `granted` y se activa la
+medición. `js/gtm-loader.js` conserva su nombre histórico, pero carga
+únicamente ese cliente con el ID de medición `G-JB588FWM54` (ver README,
+"Medición y atribución"); ya no carga el contenedor GTM. `15799391904` es el ID
+numérico del flujo, no un ID de medición.
 
 La capa de datos no incluye campos de contacto ni el texto del pedido. Las
 búsquedas que parecen correos o teléfonos se descartan antes de entrar a la
-capa. La versión publicada de GTM mantiene únicamente la etiqueta de Google
-para `page_view`; los eventos de negocio salen por el cliente oficial de GA4
-desde la misma capa, para que cada evento llegue una sola vez. Si cambia la
-propiedad o el contenedor, actualiza primero el módulo local, sus pruebas, la
-CSP y esta documentación; después publica una nueva versión de GTM y valida
-los eventos en producción.
+capa. La vista de página y los eventos de negocio salen por el cliente oficial
+de GA4 desde la misma capa, para que cada evento llegue una sola vez. Si cambia
+la propiedad, actualiza primero el módulo local, sus pruebas, la CSP y esta
+documentación; después valida los eventos en producción.

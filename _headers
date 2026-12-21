@@ -91,6 +91,15 @@ https://:version.:project.pages.dev/*
 /*.html
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
+# Fichas y categorías que genera scripts/seo-pages.mjs al empaquetar. Se sirven
+# por ruta limpia (/productos/<id>), así que `/*.html` no las cubre y sin estas
+# reglas el borde volvía a inyectarles el beacon que la CSP bloquea.
+/productos/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/categorias/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
 /js/*
   Cache-Control: public, max-age=3600, must-revalidate
 

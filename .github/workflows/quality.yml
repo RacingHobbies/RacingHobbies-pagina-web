@@ -5,16 +5,29 @@ on:
     branches: [main]
   pull_request:
 
+# El flujo sólo lee el repositorio: sin permisos de escritura para el token.
+permissions:
+  contents: read
+
+# Un push nuevo a la misma rama o PR cancela la verificación anterior.
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/checkout@v5
         with:
-          node-version: 22
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          # La misma versión con la que compila Cloudflare Pages.
+          node-version-file: .node-version
       - name: Install audit tools
         run: sudo apt-get update && sudo apt-get install --yes ripgrep
       - name: Run regression tests
@@ -25,3 +38,8 @@ jobs:
         run: bash scripts/verify-build-freshness.sh
       - name: Build Cloudflare package
         run: node scripts/package-production.mjs --target=cloudflare
+      - name: Check Cloudflare package routing files
+        run: |
+          for file in _headers _redirects _routes.json sitemap.xml; do
+            test -f ".cloudflare-pages/$file" || { echo "Falta $file en .cloudflare-pages" >&2; exit 1; }
+          done

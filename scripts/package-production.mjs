@@ -9,9 +9,14 @@ const pages = ['index.html', 'catalogo.html', 'contacto.html', 'nosotros.html',
   'servicio-tecnico.html', 'garantia.html', 'privacidad.html', '404.html'];
 const common = [...pages, '_headers', '_redirects', '.nojekyll',
   'robots.txt', 'sitemap.xml', 'site.webmanifest', 'favicon.ico', '.well-known/security.txt'];
+// Cloudflare Pages lee `_routes.json` del directorio de salida del build, no
+// de la raíz del repositorio. Sin él, Pages genera uno propio que invoca
+// `functions/_middleware.js` en todas las peticiones (cada página, imagen y
+// hoja de estilo cuenta como invocación de Functions y suma latencia), en vez
+// de limitarla a las rutas inexistentes como pretende ese middleware.
 const targets = {
   apache: { destination: '.release', fixed: [...common, '.htaccess'] },
-  cloudflare: { destination: '.cloudflare-pages', fixed: common }
+  cloudflare: { destination: '.cloudflare-pages', fixed: [...common, '_routes.json'] }
 };
 const metadata = name => name === '.DS_Store' || name === 'Thumbs.db' || name.startsWith('._');
 const hash = data => createHash('sha256').update(data).digest('base64');
