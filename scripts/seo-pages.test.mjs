@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { catalogData, generateSeoPages } from './seo-pages.mjs';
+import { categoryContent, collections, brandContent } from './seo-content.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '');
 const { products, categories } = catalogData(root);
@@ -57,7 +58,7 @@ test('las categorías enlazan inventario real y todos los recursos de páginas a
 test('el sitemap no tiene filtros, duplicados ni URLs de prueba y la generación es determinista', () => {
   const sitemap = pages.get('sitemap.xml');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.equal(urls.length, products.length + categories.length + 7);
+  assert.equal(urls.length, products.length + categories.length + collections.length + Object.keys(brandContent).length + 7);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.every(url => url.startsWith('https://racinghobbies.net/') && !/[?#]/.test(url)));
   assert.deepEqual([...generateSeoPages(root)], [...pages]);
@@ -160,4 +161,46 @@ test('el sitemap no inventa rutas para las páginas de primer nivel', () => {
   }
   assert.ok(urls.includes('https://racinghobbies.net/'));
   assert.ok(urls.includes('https://racinghobbies.net/catalogo'));
+});
+
+const landings = [...pages.keys()].filter(file => /^(?:categorias|marcas)\//.test(file));
+
+test('la portada y el pie enlazan a las páginas de categoría, no a filtros sin canónica propia', () => {
+  for (const [file, html] of pages) {
+    if (!file.endsWith('.html')) continue;
+    const body = html.replace(/<main id="main">[\s\S]*?<\/main>/, file === 'index.html' ? '$&' : '');
+    for (const slug of Object.keys(categoryContent)) assert.ok(!body.includes('href="/catalogo?cat=' + slug + '"'), file + ': ' + slug);
+  }
+  for (const slug of ['crawlers', 'pista', 'monster', 'aviones', 'helis']) assert.ok(pages.get('index.html').includes('href="/categorias/' + slug + '"'), slug);
+  for (const slug of ['tamiya', 'redcat', 'e-flite']) assert.ok(pages.get('index.html').includes('href="/marcas/' + slug + '"'), slug);
+});
+
+test('cada página de listado tiene título, descripción y contenido propios', () => {
+  const titles = new Set(), descriptions = new Set();
+  for (const file of landings) {
+    const html = pages.get(file);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.ok(title.endsWith(' | Racing Hobbies Ecuador') && title.length <= 65, title);
+    assert.ok(description.length >= 100 && description.length <= 160, file + ': ' + description.length);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, file);
+    assert.doesNotMatch(html, /\{(?:desde|hasta)\}|Infinity|undefined/, file);
+    titles.add(title); descriptions.add(description);
+  }
+  assert.equal(titles.size, landings.length);
+  assert.equal(descriptions.size, landings.length);
+});
+
+test('toda ficha recibe enlaces desde otras fichas de su categoría', () => {
+  const linked = new Set();
+  for (const product of products) {
+    for (const [, id] of pages.get('productos/' + product.id + '.html').matchAll(/href="\/productos\/([^"]+)"/g)) if (id !== product.id) linked.add(id);
+  }
+  for (const product of products) assert.ok(linked.has(product.id), product.id);
+});
+
+test('los repuestos Louis se describen en español con sus especificaciones', () => {
+  const html = pages.get('productos/louis-lnba205.html');
+  assert.match(html, /Eje de transmisión y soporte de corona Monomarca Louis para radiocontrol, código LNBA205/);
+  assert.match(html, /<title>[^<]*LNBA205 \| Racing Hobbies Ecuador<\/title>/);
 });

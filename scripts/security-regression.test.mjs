@@ -25,6 +25,7 @@ function fixture(t) {
   }
   for (const name of ['js/app.js', 'css/app.css', 'assets/image.png', '.well-known/security.txt', '.htaccess', '_headers', '_redirects', '.nojekyll', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'favicon.ico', '_routes.json']) put(name);
   put('js/data.js', 'const RH_PRODUCTS = []; const RH_CATEGORIES = [];');
+  put('js/catalog.js', 'const brandGroups = [\n    ];');
   put('css/seo.css', '/* fixture */');
   return { root, put };
 }

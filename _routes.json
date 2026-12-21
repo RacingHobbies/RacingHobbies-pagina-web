@@ -22,6 +22,7 @@
     "/404.html",
     "/productos/*",
     "/categorias/*",
+    "/marcas/*",
     "/assets/*",
     "/css/*",
     "/js/*",
