@@ -70,9 +70,9 @@ test('los accesorios tienen los precios confirmados por la tienda', () => {
 test('las nuevas radios FlySky incluyen una lámina adicional en su galería', () => {
   const { products } = catalogData();
   const expectedGalleries = {
-    'flysky-fs-g7p-plus': ['assets/img/flysky-fs-g7p-plus-specs.png'],
-    'flysky-fs-gt3c': ['assets/img/flysky-fs-gt3c-specs.png'],
-    'flysky-fs-gt3b': ['assets/img/flysky-fs-gt3b-specs.png'],
+    'flysky-fs-g7p-plus': ['assets/img/flysky-fs-g7p-plus-specs.webp'],
+    'flysky-fs-gt3c': ['assets/img/flysky-fs-gt3c-specs.webp'],
+    'flysky-fs-gt3b': ['assets/img/flysky-fs-gt3b-specs.webp'],
   };
   const actualGalleries = Object.fromEntries(
     Array.from(products)
@@ -105,4 +105,19 @@ test('las fotos JPEG suministradas se aceptan sin generar rutas de variantes ine
   const source = read('js/main.js');
   assert.ok(source.includes('(?:webp|jpe?g|png)'));
   assert.ok(source.includes('if (/\\.webp$/i.test(asset))'));
+});
+
+test('cada foto del catálogo es WebP y trae sus variantes de 480 y 640 px', () => {
+  // `productImg` (js/main.js) sólo arma `srcset` para WebP y espera las
+  // variantes -480/-640 junto al original; un PNG o JPG se descarga entero
+  // incluso en un móvil, y una variante ausente deja el srcset roto.
+  const { products } = catalogData();
+  Array.from(products).forEach((product) => {
+    [product.img].concat(Array.from(product.gallery || [])).forEach((asset) => {
+      assert.match(asset, /^assets\/img\/[a-z0-9][a-z0-9/_-]*\.webp$/i, `${product.id}: ${asset}`);
+      for (const variant of [asset, asset.replace(/\.webp$/, '-480.webp'), asset.replace(/\.webp$/, '-640.webp')]) {
+        assert.ok(fs.existsSync(path.join(root, variant)), `${product.id}: falta ${variant}`);
+      }
+    });
+  });
 });
