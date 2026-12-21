@@ -66,15 +66,21 @@ for header in \
   rg -Fq "$header" _headers || fail "Falta la cabecera de hosting: $header"
 done
 
+# Toda búsqueda de rg lleva una ruta explícita (`.` o los archivos concretos).
+# Sin ruta, rg lee la entrada estándar cuando no es una terminal: en una
+# tubería o en una tarea en segundo plano estas comprobaciones negativas
+# analizaban un stdin vacío y daban OK sin mirar el código, o se quedaban
+# esperando. Y con rutas de archivo explícitas, `--glob '*.html'` no añade los
+# HTML: por eso la comprobación de relajaciones de CSP incluye también `.`.
 if rg -n "unsafe-inline|unsafe-eval|script-src[^;]*\\*" \
-  --glob '*.html' _headers nginx-security-headers.conf.example; then
+  --glob '*.html' . _headers nginx-security-headers.conf.example; then
   fail "La CSP contiene una relajación insegura."
 fi
 if rg -n "unsafe-inline|unsafe-eval|script-src[^;]*\\*" .htaccess; then
   fail "La CSP Apache contiene una relajación insegura."
 fi
 
-if rg -n 'data:image' --glob '*.html' --glob '*.css' --glob '*.js' --glob '!*.map'; then
+if rg -n 'data:image' --glob '*.html' --glob '*.css' --glob '*.js' --glob '!*.map' .; then
   fail "Se encontró una imagen data: que la CSP estricta bloquearía."
 fi
 rg -q 'return 308 https://\$host\$request_uri;' nginx-security-headers.conf.example ||
@@ -115,26 +121,26 @@ for apache_csp_directive in \
     fail "Falta en .htaccess la directiva CSP: $apache_csp_directive"
 done
 
-if rg -n 'href="javascript:|src="javascript:|srcdoc=' --glob '*.html' --glob '*.js' --glob '!*.min.js'; then
+if rg -n 'href="javascript:|src="javascript:|srcdoc=' --glob '*.html' --glob '*.js' --glob '!*.min.js' .; then
   fail "Se encontraron destinos o documentos ejecutables inseguros."
 fi
 
-if rg -n '<[^>]+\bon[a-z]+\s*=' --glob '*.html'; then
+if rg -n '<[^>]+\bon[a-z]+\s*=' --glob '*.html' .; then
   fail "Se encontraron manejadores de evento inline."
 fi
 
-if rg -n '<script[^>]+src="(?:https?:)?//' --glob '*.html'; then
+if rg -n '<script[^>]+src="(?:https?:)?//' --glob '*.html' .; then
   fail "Se encontró un script remoto fuera del control del sitio."
 fi
-if rg -n '<img[^>]+(?:src|srcset)="(?:https?:)?//' --glob '*.html'; then
+if rg -n '<img[^>]+(?:src|srcset)="(?:https?:)?//' --glob '*.html' .; then
   fail "Se encontró una imagen remota fuera del control del sitio."
 fi
 
-if rg --pcre2 -n '<script(?![^>]*\bsrc=)(?![^>]*type="application/ld\+json")' --glob '*.html'; then
+if rg --pcre2 -n '<script(?![^>]*\bsrc=)(?![^>]*type="application/ld\+json")' --glob '*.html' .; then
   fail "Se encontró JavaScript inline fuera de JSON-LD."
 fi
 
-if rg --pcre2 -n '<style\b|\sstyle\s*=' --glob '*.html'; then
+if rg --pcre2 -n '<style\b|\sstyle\s*=' --glob '*.html' .; then
   fail "Se encontró CSS inline fuera de las hojas verificadas."
 fi
 
@@ -196,7 +202,7 @@ fi
 # los archivos ocultos salvo .well-known, por lo que no son un fallo de código.
 
 missing_rel="$({
-  rg -n 'target="_blank"' --glob '*.html' |
+  rg -n 'target="_blank"' --glob '*.html' . |
     while IFS=: read -r file line _; do sed -n "${line}p" "$file"; done |
     rg -v 'rel="noopener noreferrer"' || true
 })"
