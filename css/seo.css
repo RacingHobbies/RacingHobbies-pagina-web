@@ -21,8 +21,13 @@
 .page-seo .prod-card p { line-height: 1.5; }
 .page-seo .prod-foot { flex-wrap: wrap; gap: .75rem; }
 .page-seo .page-hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+/* La animación de entrada deja clip-path: inset(0) y cortaba las tildes de la
+   primera línea. El relleno les da sitio y el margen negativo
+   lo compensa en escritorio; en móvil el margen es 0 y el titular baja ~5px. */
+.page-seo .page-hero h1 { padding-top: .16em !important; margin-top: calc(14px - .16em) !important; }
 .page-seo .catalog-section h2 { margin-bottom: 1.5rem; }
 .seo-guide { max-width: 46rem; margin: clamp(3rem, 7vw, 5rem) 0 2.5rem; }
+.seo-guide:first-child { margin-top: 0; }
 .seo-guide h3 { margin: 1.75rem 0 .5rem; font-size: 1.25rem; line-height: 1.2; }
 .seo-guide p { color: var(--txt-dim); line-height: 1.65; }
 .seo-guide > p:last-child { margin-top: 2rem; }

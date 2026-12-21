@@ -169,3 +169,60 @@ export const brandContent = {
   skyrc: ['Cargadores SkyRC', 'Cargadores SkyRC para baterías de radiocontrol, desde equipos compactos NiMH hasta cargadores de dos canales. Verifica la química de tu batería.', 'Cargadores SkyRC en Ecuador: D260, T120 Pico, S65, e450 y eN18 para baterías RC. Compara precios y funciones en nuestra tienda de Quito.'],
   flysky: ['Radios FlySky', 'Emisoras FlySky de 2.4 GHz para carros y botes RC. Compara canales, protocolo y receptor antes de elegir.', 'Radios FlySky en Ecuador: FS-GT3B, FS-GT3C, FS-G7P+, FS-G11P y Noble NB4 Pro. Compara canales y precios en nuestra tienda de Quito.'],
 };
+
+// Guías para búsquedas informativas que terminan en el taller o la tienda.
+// No hay guía de drones, aunque se buscan mucho: la tienda no los vende.
+export const guides = [{
+  path: '/guias/arreglar-carro-a-control-remoto', label: 'Guía: arreglar un carro RC', filterUrl: '/servicio-tecnico', action: 'Ver servicio técnico',
+  products: ['flysky-fs-gt3b', 'hexfly-nimh-7s', 'skyrc-en18'], productsTitle: 'Radio, batería y cargador',
+  content: {
+    title: 'Cómo arreglar un carro a control remoto', h1: 'Cómo arreglar un carro a control remoto',
+    description: 'Tu carro a control remoto no funciona, no arranca o no gira: qué revisar paso a paso y cuándo llevarlo al taller RC de Racing Hobbies en Quito.',
+    intro: 'Casi todas las fallas se encuentran revisando en orden: batería, control, dirección, motor y transmisión. Empieza por lo más simple y apaga siempre el carro antes de tocar una pieza.',
+    guide: 'Qué revisar según la falla',
+    questions: [
+      ['Mi carro a control remoto no enciende, ¿qué hago?', 'Carga la batería por completo y prueba con pilas nuevas en el control. Revisa que el conector esté firme y sin óxido, y que el interruptor funcione. Si la batería está hinchada, golpeada o mojada, no la uses ni la cargues.'],
+      ['Enciende, pero no responde al control', 'Enciende primero el control y después el carro. Si sigue igual, repite el emparejamiento entre emisora y receptor según el manual. Revisa también que la antena del receptor no esté cortada ni pellizcada.'],
+      ['¿Qué significa 2.4 GHz o 27 MHz?', 'Es la frecuencia de radio con la que se comunican el control y el carro. Los equipos de 2.4 GHz se emparejan y permiten usar varios modelos a la vez. En 27 MHz, dos equipos del mismo canal pueden interferirse. El control y el receptor deben ser compatibles entre sí.'],
+      ['Las llantas delanteras no giran o el carro se va de lado', 'Ajusta primero el trim de dirección del control. Luego, con el carro apagado, busca piedras, hilos o un brazo de dirección suelto. Si el servo hace ruido pero no mueve las ruedas, puede tener los engranajes o el salvaservo dañados.'],
+      ['El motor suena, pero el carro no avanza', 'Suele ser la transmisión: un piñón flojo, la corona gastada o un eje suelto. Revisa que los engranajes encajen y que ninguna rueda gire libre sobre su hexágono.'],
+      ['Se detiene después de unos minutos', 'Puede ser batería baja, corte por bajo voltaje o exceso de temperatura. Deja enfriar el motor y el variador, limpia el barro y comprueba que las ruedas giren sin roce.'],
+      ['¿Dónde arreglan carros a control remoto en Quito?', 'En nuestro taller de la Av. Eloy Alfaro y Granados hacemos diagnóstico, reparación y mantenimiento de carros, aviones y helicópteros RC. Envíanos por WhatsApp el modelo y un video de la falla. Recibes el presupuesto antes de cualquier trabajo.'],
+    ],
+  },
+}, {
+  path: '/guias/cargar-bateria-lipo', label: 'Guía: cargar baterías', filterUrl: '/categorias/cargadores', action: 'Ver cargadores',
+  products: ['skyrc-s65', 'skyrc-e450', 'hexfly-lipo-3s'], productsTitle: 'Cargadores y baterías del catálogo',
+  content: {
+    title: 'Cómo cargar una batería LiPo', h1: 'Cómo cargar una batería LiPo o de carro RC',
+    description: 'Cómo cargar una batería LiPo 2S o 3S y la batería de un carro a control remoto: voltaje, corriente, balanceo y errores peligrosos que debes evitar.',
+    intro: 'Una batería bien cargada rinde más y dura más. Lee la etiqueta de la tuya para saber si es LiPo o NiMH, cuántas celdas tiene y qué capacidad ofrece, y sigue siempre las instrucciones del fabricante.',
+    guide: 'Carga paso a paso y con seguridad',
+    questions: [
+      ['¿Cómo se carga una batería LiPo por primera vez?', 'Comprueba que no esté hinchada ni golpeada. Conecta el cable principal y el de balanceo, elige el modo LiPo con balance, selecciona el número de celdas y ajusta la corriente. Cárgala sobre una superficie que no se queme y quédate cerca hasta que termine.'],
+      ['¿Qué voltaje tiene una LiPo cargada?', 'Cada celda llega a 4,2 V. Una 2S de 7,4 V termina en 8,4 V, y una 3S de 11,1 V termina en 12,6 V. Nunca superes ese voltaje, salvo que la batería sea de alto voltaje (LiHV) y el cargador tenga ese modo.'],
+      ['¿A cuántos amperios la cargo?', 'La regla general es 1C, es decir, la capacidad en amperios hora: 1300 mAh a 1,3 A, 3000 mAh a 3 A y 5000 mAh a 5 A. Si el fabricante indica un límite menor, respétalo.'],
+      ['¿Puedo cargarla sin cargador?', 'No lo hagas. Conectarla a una fuente, a un cable USB cortado o a otra batería elimina el control de voltaje y puede provocar un incendio. Usa un cargador compatible con la química y el número de celdas.'],
+      ['¿Cómo cargo la batería NiMH de un carro a control remoto?', 'Usa un cargador en modo NiMH con detección de carga completa. No uses el modo LiPo en una NiMH ni al revés. Si la batería se calienta mucho, detén la carga y déjala enfriar.'],
+      ['¿Cómo guardo una LiPo si no la voy a usar?', 'Guárdala a unos 3,8 V por celda con el modo de almacenamiento del cargador, en un lugar fresco y lejos de materiales inflamables. No la dejes llena ni descargada durante semanas.'],
+    ],
+  },
+}, {
+  path: '/guias/que-carro-a-control-remoto-comprar', label: 'Guía: qué carro comprar', filterUrl: '/categorias/carros-4x4', action: 'Ver carros 4x4',
+  products: ['volcano-16', 'redcat-ascent-118', 'everest-gen7'], productsTitle: 'Modelos listos para correr',
+  content: {
+    title: 'Qué carro a control remoto comprar', h1: 'Qué carro a control remoto comprar',
+    description: 'Cuál es el mejor carro a control remoto para ti: juguete o hobby, eléctrico o a gasolina, 4x4, escalas y precios. Guía de una tienda RC de Quito.',
+    intro: 'No hay un mejor carro para todos: depende de dónde lo vas a usar, quién lo va a manejar y cuánto quieres invertir. Estas respuestas te ayudan a decidir antes de comprar.',
+    guide: 'Respuestas para elegir bien',
+    questions: [
+      ['¿Qué es un carro RC?', 'RC viene de radio control: un modelo que se maneja a distancia con una emisora. En los RC de hobby, la dirección y la velocidad responden de forma gradual y, según el modelo, las piezas se pueden reemplazar.'],
+      ['¿Cuál es el mejor carro a control remoto?', 'Para subir piedras y senderos, un crawler 4x4. Para correr y saltar en tierra, un monster truck. Para asfalto liso, un auto de pista. Escoger según el terreno importa más que la velocidad máxima.'],
+      ['¿Cuánto cuesta un buen carro a control remoto?', 'Los tres modelos listos para correr que mostramos abajo van de {desde} a {hasta}. Reserva también algo para una batería adicional y repuestos.'],
+      ['¿Eléctrico o a gasolina?', 'El eléctrico es la opción más práctica para empezar: menos ruido, menos mantenimiento y uso inmediato. Los de combustión, normalmente nitro, necesitan combustible especial, ajustes y un lugar abierto.'],
+      ['¿Qué carro a control remoto conviene para un niño?', 'Revisa la edad que indica el fabricante y elige un modelo pequeño, resistente y de velocidad controlable, siempre con supervisión de un adulto. Un crawler va despacio y ayuda a aprender a manejar con precisión.'],
+      ['¿Y para un adulto que empieza en el hobby?', 'Busca un modelo RTR con repuestos disponibles. La escala 1/10 ofrece más tamaño y opciones de mejora; las 1/16, 1/18 y 1/24 ocupan menos espacio y suelen costar menos.'],
+      ['¿Dónde puedo comprar un carro a control remoto en Ecuador?', 'En nuestra tienda de Quito, donde te ayudamos a comparar los modelos, o por WhatsApp con envío a todo el país por Servientrega. Confirma la disponibilidad antes de hacer el pedido.'],
+    ],
+  },
+}];
