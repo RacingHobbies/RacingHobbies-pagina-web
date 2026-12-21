@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { catalogData, generateSeoPages } from './seo-pages.mjs';
-import { categoryContent, collections, brandContent } from './seo-content.mjs';
+import { categoryContent, collections, brandContent, guides } from './seo-content.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '');
 const { products, categories } = catalogData(root);
@@ -58,7 +58,7 @@ test('las categorías enlazan inventario real y todos los recursos de páginas a
 test('el sitemap no tiene filtros, duplicados ni URLs de prueba y la generación es determinista', () => {
   const sitemap = pages.get('sitemap.xml');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.equal(urls.length, products.length + categories.length + collections.length + Object.keys(brandContent).length + 7);
+  assert.equal(urls.length, products.length + categories.length + collections.length + Object.keys(brandContent).length + guides.length + 7);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.every(url => url.startsWith('https://racinghobbies.net/') && !/[?#]/.test(url)));
   assert.deepEqual([...generateSeoPages(root)], [...pages]);
@@ -163,7 +163,7 @@ test('el sitemap no inventa rutas para las páginas de primer nivel', () => {
   assert.ok(urls.includes('https://racinghobbies.net/catalogo'));
 });
 
-const landings = [...pages.keys()].filter(file => /^(?:categorias|marcas)\//.test(file));
+const landings = [...pages.keys()].filter(file => /^(?:categorias|marcas|guias)\//.test(file));
 
 test('la portada y el pie enlazan a las páginas de categoría, no a filtros sin canónica propia', () => {
   for (const [file, html] of pages) {
@@ -203,4 +203,13 @@ test('los repuestos Louis se describen en español con sus especificaciones', ()
   const html = pages.get('productos/louis-lnba205.html');
   assert.match(html, /Eje de transmisión y soporte de corona Monomarca Louis para radiocontrol, código LNBA205/);
   assert.match(html, /<title>[^<]*LNBA205 \| Racing Hobbies Ecuador<\/title>/);
+});
+
+test('las guías se enlazan desde el catálogo y responden antes de mostrar productos', () => {
+  for (const { path, content } of guides) {
+    const html = pages.get(path.slice(1) + '.html');
+    assert.ok(pages.get('catalogo.html').includes('href="' + path + '"'), path);
+    for (const [question] of content.questions) assert.ok(html.includes('<h3>' + question + '</h3>'), question);
+    assert.ok(html.indexOf('class="seo-guide"') < html.indexOf('class="prod-grid"'), path);
+  }
 });

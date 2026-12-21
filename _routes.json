@@ -23,6 +23,7 @@
     "/productos/*",
     "/categorias/*",
     "/marcas/*",
+    "/guias/*",
     "/assets/*",
     "/css/*",
     "/js/*",
