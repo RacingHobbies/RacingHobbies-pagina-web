@@ -5750,3 +5750,30 @@ body.page-home.menu-open .site-header.header-away .logo {
     margin-top: 0 !important;
   }
 }
+
+/* PULIDO (dic 2026). Medido: los botones del hero tapaban la última línea de
+   la bajada (hasta 12px), los de redes se montaban ~75px sobre el abanico en
+   escritorio y el logotipo apartado dejaba asomar su borde inferior. */
+@media (min-width: 900px) {
+  .page-home .hero, .page-home .hero > .container { --home-cta-gap: calc(var(--home-sub-gap) + 84px); }
+}
+@media (max-width: 899px) and (orientation: portrait) {
+  .page-home .hero, .page-home .hero > .container { --home-cta-gap: calc(var(--home-sub-gap) + 86px); }
+}
+@media (max-width: 899px) and (orientation: portrait) and (max-height: 600px) {
+  .page-home .hero, .page-home .hero > .container { --home-cta-gap: calc(var(--home-sub-gap) + 76px); }
+}
+@media (orientation: landscape) and (max-height: 700px) and (max-width: 899px) {
+  .page-home .hero, .page-home .hero > .container { --home-cta-gap: calc(var(--home-sub-gap) + 45px); }
+}
+@media (min-width: 900px) and (min-height: 760px) {
+  .page-home .community-section .social-links { margin-top: 82px !important; }
+}
+body .site-header.header-away .logo {
+  transform: translate3d(0, calc(-100% - 72px), 0) !important;
+  opacity: 0 !important;
+}
+body.menu-open .site-header.header-away .logo {
+  transform: none !important;
+  opacity: 1 !important;
+}
