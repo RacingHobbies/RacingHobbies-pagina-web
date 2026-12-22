@@ -42,75 +42,62 @@ https://:version.:project.pages.dev/*
 /assets/favicon.svg
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
-# --- `no-transform`: el HTML sale de aquí tal y como se audita -------------
-# Cloudflare inyectaba en el borde el beacon de Web Analytics
-# (static.cloudflareinsights.com) en cada página servida por el dominio. No
-# está en este repositorio —`curl` sin agente de navegador no lo ve— y la CSP
-# del propio sitio lo bloqueaba, así que cada carga dejaba dos violaciones en
-# consola y el script nunca llegaba a ejecutarse.
-#
-# `no-transform` (RFC 9111) le pide a cualquier intermediario que no reescriba
-# el cuerpo de la respuesta, y Cloudflare lo respeta. Medido el 2026-12-07 con
-# un experimento controlado: con la directiva sólo en la portada, `/` salía sin
-# beacon y `/catalogo` seguía con él. Las dos vías alternativas eran peores:
-# apagarlo en el panel es un ajuste de cuenta fuera del repositorio, y permitir
-# el dominio en la CSP lo haría ejecutarse saltándose el banner de
-# consentimiento, en contra de la política de privacidad que publica el sitio.
-#
-# Encaja además con el resto de la postura del sitio: con SRI en todos los
-# recursos y una CSP estricta, que nadie reescriba el HTML por el camino es
-# justo lo que se quiere. No afecta a la compresión ni a la caché: sólo se
-# añade la directiva a los valores que ya había.
+# --- El HTML no lleva `no-transform` ----------------------------------------
+# Lo llevó del 2026-12-07 al 2026-12-21 para que Cloudflare no inyectara su
+# beacon de Web Analytics. Pero la directiva también impide que el borde
+# comprima: medido el 2026-12-21, el catálogo viajaba en 152 KB en vez de unos
+# 17, y la portada en 39 en vez de 9. La CSP ya bloquea el beacon, que nunca
+# se ejecuta; sólo deja un aviso en consola. Para quitar también el aviso hay
+# que apagar Web Analytics en el panel de Cloudflare, no reponer la directiva.
 #
 # Las rutas limpias se listan una a una a propósito: `/*` tocaría también los
 # estáticos y les pisaría su caché larga.
 /
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /catalogo
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /servicio-tecnico
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /nosotros
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /contacto
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /garantia
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /privacidad
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /404
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /*.html
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 # Fichas y categorías que genera scripts/seo-pages.mjs al empaquetar. Se sirven
-# por ruta limpia (/productos/<id>), así que `/*.html` no las cubre y sin estas
-# reglas el borde volvía a inyectarles el beacon que la CSP bloquea.
+# por ruta limpia (/productos/<id>), así que `/*.html` no las cubre.
 /productos/*
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /categorias/*
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /guias
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /guias/*
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /marcas
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /marcas/*
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=0, must-revalidate
 
 /js/*
   Cache-Control: public, max-age=3600, must-revalidate

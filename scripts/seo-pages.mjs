@@ -36,11 +36,19 @@ const spec = (product, label) => (product.specs || []).find(value => value.start
 
 // Los repuestos Louis traen el nombre del fabricante en inglés y repetido como
 // descripción. Este resumen usa sólo sus especificaciones publicadas.
+const partModels = product => (product.specs || []).find(value => value.startsWith('Modelos listados por Louise RC:'))?.split(':')[1].trim();
+const partFit = product => {
+  const material = spec(product, 'Material'), models = partModels(product);
+  return (material ? `Material: ${material}. ` : '') + (models ? `Modelos: ${models}. ` : '');
+};
+// Google corta las descripciones hacia los 160 caracteres: mejor en una palabra.
+const clip = text => text.length <= 160 ? text : text.slice(0, 160).replace(/[\s,;:.]+\S*$/, '') + '…';
+
 function partSummary(product) {
   if (product.cat !== 'louis') return '';
   const type = spec(product, 'Tipo');
   const material = spec(product, 'Material');
-  const models = (product.specs || []).find(value => value.startsWith('Modelos listados por Louise RC:'))?.split(':')[1].trim();
+  const models = partModels(product);
   return `${type ? type[0].toUpperCase() + type.slice(1) : 'Repuesto'} Monomarca Louis para radiocontrol${product.code ? ', código ' + product.code : ''}.`
     + (material ? ` Material: ${material}.` : '') + (models ? ` Modelos listados por el fabricante: ${models}.` : '');
 }
@@ -96,6 +104,9 @@ export function generateSeoPages(root) {
     .replace(/\b(href|src)="((?:assets|css|js)\/)/g, '$1="/$2')
     .replace(/srcset="([^"]+)"/g, (_, value) => `srcset="${value.replace(/(^|,\s*)(assets\/)/g, '$1/$2')}"`)
     .replace('href="site.webmanifest"', 'href="/site.webmanifest"'));
+  // Con la marca al final, los nombres largos se cortarían en los resultados:
+  // ahí se queda sólo lo que identifica la página.
+  const pageTitle = name => (name + ' | ' + siteName).length <= 65 ? name + ' | ' + siteName : name;
   function page(route, title, description, main, image) {
     let html = rootUrls(source);
     html = html.replace(/<main id="main">[\s\S]*?<\/main>/, `<main id="main">${main}</main>`)
@@ -164,7 +175,8 @@ export function generateSeoPages(root) {
     const article = group?.guide;
     const open = article ? `<article itemscope itemtype="https://schema.org/Article"><link itemprop="mainEntityOfPage" href="${origin}${path}"><link itemprop="image" href="${origin}/${items[0].img}"><meta itemprop="description" content="${escape(content.description)}"><meta itemprop="inLanguage" content="es-EC">${['author', 'publisher'].map(role => `<div itemprop="${role}" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="${siteName}"><link itemprop="url" href="${origin}/"></div>`).join('')}` : '';
     const main = `${open}<section class="page-hero"><div class="container">${crumbs(category, null, group)}<p class="kicker">Racing Hobbies · Quito, Ecuador</p><h1${article ? ' itemprop="headline"' : ''}>${escape(content.h1)}</h1><p>${escape(content.intro)}</p><a class="btn btn-line" href="${filterUrl}">${escape(action)}</a></div></section><section class="catalog-section"><div class="container">${body}${nav}</div></section>${article ? '</article>' : ''}`;
-    output.set(path.slice(1) + '.html', page(path, content.title + ' | ' + siteName, content.description, main, items[0].img));
+    const html = page(path, content.title + ' | ' + siteName, content.description, main, items[0].img);
+    output.set(path.slice(1) + '.html', article ? html.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">') : html);
   }
   // El HTML servido contiene inventario real incluso antes de ejecutar JS.
   // El catálogo interactivo reemplaza esta rejilla al iniciar sus filtros.
@@ -209,7 +221,7 @@ export function generateSeoPages(root) {
     const brand = brandOf(product);
     const brandLabel = brand && !brand.fallback ? brand.label : '';
     const price = priced(product) ? money(product.price) + ' USD. ' : '';
-    const description = summary ? `${summary} ${price}Racing Hobbies, Quito.` : `${product.name} en Racing Hobbies, Quito, Ecuador. ${price}${product.desc}`.slice(0, 300);
+    const description = clip(summary ? `${productTitle(product)} para carros RC. ${price}${partFit(product)}Racing Hobbies, Quito.` : `${product.name} en Racing Hobbies, Quito, Ecuador. ${price}${product.desc}`);
     const inGroups = groups.filter(group => group.secondary && group.items.includes(product));
     const more = inGroups.length ? `<p>Ver más: ${inGroups.map(group => `<a href="${group.path}">${escape(group.label)}</a>`).join(', ')}.</p>` : '';
     // Primero las guías que muestran este producto; después, las de su categoría.
@@ -218,7 +230,7 @@ export function generateSeoPages(root) {
     const questions = productQuestions[product.id] || [];
     const help = !reading.length && !questions.length ? '' : `<section class="catalog-section"><div class="container"><div class="seo-guide">${questions.length ? `<h2>Preguntas sobre ${escape(product.name)}</h2>${questions.map(([question, answer]) => `<h3>${escape(question)}</h3><p>${escape(answer)}</p>`).join('')}` : ''}${reading.length ? `<p>Guías útiles: ${reading.map(item => `<a href="${item.path}">${escape(item.content.h1)}</a>`).join(' · ')}</p>` : ''}</div></div></section>`;
     const main = `<section class="seo-product-section"><div class="container">${crumbs(category, product)}<article class="seo-product" data-product-id="${product.id}" itemscope itemtype="https://schema.org/Product"><div class="seo-product-image" data-image-surface="${escape(product.imageSurface)}"><img itemprop="image" src="/${product.img}" alt="${escape(productTitle(product))}" width="900" height="900" fetchpriority="high" decoding="async"></div><div class="seo-product-copy"><p class="kicker"><a href="${categoryPath(category)}">${escape(category.label)}</a></p><h1 itemprop="name">${escape(product.name)}</h1>${product.code ? `<p>Código: <span itemprop="sku">${escape(product.code)}</span><meta itemprop="mpn" content="${escape(product.code)}"></p>` : ''}${brandLabel ? `<p itemprop="brand" itemscope itemtype="https://schema.org/Brand">Marca: ${brandContent[brand.slug] ? `<a href="/marcas/${brand.slug}"><span itemprop="name">${escape(brandLabel)}</span></a>` : `<span itemprop="name">${escape(brandLabel)}</span>`}</p>` : ''}<meta itemprop="category" content="${escape(category.label)}"><p itemprop="description">${escape(product.desc)}${summary ? '. ' + escape(summary) : ''}</p>${offer}<p>${soldOut ? 'Producto agotado. Consulta alternativas o disponibilidad futura.' : 'Confirma disponibilidad y entrega con la tienda antes de realizar el pedido.'}</p><h2>Especificaciones</h2><ul>${(product.specs || []).map(spec => `<li>${escape(spec)}</li>`).join('')}</ul><div class="seo-product-actions">${priced(product) && !soldOut ? `<button class="btn btn-volt" type="button" data-add="${product.id}">Agregar al carrito</button>` : ''}<a class="btn btn-line" href="https://wa.me/593989019836?text=${escape(encodeURIComponent(message))}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></div><p>Atención en <a href="/contacto">Av. Eloy Alfaro N40-413 y Granados, Quito</a>. Consulta <a href="/servicio-tecnico">servicio técnico RC</a> y <a href="/garantia">condiciones de garantía</a>.</p>${more}</div></article></div></section>${help}${related.length ? `<section class="catalog-section"><div class="container"><h2>También en ${escape(category.label)}</h2><div class="prod-grid">${related.map(other => card(other)).join('')}</div></div></section>` : ''}`;
-    output.set('productos/' + product.id + '.html', page(productPath(product), productTitle(product) + ' | ' + siteName, description, main, product.img));
+    output.set('productos/' + product.id + '.html', page(productPath(product), pageTitle(productTitle(product)), description, main, product.img));
   }
   const baseSitemap = fs.readFileSync(root + '/sitemap.xml', 'utf8');
   // Google Imágenes descubre las fotos por el sitemap aunque no abra la ficha.
