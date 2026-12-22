@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { catalogData, generateSeoPages } from './seo-pages.mjs';
-import { categoryContent, collections, brandContent, guides } from './seo-content.mjs';
+import { catalogData, generateSeoPages, indexNowKey } from './seo-pages.mjs';
+import { categoryContent, collections, brandContent, guides, hubs } from './seo-content.mjs';
+import { productQuestions } from './seo-products.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '');
 const { products, categories } = catalogData(root);
@@ -58,7 +59,7 @@ test('las categorías enlazan inventario real y todos los recursos de páginas a
 test('el sitemap no tiene filtros, duplicados ni URLs de prueba y la generación es determinista', () => {
   const sitemap = pages.get('sitemap.xml');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.equal(urls.length, products.length + categories.length + collections.length + Object.keys(brandContent).length + guides.length + 7);
+  assert.equal(urls.length, products.length + categories.length + collections.length + Object.keys(brandContent).length + guides.length + Object.keys(hubs).length + 7);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.every(url => url.startsWith('https://racinghobbies.net/') && !/[?#]/.test(url)));
   assert.deepEqual([...generateSeoPages(root)], [...pages]);
@@ -209,7 +210,7 @@ test('las guías se enlazan desde el catálogo y responden antes de mostrar prod
   for (const { path, content, secondary } of guides) {
     const html = pages.get(path.slice(1) + '.html');
     assert.equal(pages.get('catalogo.html').includes('href="' + path + '"'), !secondary, path);
-    assert.ok(pages.get('categorias/crawlers.html').includes('href="' + path + '"'), path);
+    assert.ok(pages.get('guias.html').includes('href="' + path + '"'), path);
     for (const [question] of content.questions) assert.ok(html.includes('<h3>' + question + '</h3>'), question);
     assert.ok(html.indexOf('class="seo-guide"') < html.indexOf('class="prod-grid"'), path);
   }
@@ -229,4 +230,57 @@ test('las colecciones agrupan sólo lo que anuncian y sus fichas las enlazan', (
     assert.ok(items.length >= 4, path);
     if (secondary) for (const { id } of items) assert.ok(pages.get('productos/' + id + '.html').includes('href="' + path + '"'), path + ' ' + id);
   }
+});
+
+test('toda página de destino recibe enlaces de otras páginas además del índice', () => {
+  const routes = [...collections, ...guides].map(item => item.path);
+  for (const route of routes) {
+    const from = [...pages].filter(([file, html]) => file.endsWith('.html') && !/^(?:guias|marcas)\.html$/.test(file) && '/' + file !== route + '.html' && html.includes('href="' + route + '"'));
+    assert.ok(from.length >= 3, route + ': ' + from.length);
+  }
+  for (const slug of Object.keys(brandContent)) assert.ok(pages.get('marcas.html').includes('href="/marcas/' + slug + '"'), slug);
+  for (const file of ['index.html', 'catalogo.html', 'servicio-tecnico.html', 'productos/tmaxx.html']) assert.ok(pages.get(file).includes('href="/guias"'), file);
+});
+
+test('todos los enlaces internos generados llevan a una página publicada', () => {
+  const published = new Set([...pages.keys()].filter(file => file.endsWith('.html')).map(file => file === 'index.html' ? '/' : '/' + file.slice(0, -5)));
+  // La 404 usa rutas .html a propósito: se sirve desde cualquier profundidad.
+  for (const [file, html] of pages) if (file !== '404.html') for (const [, href] of html.matchAll(/<a\b[^>]*href="(\/[^"?#]*)[^"]*"/g)) assert.ok(published.has(href), file + ' → ' + href);
+});
+
+test('cada producto que no es repuesto responde preguntas propias, sin texto repetido', () => {
+  const answers = Object.values(productQuestions).flat().map(([, answer]) => answer);
+  assert.equal(new Set(answers).size, answers.length);
+  for (const product of products.filter(item => item.cat !== 'louis')) {
+    assert.ok(productQuestions[product.id]?.length >= 2, product.id);
+    assert.match(pages.get('productos/' + product.id + '.html'), /<h2>Preguntas sobre /, product.id);
+  }
+  for (const id of Object.keys(productQuestions)) assert.ok(products.some(product => product.id === id), id);
+});
+
+// Si un producto se agota o vuelve, el texto escrito a mano debe acompañarlo.
+test('las respuestas que hablan de un producto agotado coinciden con el inventario', () => {
+  for (const [id, questions] of Object.entries(productQuestions)) {
+    const saysSoldOut = questions.some(([question]) => question.startsWith('Está agotado'));
+    if (saysSoldOut) assert.equal(products.find(product => product.id === id).availability, 'agotado', id);
+  }
+});
+
+test('listados y guías declaran datos estructurados coherentes', () => {
+  for (const { path } of collections) {
+    const html = pages.get(path.slice(1) + '.html');
+    const positions = [...html.matchAll(/ListItem"[^>]*data-image-surface/g)].length;
+    assert.match(html, /itemtype="https:\/\/schema.org\/ItemList"/, path);
+    assert.equal(positions, products.filter(collections.find(item => item.path === path).matches).length, path);
+  }
+  for (const { path } of guides) assert.match(pages.get(path.slice(1) + '.html'), /<article itemscope itemtype="https:\/\/schema.org\/Article">[\s\S]*itemprop="headline"[\s\S]*<\/article><\/main>/, path);
+});
+
+test('el sitemap incluye la foto de cada producto y se publica la clave de IndexNow', () => {
+  const sitemap = pages.get('sitemap.xml');
+  assert.match(sitemap, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/);
+  for (const product of products) assert.ok(sitemap.includes('<image:loc>https://racinghobbies.net/' + product.img + '</image:loc>'), product.id);
+  assert.match(indexNowKey, /^[a-f0-9]{32}$/);
+  assert.equal(pages.get(indexNowKey + '.txt'), indexNowKey);
+  assert.ok(JSON.parse(fs.readFileSync(root + '/_routes.json', 'utf8')).exclude.includes('/' + indexNowKey + '.txt'));
 });
