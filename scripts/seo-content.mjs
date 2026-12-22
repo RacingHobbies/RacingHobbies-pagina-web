@@ -6,6 +6,8 @@
 // inventan existencias, plazos, garantías ni prestaciones de un modelo.
 // `{desde}`, `{hasta}` y `{modelos}` se calculan con el inventario publicado,
 // así que los precios nunca quedan desfasados respecto a js/data.js.
+import { moreGuides } from './seo-guides.mjs';
+
 export const siteName = 'Racing Hobbies Ecuador';
 
 const elegir4x4 = ['¿Qué diferencia hay entre un crawler y un monster truck?', 'Un crawler avanza despacio y con control para subir piedras, raíces y pendientes. Un monster truck usa ruedas grandes y suspensión de largo recorrido para correr y saltar en tierra o césped. Si buscas trepar, elige crawler; si buscas velocidad fuera del asfalto, elige monster.'];
@@ -22,6 +24,7 @@ export const categoryContent = {
       ['¿Qué escala me conviene?', 'Las escalas 1/24 y 1/18 son compactas y sirven para interiores, patios y recorridos cortos. La escala 1/10 es la indicada para rocas, senderos y salidas al aire libre.'],
       elegir4x4,
       ['¿Qué significa RTR?', 'RTR quiere decir «listo para correr»: el modelo viene ensamblado. Los kits de ensamblaje, en cambio, se arman en casa y pueden requerir motor y electrónica aparte. Revisa la ficha de cada modelo para saber qué incluye.'],
+      ['¿Tienen camionetas a control remoto 4x4?', 'Sí. Entre los crawlers hay carrocerías de Toyota, Land Rover y Chevrolet K5 Blazer. Las hay de escala 1/10 para montaña y de 1/18 o 1/24 para espacios pequeños.'],
     ],
   },
   pista: {
@@ -77,6 +80,7 @@ export const categoryContent = {
     intro: 'Consulta helicópteros RC, escalas y configuraciones del catálogo. Revisa los componentes incluidos y pide asesoría para elegir un modelo acorde con tu experiencia.',
     guide: 'Cómo elegir un helicóptero a control remoto',
     questions: [
+      ['¿Tienen helicópteros a control remoto profesionales?', 'Los dos modelos publicados son Blade de tamaño pequeño, orientados a aprender y a volar por afición. Si buscas uno grande o de paso colectivo, escríbenos por WhatsApp para saber si se puede conseguir.'],
       ['¿Cuánto cuesta un helicóptero a control remoto?', 'El precio de los helicópteros RC disponibles en nuestro catálogo empieza en {desde}. Si el modelo que buscas aparece agotado, consúltanos por reposición o alternativas.'],
       ['¿Qué helicóptero RC es más fácil para aprender?', 'Los de rotor coaxial, con dos rotores que giran en sentido contrario, son los más estables para empezar en interiores. Los de un solo rotor principal son más ágiles y piden más práctica.'],
       ['¿Se puede volar un helicóptero RC en casa?', 'Un modelo pequeño para interiores sí, en un espacio despejado, sin corrientes de aire y lejos de personas y mascotas. Los modelos más grandes necesitan un lugar abierto.'],
@@ -129,7 +133,7 @@ export const categoryContent = {
     ],
   },
   louis: {
-    title: 'Repuestos RC Monomarca Louis', h1: 'Repuestos y modelos Monomarca Louis en Ecuador',
+    title: 'Repuestos para carros RC Monomarca Louis', h1: 'Repuestos y modelos Monomarca Louis en Ecuador',
     description: 'Repuestos RC Monomarca Louis en Ecuador: transmisión, suspensión, carrocerías, neumáticos y tornillería por código, con precio. Tienda en Quito.',
     intro: 'Encuentra modelos, carrocerías, transmisión, suspensión y accesorios Monomarca Louis por código de referencia. Cada ficha conserva las especificaciones publicadas en el catálogo; confirma la compatibilidad con tu chasis antes de pedir.',
     guide: 'Cómo encontrar tu repuesto',
@@ -280,6 +284,136 @@ export const collections = [{
       ['¿Cuándo hay que cambiar los rodamientos?', 'Cuando la rueda suena, gira con aspereza o tiene juego. Suele pasar después de usar el carro con polvo o agua.'],
       ['¿Cómo evito que se aflojen los tornillos?', 'En uniones de metal con metal usa fijador de roscas de fuerza media. En plástico no hace falta: aprieta hasta el tope sin forzar.'],
       ['¿Qué es un tornillo prisionero?', 'Es un tornillo sin cabeza que fija, por ejemplo, el piñón al eje del motor. Si el piñón patina, revisa que esté apretado contra la cara plana del eje.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/carros-rc-economicos', label: 'Carros RC hasta $300', filterUrl: '/guias/cuanto-cuesta-un-carro-a-control-remoto', action: 'Ver guía de precios',
+  matches: product => ['crawlers', 'monster', 'pista'].includes(product.cat) && product.id !== 'excavadora' && product.price > 0 && product.price <= 300 && product.availability !== 'agotado',
+  content: {
+    title: 'Carros a control remoto baratos', h1: 'Carros a control remoto baratos: hasta $300',
+    description: 'Carros a control remoto baratos en Ecuador: modelos de hobby 4x4 y de pista por $300 o menos, con repuestos y servicio técnico en nuestra tienda de Quito.',
+    intro: 'Los carros RC de hobby más accesibles de nuestro catálogo, todos por $300 o menos. Aquí «barato» no quiere decir desechable: son modelos con piezas que se pueden cambiar.',
+    guide: 'Cómo gastar menos sin equivocarte',
+    questions: [
+      ['¿Cuál es el carro a control remoto más barato que tienen?', 'Los modelos de esta página van de {desde} a {hasta}. Los monster trucks y crawlers de escala pequeña son los más económicos.'],
+      ['¿Qué reviso para que el precio no engañe?', 'Que incluya radio, batería y cargador, o cuánto cuestan aparte. Un kit puede parecer más barato y necesitar toda la electrónica.'],
+      ['¿Vale la pena uno de hobby frente a un juguete más barato?', 'Si lo vas a usar seguido, sí: puedes comprar la pieza rota en lugar de otro carro. Para un uso ocasional o un niño muy pequeño, un juguete puede ser suficiente.'],
+      ['¿Hay carros 4x4 baratos?', 'Sí. Todos los crawlers y monster trucks de esta lista tienen tracción en las cuatro ruedas.'],
+      envios,
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/carros-listos-para-correr', label: 'Carros RTR', filterUrl: '/catalogo', action: 'Ver todo el catálogo',
+  matches: product => ['crawlers', 'monster', 'pista'].includes(product.cat) && /\bRTR\b/.test((product.specs || []).join(' ')),
+  content: {
+    title: 'Carros RC RTR listos para correr', h1: 'Carros RC RTR listos para correr en Ecuador',
+    description: 'Carros RC RTR en Ecuador: crawlers, monster trucks y buggy que vienen armados y listos para correr. Compara escala y precio en nuestra tienda de Quito.',
+    intro: 'RTR significa que el carro viene ensamblado, con su electrónica instalada. Es el camino más corto para empezar: revisas, cargas la batería y sales a rodar.',
+    guide: 'Qué esperar de un RTR',
+    questions: [
+      ['¿Qué incluye un carro RTR?', 'El vehículo armado, con motor, variador, servo y radio. La batería y el cargador dependen del modelo y del fabricante: confírmalo con nosotros antes de comprar.'],
+      ['¿Cuánto cuesta un carro RTR?', 'Los disponibles en el catálogo van de {desde} a {hasta}, según escala, tipo y nivel de detalle.'],
+      ['¿RTR o kit?', 'RTR si quieres usarlo ya. Kit si disfrutas armar y elegir cada componente. Con un RTR también aprendes mecánica: tarde o temprano toca cambiar una pieza.'],
+      ['¿Qué hago antes de la primera salida?', 'Aprieta tornillos y tuercas de rueda, comprueba la dirección con las ruedas en el aire, revisa el corte de batería y haz una primera prueba despacio.'],
+      ['¿Se puede mejorar un RTR?', 'Sí. Lo habitual es empezar por llantas, rodamientos y servo, y dejar motor y variador para el final.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/autos-a-escala', label: 'Autos a escala', filterUrl: '/catalogo', action: 'Ver todo el catálogo',
+  matches: product => ['crawlers', 'pista'].includes(product.cat) && /land rover|toyota|chevrolet|lancia|vw|mercedes|subaru/i.test(product.name),
+  content: {
+    title: 'Autos a escala a control remoto', h1: 'Autos a escala a control remoto en Quito',
+    description: 'Autos a escala en Quito que además se manejan: Toyota, Land Rover, Lancia, Volkswagen, Mercedes y Subaru a control remoto. Fichas y precios.',
+    intro: 'Réplicas de autos reales que no se quedan en la vitrina. Reunimos los modelos con carrocería de marcas conocidas, desde un Defender de 1/24 hasta clásicos del rally de 1/10.',
+    guide: 'Preguntas sobre autos a escala',
+    questions: [
+      ['¿Son autos de colección o para jugar?', 'Las dos cosas. Tienen carrocería detallada para exhibir y se manejan con control remoto. No son miniaturas metálicas de vitrina.'],
+      ['¿Qué marcas de autos hay?', 'Toyota, Land Rover, Chevrolet, Lancia, Volkswagen, Mercedes-Benz y Subaru. Algunos están agotados: la ficha lo indica.'],
+      ['¿Cuánto cuesta un auto a escala a control remoto?', 'Los disponibles van de {desde} a {hasta}. El precio depende de la escala, el detalle y de si es un kit o viene armado.'],
+      ['¿Cómo los cuido si también los exhibo?', 'Quítales la batería, límpialos con paño de microfibra y evita el sol directo, que opaca la carrocería. Apóyalos sin que las llantas carguen todo el peso.'],
+      ['¿Tienen Ferrari, BMW o Ford?', 'No aparecen en el catálogo publicado. Escríbenos qué auto buscas y te decimos si se puede conseguir.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/autos-de-rally-rc', label: 'Rally RC', filterUrl: '/categorias/pista', action: 'Ver autos de pista',
+  matches: product => ['pista', 'louis'].includes(product.cat) && /rally|monte-carlo/i.test([product.name, product.desc, ...(product.specs || [])].join(' ')),
+  content: {
+    title: 'Autos de rally a control remoto', h1: 'Autos de rally a control remoto en Ecuador',
+    description: 'Autos de rally RC en Ecuador: Lancia Delta, Golf GTI y Subaru Impreza de Tamiya, chasis Louis LRX y llantas de rally 1/10. Precios en Quito.',
+    intro: 'Clásicos del rally en escala 1/10, un chasis específico y los neumáticos para rodar en asfalto roto y tierra compacta. Un punto medio entre el auto de pista y el todoterreno.',
+    guide: 'Empezar en el rally RC',
+    questions: [
+      ['¿Qué hace diferente a un RC de rally?', 'Mayor altura al suelo, suspensión más suave y llantas con dibujo. Tolera superficies mezcladas donde un auto de pista se quedaría sin agarre o tocaría el piso.'],
+      ['¿Qué autos de rally tienen?', 'Tamiya Lancia Delta Integrale y Golf II GTI Rally. El Subaru Impreza Monte-Carlo también está en el catálogo, aunque aparece agotado. Para armar desde cero está el chasis Louis LRX.'],
+      ['¿Puedo convertir mi auto de pista a rally?', 'Muchas veces basta con subir la altura, usar resortes más blandos y montar llantas de rally de hexágono compatible. Protege la parte baja del chasis contra piedras.'],
+      ['¿Aguantan tierra y piedras?', 'Tierra compacta y grava fina, sí, con limpieza posterior. Para piedras grandes o césped alto conviene un monster truck o un crawler.'],
+      ['¿Qué llantas compro?', 'Hay juegos de cuatro con aros o sin ellos. Compara el offset y el hexágono con los de tu auto, y revisa los chasis que lista cada ficha.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/tamiya-tt-02', label: 'Tamiya TT-02', filterUrl: '/marcas/tamiya', action: 'Ver todo Tamiya',
+  matches: product => /TT-02/.test(product.name + ' ' + (product.specs || []).join(' ')),
+  content: {
+    title: 'Tamiya TT-02 1/10 4WD', h1: 'Tamiya TT-02 en Ecuador: autos 1/10 4WD',
+    description: 'Tamiya TT-02 en Ecuador: Lancia Delta, Golf GTI, Mercedes 190E, Subaru Impreza y Toyota Tom’s 1/10. Qué necesitas y precios en Quito.',
+    intro: 'El TT-02 es uno de los chasis más conocidos de Tamiya: tracción 4WD por eje, muchas carrocerías y una comunidad enorme. Es una base clásica para aprender a armar y ajustar.',
+    guide: 'Dudas frecuentes sobre el TT-02',
+    questions: [
+      ['¿Qué es el Tamiya TT-02?', 'Un chasis de escala 1/10 con tracción a las cuatro ruedas por eje central, suspensión independiente y diferenciales delantero y trasero. Sobre él se montan carrocerías de calle, rally y competencia.'],
+      ['¿Qué necesito además del kit?', 'Normalmente radio con receptor, servo, batería y cargador. El variador y el motor dependen de la versión. Antes de pagar, confirma con nosotros el contenido exacto de la caja.'],
+      ['¿Sirve para drift o rally?', 'Sí, con ajustes. Para drift se usan neumáticos duros; para rally se sube la altura y se montan llantas con dibujo. Muchos aficionados cambian de uso el mismo chasis.'],
+      ['¿Cuáles son las primeras mejoras?', 'Rodamientos en lugar de casquillos, amortiguadores de aceite si no los trae y un piñón adecuado al motor. Comprueba la compatibilidad pieza por pieza.'],
+      ['¿Los repuestos Louis le sirven?', 'No lo asumas. Las fichas Louis listan sus propios chasis: LDX, LDXX, LMX, LRX y LTX. Consúltanos si buscas una pieza para TT-02.'],
+      ['¿Cuánto cuesta un Tamiya TT-02?', 'Los modelos disponibles en el catálogo van de {desde} a {hasta}.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/aviones-profesionales', label: 'Aviones avanzados', filterUrl: '/categorias/aviones', action: 'Ver todos los aviones',
+  matches: product => ['tiger-moth', 'f4-phantom', 'edge-as3x', 't28-trojan', 'ultra-stick', 'convergence-vtol', 'arf-beast-60', 'stryker'].includes(product.id),
+  content: {
+    title: 'Aviones a control remoto profesionales', h1: 'Aviones a control remoto profesionales',
+    description: 'Aviones a control remoto profesionales en Ecuador: jet F-4 Phantom, acrobáticos, biplanos de motor y VTOL. Para pilotos con experiencia. Tienda en Quito.',
+    intro: 'Aviones para quien ya sabe despegar, volar y aterrizar: jets, acrobáticos, biplanos con motor y un modelo de despegue vertical. No son el mejor primer avión, y preferimos decírtelo antes.',
+    guide: 'Antes de comprar un avión avanzado',
+    questions: [
+      ['¿Cuánto cuesta un avión a control remoto profesional?', 'Los modelos disponibles de esta selección van de {desde} a {hasta}. Suma radio, batería o combustible y accesorios según la versión.'],
+      ['¿Qué experiencia necesito?', 'Deberías aterrizar con seguridad un avión de cuatro canales antes de pasar a uno de estos. Un jet perdona poco a baja velocidad y un acrobático responde de inmediato.'],
+      ['¿Qué es un jet EDF?', 'Un avión con ventilador eléctrico dentro de un ducto, que imita una turbina. Necesita más pista y consume la batería más rápido que uno de hélice.'],
+      ['¿Eléctrico o de combustión?', 'El eléctrico es más limpio y sencillo. Los de motor de 10 o 20 cc ofrecen sonido, vuelos largos y mecánica real, pero exigen ajuste, herramientas y un campo adecuado.'],
+      ['¿Qué hace la estabilización AS3X?', 'Usa sensores para suavizar el efecto del viento y las turbulencias. Ayuda a volar más limpio, pero no pilotea por ti ni evita una pérdida.'],
+      ['¿Dan soporte después de la compra?', 'Sí. Nuestro taller en Quito revisa y repara aviones RC. Cuéntanos tu experiencia y te decimos si el modelo que te gusta es para ti.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/aviones-de-interior', label: 'Vuelo en interiores', filterUrl: '/categorias/aviones', action: 'Ver todos los aviones',
+  matches: product => ['aviones', 'helis'].includes(product.cat) && /interior/i.test((product.specs || []).join(' ')),
+  content: {
+    title: 'Aviones y helicópteros RC de interior', h1: 'Aviones y helicópteros RC para interiores',
+    description: 'Aviones y helicópteros RC para volar en interiores en Ecuador: UMX Night Vapor, Mini Vapor y Blade MCX2. Ligeros, lentos y con precio. Quito.',
+    intro: 'Modelos ultraligeros que vuelan despacio en una cancha cubierta, un salón o una sala grande. Son una buena salida cuando la lluvia o el viento de Quito no dejan volar afuera.',
+    guide: 'Volar bajo techo',
+    questions: [
+      ['¿Cuánto espacio necesito?', 'Un helicóptero coaxial pequeño cabe en una sala despejada. Para un avión ligero es mejor una cancha cubierta o un salón amplio, sin ventiladores ni corrientes de aire.'],
+      ['¿Cuál es el más fácil?', 'El Blade MCX2 está presentado como modelo para principiantes y puede quedarse quieto en el aire. Los aviones Vapor vuelan muy lento, aunque necesitan avanzar siempre.'],
+      ['¿Se pueden usar afuera?', 'Sólo con el aire totalmente quieto. Pesan pocos gramos y cualquier brisa los arrastra.'],
+      ['¿Son delicados?', 'Son livianos, así que los golpes suaves suelen perdonarse, pero se dañan si alguien los aprieta o los pisa. Guárdalos en su caja y manipúlalos por el fuselaje.'],
+      ['¿Cuánto cuestan?', 'Los disponibles van de {desde} a {hasta}. Comprueba en la ficha si el modelo necesita un radio compatible.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/carrocerias-rc', label: 'Carrocerías y parachoques', filterUrl: '/categorias/louis', action: 'Ver todos los repuestos',
+  matches: product => /carrocer|parachoques|aler[oó]n/i.test(spec(product, 'Tipo')),
+  content: {
+    title: 'Carrocerías RC 1/10 y parachoques', h1: 'Carrocerías RC 1/10, postes y parachoques',
+    description: 'Carrocerías RC 1/10 en Ecuador, postes, soportes, alerones y parachoques Louis por código. Medidas, chasis compatibles y precios en Quito.',
+    intro: 'Todo lo que viste y protege a tu auto: carrocerías, postes para montarlas, alerones y parachoques según el tipo de carrocería. Busca por código y compara la medida publicada.',
+    guide: 'Dudas sobre carrocerías',
+    questions: [
+      ['¿Cómo sé qué carrocería le queda a mi carro?', 'Compara el ancho y la distancia entre ejes de tu chasis con los de la carrocería. La ficha muestra la medida publicada. Los postes se ajustan en altura, pero el ancho no.'],
+      ['¿Vienen pintadas?', 'Depende de la referencia. Una carrocería «clean» es transparente y se pinta por dentro con pintura para policarbonato. Confirma con nosotros antes de pedir.'],
+      ['¿Para qué sirven los postes?', 'Sostienen la carrocería a la altura correcta y se fijan con clips. Los extendidos ayudan con carrocerías altas.'],
+      ['¿Qué parachoques elijo?', 'El que coincide con la forma de tu carrocería: hay versiones para sedán, hatchback y touring, además de tamaños pequeño y mediano para LMX.'],
+      ['¿Cuánto cuestan?', 'Las piezas de esta sección van de {desde} a {hasta}. Las carrocerías completas están en la parte alta de ese rango.'],
     ],
   },
 }];
@@ -471,7 +605,24 @@ export const guides = [{
       ['¿Puedo enviar mi carro a reparar desde otra ciudad?', 'Escríbenos primero con el modelo y un video de la falla. A veces basta con enviarte un repuesto; si conviene revisarlo en el taller, coordinamos el envío. No mandes baterías sin consultarnos.'],
     ],
   },
-}];
+}, ...moreGuides];
+
+// Páginas índice. Reúnen en un solo lugar lo que antes sólo se alcanzaba por
+// los enlaces al pie de cada listado.
+export const hubs = {
+  guias: {
+    path: '/guias', label: 'Guías RC', title: 'Guías de radio control en español', h1: 'Guías RC: carros, aviones y baterías',
+    description: 'Guías RC en español: qué carro a control remoto comprar, cómo repararlo, baterías LiPo, crawlers, drift, aviones y helicópteros. Desde Quito.',
+    intro: 'Respuestas claras a las dudas que más escuchamos en la tienda y en el taller: cómo elegir, usar, cargar, mantener y reparar un modelo a control remoto.',
+    guide: 'Todas las guías',
+  },
+  marcas: {
+    path: '/marcas', label: 'Marcas RC', title: 'Marcas de radio control en Ecuador', h1: 'Marcas RC en Ecuador',
+    description: 'Marcas de radio control en Ecuador: Tamiya, Redcat, FMS, E-flite, SkyRC y FlySky. Conoce qué ofrece cada una y compara precios en Quito.',
+    intro: 'Cada marca tiene su especialidad: camiones y kits, crawlers, aviones, cargadores o radios. Entra a la que te interesa para ver sus productos y precios.',
+    guide: 'Marcas con más productos en el catálogo',
+  },
+};
 
 // Cómo busca la gente cada tipo de producto. El nombre comercial («Volcano 16»)
 // no dice qué es, así que el título de la ficha lo añade.

@@ -100,7 +100,13 @@ https://:version.:project.pages.dev/*
 /categorias/*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
+/guias
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
 /guias/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/marcas
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /marcas/*

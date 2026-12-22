@@ -22,7 +22,9 @@
     "/404.html",
     "/productos/*",
     "/categorias/*",
+    "/marcas",
     "/marcas/*",
+    "/guias",
     "/guias/*",
     "/assets/*",
     "/css/*",
@@ -30,6 +32,7 @@
     "/.well-known/*",
     "/favicon.ico",
     "/robots.txt",
+    "/2eb2864605bec5f8cc6725391364d295.txt",
     "/sitemap.xml",
     "/site.webmanifest"
   ]
