@@ -605,7 +605,7 @@ export const guides = [{
       ['¿Puedo enviar mi carro a reparar desde otra ciudad?', 'Escríbenos primero con el modelo y un video de la falla. A veces basta con enviarte un repuesto; si conviene revisarlo en el taller, coordinamos el envío. No mandes baterías sin consultarnos.'],
     ],
   },
-}, ...moreGuides];
+}, ...moreGuides.map(guide => ({ ...guide, secondary: true }))];
 
 // Páginas índice. Reúnen en un solo lugar lo que antes sólo se alcanzaba por
 // los enlaces al pie de cada listado.

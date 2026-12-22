@@ -203,7 +203,7 @@ test('toda ficha recibe enlaces desde otras fichas de su categoría', () => {
 test('los repuestos Louis se describen en español con sus especificaciones', () => {
   const html = pages.get('productos/louis-lnba205.html');
   assert.match(html, /Eje de transmisión y soporte de corona Monomarca Louis para radiocontrol, código LNBA205/);
-  assert.match(html, /<title>[^<]*LNBA205 \| Racing Hobbies Ecuador<\/title>/);
+  assert.match(html, /<title>[^<]*LNBA205<\/title>/);
 });
 
 test('las guías se enlazan desde el catálogo y responden antes de mostrar productos', () => {
@@ -219,8 +219,8 @@ test('las guías se enlazan desde el catálogo y responden antes de mostrar prod
 test('el título de cada ficha es único y dice qué es el producto', () => {
   const titles = products.map(product => pages.get('productos/' + product.id + '.html').match(/<title>([^<]+)<\/title>/)[1]);
   assert.equal(new Set(titles).size, products.length);
-  assert.ok(titles.includes('Redcat Volcano 16 1/16: monster truck a control remoto | Racing Hobbies Ecuador'));
-  assert.ok(titles.includes('Excavadora a control remoto Caterpillar 1/24 | Racing Hobbies Ecuador'));
+  assert.ok(titles.includes('Redcat Volcano 16 1/16: monster truck a control remoto'));
+  assert.ok(titles.includes('Excavadora a control remoto Caterpillar 1/24'));
   assert.ok(titles.includes('Piñón de motor Louis LPGA-4835 | Racing Hobbies Ecuador'));
 });
 
@@ -283,4 +283,27 @@ test('el sitemap incluye la foto de cada producto y se publica la clave de Index
   assert.match(indexNowKey, /^[a-f0-9]{32}$/);
   assert.equal(pages.get(indexNowKey + '.txt'), indexNowKey);
   assert.ok(JSON.parse(fs.readFileSync(root + '/_routes.json', 'utf8')).exclude.includes('/' + indexNowKey + '.txt'));
+});
+
+test('título y descripción de cada ficha caben en los resultados de Google', () => {
+  for (const product of products) {
+    const html = pages.get('productos/' + product.id + '.html');
+    const title = html.match(/<title>([^<]+)<\/title>/)[1].replace(/&[^;]+;/g, "'");
+    const description = html.match(/<meta name="description"\s+content="([^"]+)"/)[1].replace(/&[^;]+;/g, "'");
+    assert.ok(title.length <= 70, product.id + ': ' + title);
+    assert.ok(description.length >= 70 && description.length <= 161, product.id + ': ' + description);
+  }
+});
+
+test('todo repuesto Louis dice en español qué pieza es', () => {
+  for (const product of products.filter(item => item.cat === 'louis')) assert.ok(product.specs.some(value => value.startsWith('Tipo: ')), product.id);
+});
+
+test('las guías se comparten como artículo', () => {
+  for (const { path } of guides) assert.ok(pages.get(path.slice(1) + '.html').includes('property="og:type" content="article"'), path);
+});
+
+test('la fila de accesos sobre el catálogo no crece al añadir páginas', () => {
+  const nav = pages.get('catalogo.html').match(/<nav class="seo-categories"[\s\S]*?<\/nav>/)[0];
+  assert.ok(nav.split('<a ').length - 1 <= 24, 'accesos: ' + (nav.split('<a ').length - 1));
 });

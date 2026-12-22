@@ -68,10 +68,11 @@ test('el middleware no se invoca en ninguna página publicada', () => {
   assert.equal(excluded('/ruta-que-no-existe'), false);
 });
 
-test('todo HTML publicado pide que el borde no reescriba su contenido', () => {
+// `no-transform` impide que Cloudflare comprima: el catálogo pasaba de 17 a 152 KB.
+test('todo HTML publicado se revalida y se puede comprimir en el borde', () => {
   for (const route of publishedHtmlRoutes()) {
     const values = cacheControlFor(route);
     assert.ok(values.length > 0, 'Sin Cache-Control en ' + route);
-    assert.ok(values.every(value => /\bno-transform\b/.test(value)), route + ': ' + values.join(' | '));
+    assert.ok(values.every(value => /\bmust-revalidate\b/.test(value) && !/\bno-transform\b/.test(value)), route + ': ' + values.join(' | '));
   }
 });

@@ -360,7 +360,7 @@ export const moreGuides = [{
       ['¿Qué es el ESC y qué es el BEC?', 'ESC es el variador: regula la energía que llega al motor. BEC es el circuito, muchas veces dentro del ESC, que alimenta al receptor y al servo con un voltaje menor.'],
       ['¿Qué es un servo?', 'Un motor pequeño con engranajes que se mueve a una posición exacta. En un carro gira las ruedas; en un avión mueve alerones, timón y profundidad.'],
       ['¿Qué son trim, dual rate y EPA?', 'Trim corrige el centro para que vaya recto. Dual rate limita cuánto responde el mando. EPA fija el recorrido máximo del servo para que no se fuerce en el tope.'],
-      ['¿Qué significan S, C y mAh en una batería?', 'S es el número de celdas en serie y define el voltaje. C es la capacidad de descarga. mAh es la energía que guarda, y por tanto cuánto dura.'],
+      ['¿Qué significan S, C y mAh en una batería?', 'S es el número de celdas en serie y define el voltaje. C es la capacidad de descarga. mAh es la carga que guarda: a igual voltaje, más mAh significa más tiempo de uso.'],
       ['¿Qué es 48P y qué son los T de un piñón?', '48P es el paso del diente: piñón y corona deben coincidir. La T es el número de dientes. Un «35T 48P» tiene 35 dientes de ese paso.'],
       ['¿Qué son toe-in, camber y offset?', 'Toe-in es la convergencia de las ruedas vistas desde arriba. Camber, su inclinación vistas de frente. Offset, cuánto entra o sale la rueda respecto a su punto de montaje.'],
       ['¿Qué es un CVD?', 'Un eje con articulación tipo cardán que lleva el giro a la rueda aunque la suspensión se mueva o la dirección esté girada.'],
