@@ -50,6 +50,9 @@ https://:version.:project.pages.dev/*
 # se ejecuta; sólo deja un aviso en consola. Para quitar también el aviso hay
 # que apagar Web Analytics en el panel de Cloudflare, no reponer la directiva.
 #
+# Sin la directiva Cloudflare también ofusca los correos y los enlaza a
+# /cdn-cgi/: por eso cada mailto va entre comentarios `email_off`.
+#
 # Las rutas limpias se listan una a una a propósito: `/*` tocaría también los
 # estáticos y les pisaría su caché larga.
 /
