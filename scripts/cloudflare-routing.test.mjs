@@ -76,3 +76,12 @@ test('todo HTML publicado se revalida y se puede comprimir en el borde', () => {
     assert.ok(values.every(value => /\bmust-revalidate\b/.test(value) && !/\bno-transform\b/.test(value)), route + ': ' + values.join(' | '));
   }
 });
+
+test('todo correo visible va protegido de la ofuscación de Cloudflare', () => {
+  const generated = generateSeoPages(project);
+  for (const file of new Set([...topLevelPages, ...generated.keys()])) {
+    if (!file.endsWith('.html')) continue;
+    const body = (generated.get(file) ?? read(file)).replace(/<head>[\s\S]*?<\/head>/, '').replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, '');
+    assert.doesNotMatch(body, /[\w.]+@[\w-]+\.\w+/, file);
+  }
+});
