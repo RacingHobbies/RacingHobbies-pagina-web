@@ -206,10 +206,27 @@ test('los repuestos Louis se describen en español con sus especificaciones', ()
 });
 
 test('las guías se enlazan desde el catálogo y responden antes de mostrar productos', () => {
-  for (const { path, content } of guides) {
+  for (const { path, content, secondary } of guides) {
     const html = pages.get(path.slice(1) + '.html');
-    assert.ok(pages.get('catalogo.html').includes('href="' + path + '"'), path);
+    assert.equal(pages.get('catalogo.html').includes('href="' + path + '"'), !secondary, path);
+    assert.ok(pages.get('categorias/crawlers.html').includes('href="' + path + '"'), path);
     for (const [question] of content.questions) assert.ok(html.includes('<h3>' + question + '</h3>'), question);
     assert.ok(html.indexOf('class="seo-guide"') < html.indexOf('class="prod-grid"'), path);
+  }
+});
+
+test('el título de cada ficha es único y dice qué es el producto', () => {
+  const titles = products.map(product => pages.get('productos/' + product.id + '.html').match(/<title>([^<]+)<\/title>/)[1]);
+  assert.equal(new Set(titles).size, products.length);
+  assert.ok(titles.includes('Redcat Volcano 16 1/16: monster truck a control remoto | Racing Hobbies Ecuador'));
+  assert.ok(titles.includes('Excavadora a control remoto Caterpillar 1/24 | Racing Hobbies Ecuador'));
+  assert.ok(titles.includes('Piñón de motor Louis LPGA-4835 | Racing Hobbies Ecuador'));
+});
+
+test('las colecciones agrupan sólo lo que anuncian y sus fichas las enlazan', () => {
+  for (const { path, matches, secondary } of collections) {
+    const items = products.filter(matches);
+    assert.ok(items.length >= 4, path);
+    if (secondary) for (const { id } of items) assert.ok(pages.get('productos/' + id + '.html').includes('href="' + path + '"'), path + ' ' + id);
   }
 });

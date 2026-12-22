@@ -55,6 +55,7 @@ export const categoryContent = {
     questions: [
       ['¿Cuánto cuesta un camión a control remoto a escala?', 'Las referencias disponibles de esta categoría van de {desde} a {hasta}. Aquí hay camiones, trailers y módulos electrónicos: revisa en la ficha qué es cada producto.'],
       ['¿Qué es una unidad multifunción?', 'Es un módulo electrónico que añade luces, sonidos de motor y otros efectos a un camión RC compatible. No es un camión completo.'],
+      ['¿Tienen excavadoras a control remoto?', 'Sí. La Excavadora Caterpillar RC de escala 1/24, con brazo articulado, está en nuestro catálogo. Escríbenos por WhatsApp para confirmar disponibilidad.'],
       ['¿Son juguetes o modelos para adultos?', 'Los camiones de escala 1/14 son modelos de colección y modelismo, pensados para armar, personalizar y conducir con detalle realista.'],
     ],
   },
@@ -140,7 +141,11 @@ export const categoryContent = {
   },
 };
 
+const spec = (product, label) => (product.specs || []).find(value => value.startsWith(label + ':'))?.slice(label.length + 1).trim() ?? '';
+
 // Colecciones que cruzan categorías. Sólo existen si agrupan inventario real.
+// `secondary` las enlaza entre sí y desde las fichas, sin alargar la fila de
+// accesos que se ve sobre la rejilla del catálogo.
 export const collections = [{
   path: '/categorias/carros-4x4', label: 'Carros 4x4', filterUrl: '/catalogo',
   matches: product => ['crawlers', 'monster', 'pista'].includes(product.cat) && /\b(?:4x4|4wd)\b/i.test(product.name + ' ' + (product.specs || []).join(' ')),
@@ -155,6 +160,126 @@ export const collections = [{
       ['¿Qué diferencia hay con un carro de juguete?', 'En un RC de hobby puedes regular la velocidad con precisión y, según el modelo, cambiar piezas, ajustar la suspensión y mejorar componentes. Un juguete suele ser más económico, pero difícil de reparar.'],
       ['¿Hay carros 4x4 para principiantes?', 'Sí. Un modelo RTR viene ensamblado y listo para correr. Las escalas pequeñas, como 1/24, 1/18 o 1/16, son una entrada más accesible al hobby.'],
       envios,
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/carros-toyota', label: 'Toyota RC', filterUrl: '/categorias/crawlers', action: 'Ver todos los crawlers',
+  matches: product => /\btoyota\b/i.test(product.name),
+  content: {
+    title: 'Carros Toyota a control remoto', h1: 'Carros Toyota a control remoto en Ecuador',
+    description: 'Toyota a control remoto en Ecuador: Land Cruiser, FJ40 y LC80 4x4 de FMS, y el Tom’s 84C de Tamiya. Compara escalas y precios en Quito.',
+    intro: 'Los Toyota a escala de nuestro catálogo: crawlers 4x4 con carrocería de Land Cruiser y FJ40, y un prototipo de resistencia para pista. Revisa la escala, el precio y la disponibilidad de cada uno.',
+    guide: 'Qué Toyota RC elegir',
+    questions: [
+      ['¿Cuánto cuesta un Toyota a control remoto?', 'Los modelos Toyota disponibles en el catálogo van de {desde} a {hasta}, según la escala y el tipo de vehículo.'],
+      ['¿Cuál sirve para salir a senderos?', 'El FMS Land Cruiser y el FMS FJ40, los dos en escala 1/10 con tracción 4x4. El Toyota Tom’s 84C es un auto de pista y va sobre asfalto o superficies lisas.'],
+      ['¿Qué tiene de especial el FJ40?', 'El FMS FJ40 trae sistema de luces y un servo que mueve el volante, detalles pensados para quien busca realismo además de capacidad 4x4.'],
+      ['¿Tienen Toyota Hilux a control remoto?', 'La Hilux no está en el catálogo publicado. Escríbenos por WhatsApp para consultar si se puede conseguir o qué modelo parecido te conviene.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/carros-land-rover', label: 'Land Rover RC', filterUrl: '/categorias/crawlers', action: 'Ver todos los crawlers',
+  matches: product => /\bland rover\b/i.test(product.name),
+  content: {
+    title: 'Land Rover a control remoto', h1: 'Land Rover a control remoto en Ecuador',
+    description: 'Land Rover a control remoto en Ecuador: Defender, Discovery y Series II 4x4 en escalas 1/10, 1/12 y 1/24. Compara precios en nuestra tienda de Quito.',
+    intro: 'Defender, Discovery y Series II a escala, todos con tracción 4x4. Hay ediciones Camel Trophy de escala 1/10 y versiones compactas para casa; compara tamaño, precio y disponibilidad.',
+    guide: 'Qué Land Rover RC elegir',
+    questions: [
+      ['¿Cuánto cuesta un Land Rover a control remoto?', 'Los modelos disponibles en el catálogo van de {desde} a {hasta}. La diferencia principal es la escala: los 1/24 son los más accesibles y los 1/10 los más grandes.'],
+      ['¿Defender o Discovery?', 'Es sobre todo cuestión de gusto: en nuestro catálogo ambos existen en escala 1/10 y 1/24, con tracción 4x4 y listos para correr. Decide primero el tamaño y luego la carrocería.'],
+      ['¿Qué es la edición Camel Trophy?', 'Recrea los Land Rover de las expediciones Camel Trophy, con su decoración y equipamiento de aventura. Los nuestros son de escala 1/10.'],
+      ['¿Cuál puedo usar dentro de casa?', 'Los de escala 1/24 caben en espacios pequeños. El Series II de escala 1/12 es un punto medio para usar dentro y fuera.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/carros-escala-1-10', label: 'Escala 1/10', filterUrl: '/catalogo', action: 'Ver todo el catálogo',
+  matches: product => ['crawlers', 'monster', 'pista'].includes(product.cat) && /\b1\/10\b/.test(product.name + ' ' + (product.specs || []).join(' ')),
+  content: {
+    title: 'Carros RC escala 1/10 para adultos', h1: 'Carros RC escala 1/10 para adultos en Ecuador',
+    description: 'Carros a control remoto escala 1/10 para adultos en Ecuador: crawlers 4x4, buggy y autos Tamiya. Compara modelos y precios en nuestra tienda de Quito.',
+    intro: 'La escala 1/10 es la referencia del hobby: tamaño para rodar al aire libre, buen nivel de detalle y amplia oferta de repuestos. Aquí están reunidos nuestros crawlers, el buggy y los autos de pista de ese tamaño.',
+    guide: 'Preguntas sobre la escala 1/10',
+    questions: [
+      ['¿Qué significa escala 1/10?', 'Que el modelo mide la décima parte del vehículo real. Un auto de 4,5 metros queda en unos 45 centímetros. El largo exacto cambia según la carrocería.'],
+      ['¿Cuánto cuesta un carro RC 1/10?', 'Los disponibles en nuestro catálogo van de {desde} a {hasta}.'],
+      ['¿Qué carro a control remoto es bueno para un adulto?', 'Uno de hobby, con repuestos y ajustes. Escoge crawler si te gusta la montaña y manejar con paciencia, buggy si prefieres correr en tierra, y auto de pista si tienes asfalto liso y quieres precisión.'],
+      ['¿Vienen listos para usar?', 'Depende. En la ficha, RTR significa listo para correr. Los autos Tamiya suelen venderse como kit para armar, así que confirma con nosotros qué incluye antes de comprar.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/carros-rc-pequenos', label: 'Escalas 1/16, 1/18 y 1/24', filterUrl: '/catalogo', action: 'Ver todo el catálogo',
+  matches: product => ['crawlers', 'monster'].includes(product.cat) && product.id !== 'excavadora' && /\b1\/(?:16|18|24)\b/.test(product.name + ' ' + (product.specs || []).join(' ')),
+  content: {
+    title: 'Mini carros RC 1/16, 1/18 y 1/24', h1: 'Mini carros a control remoto 1/16, 1/18 y 1/24',
+    description: 'Mini carros a control remoto 4x4 en Ecuador: crawlers y monster trucks en escalas 1/16, 1/18 y 1/24. Compactos y con precio, en nuestra tienda de Quito.',
+    intro: 'Carros a control remoto chiquitos, pero de hobby: tracción en las cuatro ruedas y un tamaño fácil de guardar y llevar. Son la entrada más accesible de nuestro catálogo.',
+    guide: 'Cómo elegir un mini RC',
+    questions: [
+      ['¿Cuánto cuesta un mini carro a control remoto?', 'Los modelos pequeños disponibles van de {desde} a {hasta}. Son vehículos de hobby, no juguetes de bazar.'],
+      ['¿Qué diferencia hay entre 1/16, 1/18 y 1/24?', 'Cuanto mayor el número de la derecha, más pequeño el carro. Un 1/24 es ideal para un escritorio o una sala; un 1/16 ya se defiende mejor en patio y césped corto.'],
+      ['¿Sirven para usarlos afuera?', 'Sí, en terreno acorde a su tamaño. Una piedra pequeña es una montaña para un 1/24. Evita el agua y limpia la tierra después de usarlos.'],
+      ['¿Son buenos para empezar?', 'Sí. Ocupan poco y ayudan a aprender a dosificar dirección y acelerador. Para un niño, revisa la edad que indica el fabricante y supervisa la carga de la batería.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/llantas-rc', label: 'Llantas RC', filterUrl: '/categorias/louis', action: 'Ver todos los repuestos',
+  matches: product => /neum[aá]ticos/i.test(spec(product, 'Tipo')),
+  content: {
+    title: 'Llantas y aros para carros RC', h1: 'Llantas para carros RC en Ecuador',
+    description: 'Llantas para carros RC 1/10 en Ecuador: neumáticos de drift y rally Louis, con o sin aros, en juegos de 4. Precios y medidas en nuestra tienda de Quito.',
+    intro: 'Juegos de cuatro neumáticos para autos RC de drift y rally, algunos ya montados en aros. Compara tipo, offset y chasis compatibles antes de pedir.',
+    guide: 'Cómo elegir llantas para tu RC',
+    questions: [
+      ['¿Cuánto cuesta un juego de llantas RC?', 'Los juegos de cuatro del catálogo van de {desde} a {hasta}. Revisa si incluyen los aros o sólo los neumáticos.'],
+      ['¿Qué llantas se usan para drift?', 'Neumáticos de compuesto duro y poco agarre, que deslizan de forma controlada. Los de rally tienen dibujo y buscan tracción, así que no los reemplazan.'],
+      ['¿Qué es el offset?', 'Es cuánto sobresale o se mete la rueda respecto al hexágono del eje. Cambia el ancho del auto y puede hacer que la llanta roce la carrocería.'],
+      ['¿Cómo sé si le quedan a mi carro?', 'Compara diámetro, ancho y hexágono con los de tu modelo. Cada ficha muestra los chasis que lista el fabricante. Si tienes dudas, mándanos una foto por WhatsApp.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/repuestos-transmision', label: 'Transmisión y piñones', filterUrl: '/categorias/louis', action: 'Ver todos los repuestos',
+  matches: product => /diferencial|transmisi[oó]n|piñ[oó]n|engranaje|corona/i.test(spec(product, 'Tipo')),
+  content: {
+    title: 'Piñones, coronas y diferenciales RC', h1: 'Piñones, coronas y diferenciales RC en Ecuador',
+    description: 'Repuestos de transmisión para carros RC en Ecuador: piñones de motor 48P, coronas, diferenciales y ejes Louis por código. Precios en Quito.',
+    intro: 'Piezas que llevan la fuerza del motor a las ruedas: piñones, coronas, engranajes cónicos, diferenciales y ejes. Busca por código y confirma el chasis compatible en cada ficha.',
+    guide: 'Dudas sobre la transmisión',
+    questions: [
+      ['¿Cómo sé si la transmisión está dañada?', 'El motor gira, pero el carro no avanza, patina o suena como un crujido. Con el carro apagado, revisa si hay dientes gastados en el piñón y la corona.'],
+      ['¿Qué significa 48P?', 'Es el paso del engranaje. El piñón y la corona deben tener el mismo paso: un 48P sólo trabaja bien con otro 48P.'],
+      ['¿Qué cambia al poner un piñón más grande?', 'Con más dientes en el piñón del motor sube la velocidad final, pero baja la aceleración y el motor se calienta más. Cambia de a poco y controla la temperatura.'],
+      ['¿Para qué sirve el diferencial?', 'Permite que las ruedas de un mismo eje giren a distinta velocidad en las curvas. Así el auto dobla con más suavidad.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/repuestos-suspension', label: 'Suspensión y dirección', filterUrl: '/categorias/louis', action: 'Ver todos los repuestos',
+  matches: product => /amortiguador|suspensi[oó]n|r[oó]tula|mangueta|direcci[oó]n|estabilizadora|tirantes|salvaservo/i.test(spec(product, 'Tipo')),
+  content: {
+    title: 'Amortiguadores y suspensión RC', h1: 'Amortiguadores, suspensión y dirección RC',
+    description: 'Repuestos de suspensión y dirección para carros RC en Ecuador: resortes, amortiguadores, brazos, rótulas y salvaservo Louis. Precios en Quito.',
+    intro: 'Resortes, vástagos, brazos, rótulas, manguetas y piezas de dirección para chasis RC. Son las que más sufren en un golpe; ubícalas por código y revisa los modelos compatibles.',
+    guide: 'Dudas sobre suspensión y dirección',
+    questions: [
+      ['Mi carro RC perdió aceite de los amortiguadores, ¿qué hago?', 'Suelen fallar las juntas tóricas. Desarma el amortiguador, revisa que el vástago esté recto, cambia las juntas y rellena con aceite de silicona de la viscosidad que indica el manual.'],
+      ['¿Resorte blando o duro?', 'Uno blando copia mejor las irregularidades. Uno duro reduce el balanceo en superficies lisas. Cambia un eje a la vez para notar la diferencia.'],
+      ['¿Qué es el salvaservo?', 'Una pieza que cede cuando la rueda recibe un golpe y protege los engranajes del servo. Si el volante responde flojo, es de lo primero que hay que revisar.'],
+      ['¿Pueden cambiarme las piezas?', 'Sí. Nuestro servicio técnico en Quito repara suspensión y dirección. Escríbenos con el modelo y una foto del daño para recibir un presupuesto.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/categorias/tornillos-rodamientos-rc', label: 'Tornillos y rodamientos', filterUrl: '/categorias/louis', action: 'Ver todos los repuestos',
+  matches: product => /tornillo|tuerca|arandela|rodamiento/i.test(spec(product, 'Tipo')) || /screw (?:box|kit)|\bscrew\b/i.test(product.cat === 'louis' ? product.name : ''),
+  content: {
+    title: 'Tornillos y rodamientos para RC', h1: 'Tornillos y rodamientos para carros RC',
+    description: 'Tornillos, tuercas, arandelas y rodamientos para carros RC en Ecuador: juegos por medida y cajas surtidas Louis. Precios en nuestra tienda de Quito.',
+    intro: 'Tornillería por medida, prisioneros, tuercas, arandelas, rodamientos y cajas surtidas para autos RC. La medida está en el nombre o en la ficha de cada referencia.',
+    guide: 'Dudas sobre tornillería y rodamientos',
+    questions: [
+      ['¿Qué significa M3x14?', 'M3 es el diámetro de la rosca en milímetros y 14 el largo. Mide el tornillo original o consulta el despiece de tu modelo antes de pedir.'],
+      ['¿Cuándo hay que cambiar los rodamientos?', 'Cuando la rueda suena, gira con aspereza o tiene juego. Suele pasar después de usar el carro con polvo o agua.'],
+      ['¿Cómo evito que se aflojen los tornillos?', 'En uniones de metal con metal usa fijador de roscas de fuerza media. En plástico no hace falta: aprieta hasta el tope sin forzar.'],
+      ['¿Qué es un tornillo prisionero?', 'Es un tornillo sin cabeza que fija, por ejemplo, el piñón al eje del motor. Si el piñón patina, revisa que esté apretado contra la cara plana del eje.'],
     ],
   },
 }];
@@ -225,4 +350,145 @@ export const guides = [{
       ['¿Dónde puedo comprar un carro a control remoto en Ecuador?', 'En nuestra tienda de Quito, donde te ayudamos a comparar los modelos, o por WhatsApp con envío a todo el país por Servientrega. Confirma la disponibilidad antes de hacer el pedido.'],
     ],
   },
+}, {
+  secondary: true, path: '/guias/carros-a-control-remoto-a-gasolina', label: 'Guía: carros a gasolina', filterUrl: '/categorias/nitro', action: 'Ver combustible y accesorios',
+  products: ['tmaxx', 'nitro-merlin', 'nitro-kit', 'glow-plug'], productsTitle: 'Carro nitro, combustible y encendido',
+  content: {
+    title: 'Carros a control remoto a gasolina', h1: 'Carros a control remoto a gasolina y nitro',
+    description: 'Carros a control remoto a gasolina o nitro en Ecuador: diferencias, combustible, encendido y mantenimiento, con precios de nuestra tienda en Quito.',
+    intro: 'Cuando alguien busca un carro a control remoto «a gasolina», casi siempre piensa en un nitro: motor de combustión, humo y sonido real. Aquí explicamos en qué se diferencian y qué necesitas para usar uno.',
+    guide: 'Lo que debes saber antes de comprar uno',
+    questions: [
+      ['¿Es lo mismo gasolina que nitro?', 'No. Los nitro queman una mezcla de metanol, aceite y nitrometano, y se encienden con una bujía glow. Los de gasolina usan gasolina con aceite y bujía de chispa, y suelen ser modelos mucho más grandes, como los de escala 1/5.'],
+      ['¿Tienen carros a control remoto con motor de combustión?', 'Sí. En el catálogo está el Traxxas T-Maxx, un monster truck nitro con tracción 4WD, transmisión de dos velocidades y arranque eléctrico. No publicamos modelos de gasolina de surtidor.'],
+      ['¿Puedo ponerle gasolina normal a un carro nitro?', 'No. El motor no está diseñado para eso y puedes dañarlo. Usa combustible para modelismo con el porcentaje de nitrometano que indique el fabricante.'],
+      ['¿Cómo se enciende un carro nitro?', 'Carga combustible, calienta la bujía con el chispero y acciona el arranque. Retira el chispero cuando el motor se mantenga encendido. En un motor nuevo, haz antes el rodaje que indica el manual.'],
+      ['¿Por qué no arranca mi carro nitro?', 'Revisa en este orden: chispero cargado, bujía en buen estado, combustible fresco, que el combustible llegue al carburador y filtro de aire limpio. Si sigue sin arrancar, el ajuste del carburador puede estar mal y conviene llevarlo al taller.'],
+      ['¿Afecta la altura de Quito a un motor nitro?', 'Sí. Hay menos oxígeno, así que el motor rinde menos y puede necesitar un ajuste de mezcla distinto al de la Costa. Haz cambios pequeños y vigila la temperatura.'],
+      ['¿Se puede usar dentro de casa?', 'Nunca. Emite gases tóxicos y trabaja caliente. Úsalo al aire libre, lejos de personas, y guarda el combustible cerrado y alejado del fuego.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/guias/carros-drift-a-control-remoto', label: 'Guía: drift RC', filterUrl: '/categorias/pista', action: 'Ver autos de pista',
+  products: ['louis-lnha484', 'louis-lnha102', 'flysky-fs-gt3b'], productsTitle: 'Neumáticos, chasis y radio',
+  content: {
+    title: 'Carros drift a control remoto', h1: 'Carros drift a control remoto en Ecuador',
+    description: 'Carros drift a control remoto en Ecuador: qué necesitas para derrapar, tracción 4WD o trasera, neumáticos y chasis 1/10. Asesoría y repuestos en Quito.',
+    intro: 'El drift RC consiste en llevar el auto de lado con control, no en correr más. Importan los neumáticos, el piso y el ajuste. Hoy nuestro catálogo ofrece neumáticos de drift y chasis 1/10 para armar, no un auto de drift listo para correr.',
+    guide: 'Cómo empezar en el drift RC',
+    questions: [
+      ['¿Qué necesita un carro a control remoto para hacer drift?', 'Neumáticos duros de poco agarre, una superficie lisa y uniforme, y una dirección rápida con buen ángulo de giro. La carrocería es estética; el ajuste del chasis hace el trabajo.'],
+      ['¿Puedo convertir mi auto RC de pista en uno de drift?', 'En muchos autos 1/10 con tracción 4WD puedes empezar cambiando los neumáticos por unos de drift. Comprueba el hexágono y el diámetro. No tendrá el mismo ángulo que un chasis específico.'],
+      ['¿4WD o tracción trasera?', 'Un 4WD es más fácil de controlar para aprender. Los de tracción trasera se ven más realistas, pero suelen llevar giróscopo y piden más práctica.'],
+      ['¿Qué es el giróscopo en drift RC?', 'Un sensor que corrige la dirección cuando el auto empieza a girar de más. Es habitual en chasis de tracción trasera y opcional en un 4WD.'],
+      ['¿Qué piezas tienen para drift?', 'Un juego de cuatro neumáticos de drift 1/10, que el fabricante lista para los chasis Louis LDX, LDXX y LTX, y el kit LTX de fibra de carbono. El kit necesita aparte radio, servo, motor, variador y batería.'],
+      ['¿Dónde se puede practicar?', 'En pisos lisos, limpios y sin tránsito: concreto pulido, baldosa o asfalto fino. Usa siempre el mismo tipo de piso mientras ajustas el auto, porque el agarre cambia mucho.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/guias/como-armar-un-carro-rc', label: 'Guía: armar un carro RC', filterUrl: '/catalogo', action: 'Ver catálogo',
+  products: ['wendigo', 'louis-lnha102', 'louis-lnha105'], productsTitle: 'Kits para armar',
+  content: {
+    title: 'Cómo armar un carro RC', h1: 'Cómo armar un carro RC desde un kit',
+    description: 'Cómo armar un carro RC desde un kit: piezas y electrónica que necesitas, orden de montaje y errores comunes. Kits y asesoría en nuestra tienda de Quito.',
+    intro: 'Armar tu propio carro a control remoto es la mejor forma de entenderlo y de saber repararlo. Un kit trae el chasis en piezas; la electrónica casi siempre se compra aparte.',
+    guide: 'Del kit a la primera vuelta',
+    questions: [
+      ['¿Qué partes necesita un carro RC?', 'Chasis, ruedas, carrocería, motor, variador (ESC), servo de dirección, emisora con receptor, batería y cargador. Compara esa lista con lo que incluye tu kit antes de comprar.'],
+      ['¿Qué herramientas hacen falta?', 'Destornilladores y llaves hexagonales de buena calidad, alicate de punta, cúter, fijador de roscas y un recipiente para no mezclar tornillos.'],
+      ['¿En qué orden se arma?', 'Sigue el manual. Lo habitual es diferenciales y transmisión, suspensión, amortiguadores, dirección, electrónica, ruedas y, al final, la carrocería. Comprueba que todo gire libre antes de pasar a la siguiente etapa.'],
+      ['¿Cómo elijo motor, variador y batería?', 'Se eligen juntos: el variador debe soportar la corriente del motor y el voltaje de la batería. Verifica también el espacio de la batería en el chasis y el conector.'],
+      ['¿Cuáles son los errores más comunes?', 'Apretar de más en plástico, olvidar el fijador en metal, dejar el piñón muy pegado a la corona y no centrar el servo antes de montar su brazo.'],
+      ['¿Se puede hacer un carro RC casero?', 'Sí, con motor, variador, servo, radio y batería compatibles sobre un chasis propio. Un kit resulta más confiable para empezar porque las piezas ya encajan y tienen repuesto.'],
+      ['¿Me ayudan con el armado en Quito?', 'Escríbenos por WhatsApp con el kit y los componentes que tienes. Nuestro taller puede orientarte o cotizarte la revisión.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/guias/vincular-control-remoto-rc', label: 'Guía: vincular el control', filterUrl: '/categorias/radios', action: 'Ver radios',
+  products: ['flysky-fs-gt3b', 'flysky-fs-gt3c', 'flysky-fs-g7p-plus'], productsTitle: 'Radios de volante FlySky',
+  content: {
+    title: 'Cómo vincular un control RC', h1: 'Cómo vincular el control de un carro RC',
+    description: 'Cómo vincular o emparejar el control de un carro RC con su receptor: FlySky y otros equipos de 2.4 GHz, qué hacer si no enlaza y qué control comprar.',
+    intro: 'Vincular, emparejar o hacer «bind» es enseñarle al receptor del carro cuál es su control. Hace falta cuando cambias el control o el receptor, o si perdieron el enlace.',
+    guide: 'Vinculación paso a paso',
+    questions: [
+      ['¿Cómo vinculo un control FlySky con el receptor?', 'En los equipos que usan conector de vinculación, apaga todo, colócalo en el puerto indicado del receptor y dale energía. Mantén presionado el botón BIND mientras enciendes el control. Cuando el LED del receptor quede fijo, apaga, retira el conector y prueba. El puerto y los pasos exactos cambian según el modelo: confírmalos en el manual.'],
+      ['¿Por qué no se vincula mi control?', 'Lo más común es que el protocolo no coincida. En FlySky existen, por ejemplo, AFHDS, AFHDS 2A y ANT, y no son intercambiables. Revisa también la batería, el conector y la distancia: ni pegados ni a varios metros.'],
+      ['¿Puedo usar otro control en mi carro?', 'Si el carro tiene receptor separado, puedes cambiar control y receptor juntos. Si el receptor viene integrado con el variador, como en muchos modelos pequeños, sólo sirve un control compatible con esa placa.'],
+      ['Perdí el control de mi carro, ¿qué hago?', 'Busca el modelo del carro y del receptor. A veces se consigue el control original; si no, se instala un conjunto nuevo de radio y receptor. Mándanos fotos por WhatsApp y te decimos qué opción es viable.'],
+      ['¿Qué hago después de vincularlo?', 'Con las ruedas en el aire, comprueba que la dirección y el acelerador vayan en el sentido correcto, centra el trim y configura el fail-safe para que el carro se detenga si pierde señal.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/guias/como-funciona-un-carro-a-control-remoto', label: 'Guía: cómo funciona un RC', filterUrl: '/categorias/carros-4x4', action: 'Ver carros 4x4',
+  products: ['volcano-16', 'flysky-fs-gt3c', 'hexfly-nimh-7s'], productsTitle: 'Carro, radio y batería',
+  content: {
+    title: 'Cómo funciona un carro RC', h1: 'Cómo funciona un carro a control remoto',
+    description: 'Cómo funciona un carro a control remoto: emisora, receptor, variador, motor y servo explicados fácil, además de velocidad, alcance y duración de batería.',
+    intro: 'Un carro a control remoto convierte lo que haces con las manos en una señal de radio, y esa señal en movimiento. Conocer sus partes te ayuda a comprar mejor y a encontrar fallas.',
+    guide: 'Las partes y lo que hace cada una',
+    questions: [
+      ['¿Cómo funcionan los carros a control remoto?', 'El control envía una señal de radio al receptor del carro. El receptor da dos órdenes: al servo, que gira las ruedas, y al variador, que regula cuánta energía de la batería llega al motor.'],
+      ['¿Qué motor usan los carros a control remoto?', 'Los eléctricos usan motor con escobillas (brushed), simple y económico, o sin escobillas (brushless), más eficiente y rápido. Los de combustión usan motor nitro o de gasolina.'],
+      ['¿Qué es el ESC o variador?', 'Es el controlador electrónico de velocidad. Dosifica la energía del motor, permite frenar y retroceder, y en muchos casos corta cuando la batería LiPo está baja.'],
+      ['¿Qué tan rápido corre un carro a control remoto?', 'Depende del tipo. Un crawler va casi a paso de persona porque busca fuerza. Un monster truck o un buggy corre mucho más, según motor, batería y relación de piñones. Desconfía de cifras sin indicar con qué batería se midieron.'],
+      ['¿Cuánto dura la batería?', 'Varía con la capacidad, el terreno y la forma de manejar. Los mAh sirven para comparar: con el mismo carro, una batería de 5000 mAh dura bastante más que una de 3000 mAh.'],
+      ['¿Hasta dónde llega el control?', 'Los equipos de hobby de 2.4 GHz suelen alcanzar más distancia de la que puedes ver bien el carro. Paredes, vehículos y una batería baja reducen el alcance.'],
+      ['¿Se pueden mojar?', 'Sólo si el fabricante indica resistencia al agua, y aun así conviene secar y lubricar después. Si se mojó uno que no la tiene, quita la batería enseguida y déjalo secar antes de probar.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/guias/aeromodelismo-ecuador', label: 'Guía: aeromodelismo', filterUrl: '/categorias/aviones', action: 'Ver aviones',
+  products: ['hh-mini-vapor', 'night-vapor', 'ultra-stick', 'blade-mcx2'], productsTitle: 'Aviones y helicóptero del catálogo',
+  content: {
+    title: 'Aeromodelismo en Quito y Ecuador', h1: 'Aeromodelismo en Quito y Ecuador: cómo empezar',
+    description: 'Aeromodelismo en Quito y Ecuador: qué es, cómo empezar, qué avión RC elegir, cómo influye la altura y dónde comprar y reparar tu modelo.',
+    intro: 'El aeromodelismo es el hobby de construir y volar aeronaves a escala. Para empezar bien necesitas un modelo noble, un lugar seguro y alguien con experiencia que te acompañe en los primeros vuelos.',
+    guide: 'Primeros pasos en aeromodelismo',
+    questions: [
+      ['¿Qué es el aeromodelismo?', 'Es diseñar, armar y volar aviones, planeadores o helicópteros a escala. Hay modelos de vuelo libre y modelos a radio control, que se pilotan desde tierra.'],
+      ['¿Qué avión RC es mejor para principiantes?', 'Uno de ala alta, liviano, estable y de vuelo lento, mejor si es de espuma porque se repara fácil. Evita empezar por un jet, un ala delta o un acrobático, aunque sean más llamativos.'],
+      ['¿Con cuántos canales empiezo?', 'Con tres o cuatro: motor, profundidad y dirección, más alerones en el cuarto. Practicar antes en un simulador ahorra golpes.'],
+      ['¿Cómo influye la altura de Quito?', 'A unos 2.800 metros el aire es menos denso: el avión necesita más velocidad para sostenerse, más pista para despegar y una hélice adecuada. Un modelo pesado se nota mucho más que en la Costa.'],
+      ['¿Dónde se puede volar?', 'En un espacio amplio, con permiso del dueño, lejos de personas, cables, vías y aeropuertos. Consulta antes las normas vigentes de la Dirección General de Aviación Civil. Un club local es la mejor opción para aprender.'],
+      ['¿Hay clubes de aeromodelismo en Quito?', 'Pregúntanos en la tienda o por WhatsApp y te orientamos con lo que conocemos de la comunidad local.'],
+      ['¿Dónde comprar y reparar aviones RC en Ecuador?', 'En Racing Hobbies tenemos aviones, baterías y cargadores, y un taller en Quito que atiende aviones y helicópteros RC. También enviamos a otras ciudades por Servientrega.'],
+    ],
+  },
+}, {
+  secondary: true, path: '/guias/envios-guayaquil-cuenca-ecuador', label: 'Envíos a todo Ecuador', filterUrl: '/catalogo', action: 'Ver catálogo',
+  products: ['volcano-16', 'redcat-ascent-118', 'mt18', 'everest-gen7'], productsTitle: 'Carros para empezar a comparar',
+  content: {
+    title: 'Carros RC en Guayaquil y Cuenca', h1: 'Carros a control remoto en Guayaquil y Cuenca',
+    description: 'Compra carros a control remoto desde Guayaquil, Cuenca, Ambato o cualquier ciudad de Ecuador. Enviamos desde nuestra tienda de Quito por Servientrega.',
+    intro: 'Nuestra tienda está en Quito, y desde ahí enviamos carros, aviones, baterías y repuestos RC a todo el país por Servientrega. Así funciona un pedido si vives en otra ciudad.',
+    guide: 'Cómo comprar desde otra ciudad',
+    questions: [
+      ['¿Dónde comprar carros a control remoto en Guayaquil?', 'Puedes comprarnos a distancia: eliges el modelo en el catálogo, confirmas disponibilidad por WhatsApp y lo enviamos por Servientrega desde nuestra tienda de Quito.'],
+      ['¿Envían a Cuenca, Ambato, Loja o Manta?', 'Sí, enviamos a todo Ecuador. Danos tu ciudad y la dirección, y te confirmamos el costo antes de cerrar el pedido.'],
+      ['¿Cuánto cuesta y cuánto tarda el envío?', 'Depende del peso, del tamaño de la caja y del destino. Te damos el costo y el tiempo estimado al cotizar, antes de que pagues.'],
+      ['¿Cómo sé que elijo bien sin ver el carro?', 'Cuéntanos dónde lo vas a usar, quién lo va a manejar y tu presupuesto. Te ayudamos a comparar y puedes pedirnos fotos del producto.'],
+      ['¿Puedo enviar mi carro a reparar desde otra ciudad?', 'Escríbenos primero con el modelo y un video de la falla. A veces basta con enviarte un repuesto; si conviene revisarlo en el taller, coordinamos el envío. No mandes baterías sin consultarnos.'],
+    ],
+  },
 }];
+
+// Cómo busca la gente cada tipo de producto. El nombre comercial («Volcano 16»)
+// no dice qué es, así que el título de la ficha lo añade.
+const kinds = {
+  crawlers: 'crawler a control remoto', pista: 'auto RC de pista', monster: 'monster truck a control remoto',
+  aviones: 'avión a control remoto', helis: 'helicóptero a control remoto', radios: 'radio para carros RC',
+};
+const productKinds = {
+  excavadora: 'excavadora a control remoto', ridgerunner: 'buggy a control remoto', mt18: 'carro 4x4 a control remoto', 'grand-hauler': 'camión a control remoto',
+  'fuel-tank-trailer': 'remolque RC', wendigo: 'kit crawler para armar',
+};
+export function productTitle(product) {
+  const type = product.cat === 'louis' && product.code ? spec(product, 'Tipo') : '';
+  // «Escala 1/10» y similares no caben en el título: basta la pieza y el código.
+  if (type) return type[0].toUpperCase() + type.slice(1).replace(/, escala.*/, '') + ' Louis ' + product.code;
+  const name = product.name + (product.code && !product.name.includes(product.code) ? ' ' + product.code : '');
+  const kind = productKinds[product.id] || kinds[product.cat];
+  if (product.id === 'excavadora') return 'Excavadora a control remoto Caterpillar 1/24';
+  return kind ? `${name}: ${kind}` : name;
+}
