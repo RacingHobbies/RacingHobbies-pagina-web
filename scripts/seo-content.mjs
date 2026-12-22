@@ -25,6 +25,7 @@ export const categoryContent = {
       elegir4x4,
       ['¿Qué significa RTR?', 'RTR quiere decir «listo para correr»: el modelo viene ensamblado. Los kits de ensamblaje, en cambio, se arman en casa y pueden requerir motor y electrónica aparte. Revisa la ficha de cada modelo para saber qué incluye.'],
       ['¿Tienen camionetas a control remoto 4x4?', 'Sí. Entre los crawlers hay carrocerías de Toyota, Land Rover y Chevrolet K5 Blazer. Las hay de escala 1/10 para montaña y de 1/18 o 1/24 para espacios pequeños.'],
+      ['¿Una camioneta crawler es lo mismo que un carro 4x4 normal?', 'No. Un carro crawler lleva tracción en las cuatro ruedas, pero está hecho para avanzar lento y trepar con precisión. Una camioneta 4x4 de velocidad corre más y sube peor. El estilo rock crawler o rock racer es para piedra y pendientes fuertes, como el kit Redcat Wendigo.'],
     ],
   },
   pista: {
@@ -72,6 +73,8 @@ export const categoryContent = {
       ['¿Qué avión conviene para empezar?', 'Para aprender ayuda un avión estable, de ala alta y vuelo lento. Los jets y los acrobáticos exigen experiencia previa. Cuéntanos si ya has volado y te orientamos.'],
       ['¿Qué significan RTF, BNF y ARF?', 'RTF es listo para volar. BNF se vincula con una emisora compatible que ya tengas. ARF viene casi listo y necesita montaje y componentes adicionales.'],
       ['¿Afecta la altura de Quito al vuelo?', 'Sí. A mayor altitud el aire es menos denso, así que las alas y las hélices generan menos fuerza. Conviene despegar con más velocidad y espacio, y evitar sobrecargar el avión.'],
+      ['¿Venden aviones de control remoto que vuelen de verdad?', 'Sí. Todos los aviones de radiocontrol del catálogo están hechos para volar, no para exhibir. Los hay de interior y muy livianos, como el HobbyZone Mini Vapor de 12,5 g, y también de exterior con motor eléctrico o de combustión.'],
+      ['¿Hay aviones para volar en interiores?', 'Sí. El UMX Night Vapor, el UMX FPV Vapor y el HobbyZone Mini Vapor son ultraligeros de interior. Necesitan un espacio amplio y sin corrientes de aire, como un coliseo o un salón grande.'],
     ],
   },
   helis: {
@@ -80,11 +83,12 @@ export const categoryContent = {
     intro: 'Consulta helicópteros RC, escalas y configuraciones del catálogo. Revisa los componentes incluidos y pide asesoría para elegir un modelo acorde con tu experiencia.',
     guide: 'Cómo elegir un helicóptero a control remoto',
     questions: [
-      ['¿Tienen helicópteros a control remoto profesionales?', 'Los dos modelos publicados son Blade de tamaño pequeño, orientados a aprender y a volar por afición. Si buscas uno grande o de paso colectivo, escríbenos por WhatsApp para saber si se puede conseguir.'],
+      ['¿Tienen un helicóptero a control remoto profesional?', 'Los dos modelos publicados son Blade de tamaño pequeño, orientados a aprender y a volar por afición. Si buscas uno grande o de paso colectivo, escríbenos por WhatsApp para saber si se puede conseguir.'],
       ['¿Cuánto cuesta un helicóptero a control remoto?', 'El precio de los helicópteros RC disponibles en nuestro catálogo empieza en {desde}. Si el modelo que buscas aparece agotado, consúltanos por reposición o alternativas.'],
       ['¿Qué helicóptero RC es más fácil para aprender?', 'Los de rotor coaxial, con dos rotores que giran en sentido contrario, son los más estables para empezar en interiores. Los de un solo rotor principal son más ágiles y piden más práctica.'],
       ['¿Se puede volar un helicóptero RC en casa?', 'Un modelo pequeño para interiores sí, en un espacio despejado, sin corrientes de aire y lejos de personas y mascotas. Los modelos más grandes necesitan un lugar abierto.'],
       ['¿Reparan helicópteros a control remoto?', 'Sí. Nuestro servicio técnico en Quito atiende autos, aviones y helicópteros RC. Escríbenos por WhatsApp con el modelo y una foto o video de la falla.'],
+      ['¿En qué se diferencia de un helicóptero de juguete?', 'Un helicóptero de control remoto de juguete suele ser desechable: si se rompe, rara vez hay piezas. Uno de hobby se repara, tiene repuestos y permite aprender a volar con control real. Antes de elegir, pregúntanos por los repuestos del modelo.'],
     ],
   },
   energia: {
@@ -322,7 +326,7 @@ export const collections = [{
   secondary: true, path: '/categorias/autos-a-escala', label: 'Autos a escala', filterUrl: '/catalogo', action: 'Ver todo el catálogo',
   matches: product => ['crawlers', 'pista'].includes(product.cat) && /land rover|toyota|chevrolet|lancia|vw|mercedes|subaru/i.test(product.name),
   content: {
-    title: 'Autos a escala a control remoto', h1: 'Autos a escala a control remoto en Quito',
+    title: 'Autos y carros a escala a control remoto', h1: 'Autos y carros a escala a control remoto en Quito',
     description: 'Autos a escala en Quito que además se manejan: Toyota, Land Rover, Lancia, Volkswagen, Mercedes y Subaru a control remoto. Fichas y precios.',
     intro: 'Réplicas de autos reales que no se quedan en la vitrina. Reunimos los modelos con carrocería de marcas conocidas, desde un Defender de 1/24 hasta clásicos del rally de 1/10.',
     guide: 'Preguntas sobre autos a escala',
