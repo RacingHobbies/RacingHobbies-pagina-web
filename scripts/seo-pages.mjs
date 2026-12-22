@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
-import { siteName, categoryContent, collections, brandContent, guides } from './seo-content.mjs';
+import { siteName, categoryContent, collections, brandContent, guides, productTitle } from './seo-content.mjs';
 
 const origin = 'https://racinghobbies.net';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -120,7 +120,9 @@ export function generateSeoPages(root) {
   function card(product) {
     return `<article class="prod-card" data-image-surface="${escape(product.imageSurface)}"><a class="prod-media" href="${productPath(product)}" aria-label="Ver ${escape(product.name)}"><img src="/${product.img}" alt="${escape(product.name)}" width="640" height="640" loading="lazy" decoding="async"></a><div class="prod-body"><p class="prod-cat">${escape(categoryFor(product).label)}</p><h3 class="prod-name"><a href="${productPath(product)}">${escape(product.name)}</a></h3><p>${escape(product.desc)}</p><div class="prod-foot"><span class="prod-price">${priced(product) ? escape(money(product.price)) + ' USD' : 'Consultar precio'}</span><a class="btn btn-line" href="${productPath(product)}">Ver ficha</a></div>${product.availability === 'agotado' ? '<p>Agotado</p>' : ''}</div></article>`;
   }
-  const categoryLinks = `<nav class="seo-categories" aria-label="Explorar categorías RC">${categories.map(category => `<a href="${categoryPath(category)}">${escape(category.label)}</a>`).join('')}${[...groups, ...guidePages].map(group => `<a href="${group.path}">${escape(group.label)}</a>`).join('')}</nav>`;
+  const linksNav = links => `<nav class="seo-categories" aria-label="Explorar categorías RC">${categories.map(category => `<a href="${categoryPath(category)}">${escape(category.label)}</a>`).join('')}${links.map(group => `<a href="${group.path}">${escape(group.label)}</a>`).join('')}</nav>`;
+  const allLinks = linksNav([...groups, ...guidePages]);
+  const catalogLinks = linksNav([...groups, ...guidePages].filter(group => !group.secondary));
   function guide(content, items) {
     if (!content.questions) return '';
     const prices = items.filter(product => priced(product) && product.availability !== 'agotado').map(product => product.price);
@@ -131,13 +133,13 @@ export function generateSeoPages(root) {
     const inventory = `<h2>${escape(productsTitle || label + ' en el catálogo')}</h2><div class="prod-grid">${items.map(card).join('\n')}</div>`;
     // En una guía la respuesta va primero; en un listado, los productos.
     const body = productsTitle ? guide(content, items) + inventory : inventory + guide(content, items);
-    const main = `<section class="page-hero"><div class="container">${crumbs(category, null, group)}<p class="kicker">Racing Hobbies · Quito, Ecuador</p><h1>${escape(content.h1)}</h1><p>${escape(content.intro)}</p><a class="btn btn-line" href="${filterUrl}">${escape(action)}</a></div></section><section class="catalog-section"><div class="container">${body}${categoryLinks}</div></section>`;
+    const main = `<section class="page-hero"><div class="container">${crumbs(category, null, group)}<p class="kicker">Racing Hobbies · Quito, Ecuador</p><h1>${escape(content.h1)}</h1><p>${escape(content.intro)}</p><a class="btn btn-line" href="${filterUrl}">${escape(action)}</a></div></section><section class="catalog-section"><div class="container">${body}${allLinks}</div></section>`;
     output.set(path.slice(1) + '.html', page(path, content.title + ' | ' + siteName, content.description, main));
   }
   // El HTML servido contiene inventario real incluso antes de ejecutar JS.
   // El catálogo interactivo reemplaza esta rejilla al iniciar sus filtros.
   output.set('catalogo.html', rootUrls(source.replace('<div class="prod-grid" id="catalog-grid"></div>', `<div class="prod-grid" id="catalog-grid">${products.map(card).join('\n')}</div>`)
-    .replace('<div class="toolbar">', `${categoryLinks}\n        <div class="toolbar">`)
+    .replace('<div class="toolbar">', `${catalogLinks}\n        <div class="toolbar">`)
     .replace('</head>', `  ${cssLink}\n</head>`)));
   // Cada `href="pagina.html"` costaba un 308 a cada visita y a cada rastreo,
   // porque los canónicos y el sitemap ya declaran la ruta limpia. Se reescriben
@@ -171,9 +173,10 @@ export function generateSeoPages(root) {
     const brandLabel = brand && !brand.fallback ? brand.label : '';
     const price = priced(product) ? money(product.price) + ' USD. ' : '';
     const description = summary ? `${summary} ${price}Racing Hobbies, Quito.` : `${product.name} en Racing Hobbies, Quito, Ecuador. ${price}${product.desc}`.slice(0, 300);
-    const heading = product.name + (product.code && !product.name.includes(product.code) ? ' ' + product.code : '');
-    const main = `<section class="seo-product-section"><div class="container">${crumbs(category, product)}<article class="seo-product" data-product-id="${product.id}" itemscope itemtype="https://schema.org/Product"><div class="seo-product-image" data-image-surface="${escape(product.imageSurface)}"><img itemprop="image" src="/${product.img}" alt="${escape(product.name)}" width="900" height="900" fetchpriority="high" decoding="async"></div><div class="seo-product-copy"><p class="kicker"><a href="${categoryPath(category)}">${escape(category.label)}</a></p><h1 itemprop="name">${escape(product.name)}</h1>${product.code ? `<p>Código: <span itemprop="sku">${escape(product.code)}</span></p>` : ''}${brandLabel ? `<p itemprop="brand" itemscope itemtype="https://schema.org/Brand">Marca: ${brandContent[brand.slug] ? `<a href="/marcas/${brand.slug}"><span itemprop="name">${escape(brandLabel)}</span></a>` : `<span itemprop="name">${escape(brandLabel)}</span>`}</p>` : ''}<p itemprop="description">${escape(product.desc)}${summary ? '. ' + escape(summary) : ''}</p>${offer}<p>${soldOut ? 'Producto agotado. Consulta alternativas o disponibilidad futura.' : 'Confirma disponibilidad y entrega con la tienda antes de realizar el pedido.'}</p><h2>Especificaciones</h2><ul>${(product.specs || []).map(spec => `<li>${escape(spec)}</li>`).join('')}</ul><div class="seo-product-actions">${priced(product) && !soldOut ? `<button class="btn btn-volt" type="button" data-add="${product.id}">Agregar al carrito</button>` : ''}<a class="btn btn-line" href="https://wa.me/593989019836?text=${escape(encodeURIComponent(message))}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></div><p>Atención en <a href="/contacto">Av. Eloy Alfaro N40-413 y Granados, Quito</a>. Consulta <a href="/servicio-tecnico">servicio técnico RC</a> y <a href="/garantia">condiciones de garantía</a>.</p></div></article></div></section>${related.length ? `<section class="catalog-section"><div class="container"><h2>También en ${escape(category.label)}</h2><div class="prod-grid">${related.map(card).join('')}</div></div></section>` : ''}`;
-    output.set('productos/' + product.id + '.html', page(productPath(product), heading + ' | ' + siteName, description, main, product.img));
+    const inGroups = groups.filter(group => group.secondary && group.items.includes(product));
+    const more = inGroups.length ? `<p>Ver más: ${inGroups.map(group => `<a href="${group.path}">${escape(group.label)}</a>`).join(', ')}.</p>` : '';
+    const main = `<section class="seo-product-section"><div class="container">${crumbs(category, product)}<article class="seo-product" data-product-id="${product.id}" itemscope itemtype="https://schema.org/Product"><div class="seo-product-image" data-image-surface="${escape(product.imageSurface)}"><img itemprop="image" src="/${product.img}" alt="${escape(product.name)}" width="900" height="900" fetchpriority="high" decoding="async"></div><div class="seo-product-copy"><p class="kicker"><a href="${categoryPath(category)}">${escape(category.label)}</a></p><h1 itemprop="name">${escape(product.name)}</h1>${product.code ? `<p>Código: <span itemprop="sku">${escape(product.code)}</span></p>` : ''}${brandLabel ? `<p itemprop="brand" itemscope itemtype="https://schema.org/Brand">Marca: ${brandContent[brand.slug] ? `<a href="/marcas/${brand.slug}"><span itemprop="name">${escape(brandLabel)}</span></a>` : `<span itemprop="name">${escape(brandLabel)}</span>`}</p>` : ''}<p itemprop="description">${escape(product.desc)}${summary ? '. ' + escape(summary) : ''}</p>${offer}<p>${soldOut ? 'Producto agotado. Consulta alternativas o disponibilidad futura.' : 'Confirma disponibilidad y entrega con la tienda antes de realizar el pedido.'}</p><h2>Especificaciones</h2><ul>${(product.specs || []).map(spec => `<li>${escape(spec)}</li>`).join('')}</ul><div class="seo-product-actions">${priced(product) && !soldOut ? `<button class="btn btn-volt" type="button" data-add="${product.id}">Agregar al carrito</button>` : ''}<a class="btn btn-line" href="https://wa.me/593989019836?text=${escape(encodeURIComponent(message))}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></div><p>Atención en <a href="/contacto">Av. Eloy Alfaro N40-413 y Granados, Quito</a>. Consulta <a href="/servicio-tecnico">servicio técnico RC</a> y <a href="/garantia">condiciones de garantía</a>.</p>${more}</div></article></div></section>${related.length ? `<section class="catalog-section"><div class="container"><h2>También en ${escape(category.label)}</h2><div class="prod-grid">${related.map(card).join('')}</div></div></section>` : ''}`;
+    output.set('productos/' + product.id + '.html', page(productPath(product), productTitle(product) + ' | ' + siteName, description, main, product.img));
   }
   const baseSitemap = fs.readFileSync(root + '/sitemap.xml', 'utf8');
   const extraUrls = [...output.keys()].filter(file => !topLevelPages.includes(file)).map(file => `  <url><loc>${origin}/${file.slice(0, -5)}</loc></url>`).join('\n');
