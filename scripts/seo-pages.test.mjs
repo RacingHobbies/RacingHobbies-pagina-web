@@ -307,3 +307,25 @@ test('la fila de accesos sobre el catálogo no crece al añadir páginas', () =>
   const nav = pages.get('catalogo.html').match(/<nav class="seo-categories"[\s\S]*?<\/nav>/)[0];
   assert.ok(nav.split('<a ').length - 1 <= 24, 'accesos: ' + (nav.split('<a ').length - 1));
 });
+
+test('los repuestos Louis declaran el fabricante sólo si su código está cotejado', () => {
+  const parts = JSON.parse(fs.readFileSync(root + '/sources/louis-specifications.json', 'utf8')).products;
+  const confirmed = new Set(parts.filter(part => part.evidence?.length).map(part => part.code));
+  assert.ok(confirmed.size > 100 && confirmed.size < parts.length);
+  for (const product of products.filter(item => item.cat === 'louis')) {
+    const html = pages.get('productos/' + product.id + '.html');
+    assert.equal(/itemprop="brand"[^>]*>Marca: <a href="\/categorias\/louis"><span itemprop="name">Louise RC</.test(html), confirmed.has(product.code), product.id);
+  }
+});
+
+test('las fotos de catálogo y ficha ofrecen variantes reales sin reducir el original', () => {
+  const tmaxx = pages.get('productos/tmaxx.html').match(/<img itemprop="image"[^>]*>/)?.[0];
+  assert.match(tmaxx, /src="\/assets\/img\/tmaxx\.webp"/);
+  assert.match(tmaxx, /srcset="\/assets\/img\/tmaxx-480\.webp 480w, \/assets\/img\/tmaxx\.webp 600w"/);
+  const card = pages.get('catalogo.html').match(/<img src="\/assets\/img\/camel-defender\.webp"[^>]*>/)?.[0];
+  assert.match(card, /srcset="\/assets\/img\/camel-defender-480\.webp 480w, \/assets\/img\/camel-defender-640\.webp 640w,/);
+  assert.match(card, /loading="lazy"/);
+  for (const [route, html] of pages) if (route.endsWith('.html')) for (const [, srcset] of html.matchAll(/ srcset="([^"]+)"/g)) {
+    for (const entry of srcset.split(',')) assert.ok(fs.existsSync(root + '/' + entry.trim().split(/[ ?]/)[0].replace(/^\//, '')), route + ' ' + entry);
+  }
+});

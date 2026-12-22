@@ -41,6 +41,43 @@ const partFit = product => {
   const material = spec(product, 'Material'), models = partModels(product);
   return (material ? `Material: ${material}. ` : '') + (models ? `Modelos: ${models}. ` : '');
 };
+// El fabricante de los repuestos está cotejado por código en
+// sources/louis-specifications.json; sin esa evidencia no se declara marca.
+function partMakers(root) {
+  const file = root + '/sources/louis-specifications.json';
+  if (!fs.existsSync(file)) return () => '';
+  const confirmed = new Set(JSON.parse(fs.readFileSync(file, 'utf8')).products
+    .filter(part => part.evidence?.length).map(part => part.code));
+  return product => product.cat === 'louis' && confirmed.has(product.code) ? 'Louise RC' : '';
+}
+
+// El descriptor `w` debe coincidir con el ancho real de la imagen, no con el
+// nombre del archivo ni con el tamaño reservado por la plantilla HTML.
+function webpWidth(file) {
+  const bytes = fs.readFileSync(file);
+  if (bytes.length < 30 || bytes.toString('ascii', 0, 4) !== 'RIFF'
+    || bytes.toString('ascii', 8, 12) !== 'WEBP') return 0;
+  const chunk = bytes.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') return bytes.readUIntLE(24, 3) + 1;
+  if (chunk === 'VP8L' && bytes[20] === 0x2f) return (bytes.readUInt32LE(21) & 0x3fff) + 1;
+  if (chunk === 'VP8 ' && bytes.subarray(23, 26).equals(Buffer.from([0x9d, 0x01, 0x2a]))) {
+    return bytes.readUInt16LE(26) & 0x3fff;
+  }
+  return 0;
+}
+
+function productImageSources(root, asset) {
+  if (!asset.endsWith('.webp') || !fs.existsSync(`${root}/${asset}`)) return '';
+  const width = webpWidth(`${root}/${asset}`);
+  const variants = [480, 640].flatMap(size => {
+    if (size >= width) return [];
+    const candidate = asset.replace(/\.webp$/, `-${size}.webp`);
+    const file = `${root}/${candidate}`;
+    return fs.existsSync(file) && webpWidth(file) === size ? [`/${candidate} ${size}w`] : [];
+  });
+  return variants.length ? [...variants, `/${asset} ${width}w`].join(', ') : '';
+}
+
 // Google corta las descripciones hacia los 160 caracteres: mejor en una palabra.
 const clip = text => text.length <= 160 ? text : text.slice(0, 160).replace(/[\s,;:.]+\S*$/, '') + '…';
 
@@ -80,6 +117,12 @@ export function generateSeoPages(root) {
   const cssVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 16);
   const cssLink = `<link rel="stylesheet" href="/css/seo.css?v=${cssVersion}" integrity="sha256-${cssHash}">`;
   const brandOf = brandGroups(root);
+  const partMaker = partMakers(root);
+  const imageSources = new Map(products.map(product => [product.img, productImageSources(root, product.img)]));
+  const responsiveImage = (product, sizes) => {
+    const srcset = imageSources.get(product.img);
+    return srcset ? ` srcset="${srcset}" sizes="${sizes}"` : '';
+  };
   // Un catálogo vacío (pruebas del empaquetador) no publica colecciones.
   const groups = !products.length ? [] : [
     ...collections.map(item => ({ ...item, items: products.filter(item.matches) })),
@@ -138,7 +181,7 @@ export function generateSeoPages(root) {
   // Con `position`, la tarjeta es además un elemento de la lista schema.org.
   function card(product, position) {
     const item = Number.isInteger(position) ? ' itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"' : '';
-    return `<article class="prod-card"${item} data-image-surface="${escape(product.imageSurface)}"><a class="prod-media" href="${productPath(product)}" aria-label="Ver ${escape(product.name)}"><img src="/${product.img}" alt="${escape(product.name)}" width="640" height="640" loading="lazy" decoding="async"></a><div class="prod-body"><p class="prod-cat">${escape(categoryFor(product).label)}</p><h3 class="prod-name"><a href="${productPath(product)}">${escape(product.name)}</a></h3><p>${escape(product.desc)}</p><div class="prod-foot"><span class="prod-price">${priced(product) ? escape(money(product.price)) + ' USD' : 'Consultar precio'}</span><a class="btn btn-line" href="${productPath(product)}">Ver ficha</a></div>${product.availability === 'agotado' ? '<p>Agotado</p>' : ''}</div>${item ? `<meta itemprop="position" content="${position + 1}"><link itemprop="url" href="${origin}${productPath(product)}"><meta itemprop="name" content="${escape(product.name)}">` : ''}</article>`;
+    return `<article class="prod-card"${item} data-image-surface="${escape(product.imageSurface)}"><a class="prod-media" href="${productPath(product)}" aria-label="Ver ${escape(product.name)}"><img src="/${product.img}"${responsiveImage(product, 'auto, (max-width: 540px) 90vw, 320px')} alt="${escape(product.name)}" width="640" height="640" loading="lazy" decoding="async"></a><div class="prod-body"><p class="prod-cat">${escape(categoryFor(product).label)}</p><h3 class="prod-name"><a href="${productPath(product)}">${escape(product.name)}</a></h3><p>${escape(product.desc)}</p><div class="prod-foot"><span class="prod-price">${priced(product) ? escape(money(product.price)) + ' USD' : 'Consultar precio'}</span><a class="btn btn-line" href="${productPath(product)}">Ver ficha</a></div>${product.availability === 'agotado' ? '<p>Agotado</p>' : ''}</div>${item ? `<meta itemprop="position" content="${position + 1}"><link itemprop="url" href="${origin}${productPath(product)}"><meta itemprop="name" content="${escape(product.name)}">` : ''}</article>`;
   }
   const linksNav = links => `<nav class="seo-categories" aria-label="Explorar categorías RC">${categories.map(category => `<a href="${categoryPath(category)}">${escape(category.label)}</a>`).join('')}${links.map(group => `<a href="${group.path}">${escape(group.label)}</a>`).join('')}</nav>`;
   const inCategories = group => new Set([...group.items.map(product => product.cat), ...(group.topics || [])]);
@@ -219,7 +262,8 @@ export function generateSeoPages(root) {
     const related = [...siblings.slice(position + 1), ...siblings.slice(0, position)].slice(0, 3);
     const summary = partSummary(product);
     const brand = brandOf(product);
-    const brandLabel = brand && !brand.fallback ? brand.label : '';
+    const brandLabel = brand && !brand.fallback ? brand.label : partMaker(product);
+    const brandPath = !brandLabel ? '' : brandContent[brand?.slug] ? '/marcas/' + brand.slug : partMaker(product) ? categoryPath(category) : '';
     const price = priced(product) ? money(product.price) + ' USD. ' : '';
     const description = clip(summary ? `${productTitle(product)} para carros RC. ${price}${partFit(product)}Racing Hobbies, Quito.` : `${product.name} en Racing Hobbies, Quito, Ecuador. ${price}${product.desc}`);
     const inGroups = groups.filter(group => group.secondary && group.items.includes(product));
@@ -229,7 +273,7 @@ export function generateSeoPages(root) {
     const reading = [...showing, ...relatedTo(new Set([product.cat]), null, landingPages.length).filter(item => item.guide && !showing.includes(item))].slice(0, 4);
     const questions = productQuestions[product.id] || [];
     const help = !reading.length && !questions.length ? '' : `<section class="catalog-section"><div class="container"><div class="seo-guide">${questions.length ? `<h2>Preguntas sobre ${escape(product.name)}</h2>${questions.map(([question, answer]) => `<h3>${escape(question)}</h3><p>${escape(answer)}</p>`).join('')}` : ''}${reading.length ? `<p>Guías útiles: ${reading.map(item => `<a href="${item.path}">${escape(item.content.h1)}</a>`).join(' · ')}</p>` : ''}</div></div></section>`;
-    const main = `<section class="seo-product-section"><div class="container">${crumbs(category, product)}<article class="seo-product" data-product-id="${product.id}" itemscope itemtype="https://schema.org/Product"><div class="seo-product-image" data-image-surface="${escape(product.imageSurface)}"><img itemprop="image" src="/${product.img}" alt="${escape(productTitle(product))}" width="900" height="900" fetchpriority="high" decoding="async"></div><div class="seo-product-copy"><p class="kicker"><a href="${categoryPath(category)}">${escape(category.label)}</a></p><h1 itemprop="name">${escape(product.name)}</h1>${product.code ? `<p>Código: <span itemprop="sku">${escape(product.code)}</span><meta itemprop="mpn" content="${escape(product.code)}"></p>` : ''}${brandLabel ? `<p itemprop="brand" itemscope itemtype="https://schema.org/Brand">Marca: ${brandContent[brand.slug] ? `<a href="/marcas/${brand.slug}"><span itemprop="name">${escape(brandLabel)}</span></a>` : `<span itemprop="name">${escape(brandLabel)}</span>`}</p>` : ''}<meta itemprop="category" content="${escape(category.label)}"><p itemprop="description">${escape(product.desc)}${summary ? '. ' + escape(summary) : ''}</p>${offer}<p>${soldOut ? 'Producto agotado. Consulta alternativas o disponibilidad futura.' : 'Confirma disponibilidad y entrega con la tienda antes de realizar el pedido.'}</p><h2>Especificaciones</h2><ul>${(product.specs || []).map(spec => `<li>${escape(spec)}</li>`).join('')}</ul><div class="seo-product-actions">${priced(product) && !soldOut ? `<button class="btn btn-volt" type="button" data-add="${product.id}">Agregar al carrito</button>` : ''}<a class="btn btn-line" href="https://wa.me/593989019836?text=${escape(encodeURIComponent(message))}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></div><p>Atención en <a href="/contacto">Av. Eloy Alfaro N40-413 y Granados, Quito</a>. Consulta <a href="/servicio-tecnico">servicio técnico RC</a> y <a href="/garantia">condiciones de garantía</a>.</p>${more}</div></article></div></section>${help}${related.length ? `<section class="catalog-section"><div class="container"><h2>También en ${escape(category.label)}</h2><div class="prod-grid">${related.map(other => card(other)).join('')}</div></div></section>` : ''}`;
+    const main = `<section class="seo-product-section"><div class="container">${crumbs(category, product)}<article class="seo-product" data-product-id="${product.id}" itemscope itemtype="https://schema.org/Product"><div class="seo-product-image" data-image-surface="${escape(product.imageSurface)}"><img itemprop="image" src="/${product.img}"${responsiveImage(product, '(max-width: 720px) calc(100vw - 28px), (max-width: 1368px) 46vw, 628px')} alt="${escape(productTitle(product))}" width="900" height="900" fetchpriority="high" decoding="async"></div><div class="seo-product-copy"><p class="kicker"><a href="${categoryPath(category)}">${escape(category.label)}</a></p><h1 itemprop="name">${escape(product.name)}</h1>${product.code ? `<p>Código: <span itemprop="sku">${escape(product.code)}</span><meta itemprop="mpn" content="${escape(product.code)}"></p>` : ''}${brandLabel ? `<p itemprop="brand" itemscope itemtype="https://schema.org/Brand">Marca: ${brandPath ? `<a href="${brandPath}"><span itemprop="name">${escape(brandLabel)}</span></a>` : `<span itemprop="name">${escape(brandLabel)}</span>`}</p>` : ''}<meta itemprop="category" content="${escape(category.label)}"><p itemprop="description">${escape(product.desc)}${summary ? '. ' + escape(summary) : ''}</p>${offer}<p>${soldOut ? 'Producto agotado. Consulta alternativas o disponibilidad futura.' : 'Confirma disponibilidad y entrega con la tienda antes de realizar el pedido.'}</p><h2>Especificaciones</h2><ul>${(product.specs || []).map(spec => `<li>${escape(spec)}</li>`).join('')}</ul><div class="seo-product-actions">${priced(product) && !soldOut ? `<button class="btn btn-volt" type="button" data-add="${product.id}">Agregar al carrito</button>` : ''}<a class="btn btn-line" href="https://wa.me/593989019836?text=${escape(encodeURIComponent(message))}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></div><p>Atención en <a href="/contacto">Av. Eloy Alfaro N40-413 y Granados, Quito</a>. Consulta <a href="/servicio-tecnico">servicio técnico RC</a> y <a href="/garantia">condiciones de garantía</a>.</p>${more}</div></article></div></section>${help}${related.length ? `<section class="catalog-section"><div class="container"><h2>También en ${escape(category.label)}</h2><div class="prod-grid">${related.map(other => card(other)).join('')}</div></div></section>` : ''}`;
     output.set('productos/' + product.id + '.html', page(productPath(product), pageTitle(productTitle(product)), description, main, product.img));
   }
   const baseSitemap = fs.readFileSync(root + '/sitemap.xml', 'utf8');
