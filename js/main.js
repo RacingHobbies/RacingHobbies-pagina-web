@@ -883,8 +883,8 @@
        sin mover un solo píxel.
      Los valores de `--rv` y el momento en que se aplican son los mismos: la
      animación no cambia, sólo el trabajo que cuesta pintarla. */
-  const scrollRevealDocTops = new WeakMap();
-  const scrollRevealDocBottoms = new WeakMap();
+  let scrollRevealDocTops = new WeakMap();
+  let scrollRevealDocBottoms = new WeakMap();
 
   function paintScrollReveals(options) {
     scrollRevealFrame = null;
@@ -900,6 +900,12 @@
     const y = window.scrollY;
     const doc = docHeight();
     if (y === lastRevealScroll && vh === lastRevealVh && doc === lastRevealDoc) return;
+    // Si el documento cambió de alto (fuentes, escenas fijadas), las
+    // posiciones guardadas ya no valen y habría piezas que nunca aparecen.
+    if (doc !== lastRevealDoc) {
+      scrollRevealDocTops = new WeakMap();
+      scrollRevealDocBottoms = new WeakMap();
+    }
     lastRevealScroll = y;
     lastRevealVh = vh;
     lastRevealDoc = doc;

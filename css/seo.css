@@ -37,3 +37,36 @@
   .seo-product { grid-template-columns: minmax(0, 1fr); }
   .seo-product-section { padding-top: 7rem; }
 }
+
+/* Cabecera de guías y colecciones: los titulares largos se cortaban
+   («AEROMODELISM») y el bloque medía más que la pantalla. */
+html body.page-seo .page-hero > .container > h1 {
+  max-width: 17em !important;
+  font-size: clamp(2.3rem, 6vw, 5rem) !important;
+  line-height: 1.02 !important;
+  overflow-wrap: break-word;
+}
+html body.page-seo .page-hero > .container > p:last-of-type { margin-left: 0 !important; max-width: 62ch !important; }
+html body.page-seo .page-hero { min-height: 0 !important; padding-bottom: 3rem !important; }
+html body.page-seo .page-hero > .container > .btn { margin-top: 1.5rem; }
+/* Lectura de guías: columna centrada, texto mayor y preguntas separadas. */
+.seo-guide { margin-inline: auto; }
+.seo-guide h3 { padding-top: 1.5rem; border-top: 1px solid var(--hair); }
+.seo-guide p { color: #c4c4c4; font-size: 1.04rem; line-height: 1.75; }
+.seo-guide a { text-underline-offset: .2em; }
+/* Índice de guías y marcas en tarjetas. */
+.seo-hub > h2 { margin-bottom: 1.75rem; }
+.seo-hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
+.seo-hub article { position: relative; padding: 1.5rem; border: 1px solid var(--hair2); border-radius: 1rem; background: var(--bg2, #0a0a0a); transition: border-color .25s, transform .25s; }
+.seo-hub article:hover, .seo-hub article:focus-within { border-color: var(--volt); transform: translateY(-4px); }
+.seo-hub h3 { font-size: 1.35rem; line-height: 1.15; }
+.seo-hub h3 a { color: var(--txt); text-decoration: none; }
+.seo-hub h3 a::after { content: ""; position: absolute; inset: 0; }
+.seo-hub p { margin-top: .75rem; color: var(--txt-dim); font-size: .92rem; line-height: 1.6; }
+/* Accesos relacionados: separados del contenido, legibles. */
+.seo-categories { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--hair); }
+.seo-categories a { color: #c4c4c4; }
+.page-seo .prod-card { display: flex; flex-direction: column; }
+.page-seo .prod-body { flex: 1; display: flex; flex-direction: column; }
+.page-seo .prod-foot { margin-top: auto; }
+@media (prefers-reduced-motion: reduce) { .seo-hub article { transition: none; } }

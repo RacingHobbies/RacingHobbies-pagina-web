@@ -223,8 +223,7 @@ export function generateSeoPages(root) {
   }
   // El HTML servido contiene inventario real incluso antes de ejecutar JS.
   // El catálogo interactivo reemplaza esta rejilla al iniciar sus filtros.
-  output.set('catalogo.html', rootUrls(source.replace('<div class="prod-grid" id="catalog-grid"></div>', `<div class="prod-grid" id="catalog-grid">${products.map(product => card(product)).join('\n')}</div>`)
-    .replace('<div class="toolbar">', `${catalogLinks}\n        <div class="toolbar">`)
+  output.set('catalogo.html', rootUrls(source.replace('<div class="prod-grid" id="catalog-grid"></div>', `<div class="prod-grid" id="catalog-grid">${products.map(product => card(product)).join('\n')}</div>\n        ${catalogLinks}`)
     .replace('</head>', `  ${cssLink}\n</head>`)));
   // Cada `href="pagina.html"` costaba un 308 a cada visita y a cada rastreo,
   // porque los canónicos y el sitemap ya declaran la ruta limpia. Se reescriben
@@ -242,8 +241,8 @@ export function generateSeoPages(root) {
   // Índices: una sola página enlaza todas las guías y otra todas las marcas.
   if (products.length) for (const [name, hub] of Object.entries(hubs)) {
     const entries = name === 'guias' ? guidePages : groups.filter(group => group.path.startsWith('/marcas/'));
-    const list = entries.map(entry => `<h3><a href="${entry.path}">${escape(entry.content.h1)}</a></h3><p>${escape(entry.content.intro)}</p>`).join('');
-    const main = `<section class="page-hero"><div class="container">${crumbs(null, null, { path: hub.path, label: hub.label, isHub: true })}<p class="kicker">Racing Hobbies · Quito, Ecuador</p><h1>${escape(hub.h1)}</h1><p>${escape(hub.intro)}</p><a class="btn btn-line" href="/catalogo">Ver catálogo</a></div></section><section class="catalog-section"><div class="container"><div class="seo-guide"><h2>${escape(hub.guide)}</h2>${list}</div>${linksNav([...groups, ...hubLinks.filter(other => other !== hub)])}</div></section>`;
+    const list = entries.map(entry => `<article><h3><a href="${entry.path}">${escape(entry.content.h1)}</a></h3><p>${escape(entry.content.intro)}</p></article>`).join('');
+    const main = `<section class="page-hero"><div class="container">${crumbs(null, null, { path: hub.path, label: hub.label, isHub: true })}<p class="kicker">Racing Hobbies · Quito, Ecuador</p><h1>${escape(hub.h1)}</h1><p>${escape(hub.intro)}</p><a class="btn btn-line" href="/catalogo">Ver catálogo</a></div></section><section class="catalog-section"><div class="container"><div class="seo-hub"><h2>${escape(hub.guide)}</h2><div class="seo-hub-grid">${list}</div></div>${linksNav([...groups, ...hubLinks.filter(other => other !== hub)])}</div></section>`;
     output.set(hub.path.slice(1) + '.html', page(hub.path, hub.title + ' | ' + siteName, hub.description, main));
   }
   for (const product of products) {
