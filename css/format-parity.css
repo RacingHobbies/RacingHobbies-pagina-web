@@ -5925,3 +5925,20 @@ html.rh-scroll-reveal.js .community-section .social-links.reveal { opacity: 1 !i
 @media (orientation: landscape) and (max-height: 520px) {
   .page-home .community-section .social-fan .deck-card:nth-child(4) { transform: translateX(-50%) !important; }
 }
+
+/* ===========================================================================
+   LO QUE SCROLLTRIGGER MIDE NO PUEDE TENER TRANSICIÓN
+   Con movimiento reducido, `* { transition-duration: 0.01ms !important }` da a
+   todo una transición de «all». ScrollTrigger quita el relleno del separador y
+   mide en el mismo instante: leía aún el valor viejo, contaba mal el alto del
+   carril de categorías y el de modelos destacados se fijaba 1139 px antes de
+   tiempo. Al soltar la última ficha, la sección saltaba esa distancia y dejaba
+   una pantalla negra.
+   =========================================================================== */
+.pin-spacer,
+.pin-spacer > *,
+[data-lando-horizontal],
+[data-lando-horizontal] > .container,
+[data-lando-htrack] {
+  transition: none !important;
+}

@@ -5,6 +5,7 @@ import vm from 'node:vm';
 
 const source = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
 const start = source.indexOf('const isPhone = () =>');
+assert.notEqual(start, -1);
 const end = source.indexOf('// Recorrido más largo', start);
 const geometry = source.slice(start, end);
 
@@ -62,16 +63,16 @@ test('en iPhone el carril acaba en la última ficha aunque Safari infle la pista
   const layout = { width: 390, height: 664, origin: 16, content: 1512, padding: 17 };
   const honest = measure(layout);
   assert.equal(measure({ ...layout, scrollWidth: 1898 }).distance, honest.distance);
-  assert.equal(layout.origin + layout.content - honest.distance, layout.width,
-    'el borde derecho de la última ficha coincide con el de la pantalla');
+  assert.equal(layout.origin + layout.content - honest.distance, layout.width - layout.padding,
+    'tras la última ficha sólo queda el margen propio de la fila');
 });
 
-test('en un teléfono girado la última ficha también cierra contra el borde', () => {
+test('en un teléfono girado la última ficha también cierra el carril', () => {
   for (const layout of [
     { width: 844, height: 390, origin: 338, content: 2448 },
     { width: 932, height: 430, origin: 372, content: 1588, padding: 22 },
   ]) {
     const { distance } = measure(layout);
-    assert.equal(layout.origin + layout.content - distance, layout.width);
+    assert.equal(layout.origin + layout.content - distance, layout.width - (layout.padding || 0));
   }
 });

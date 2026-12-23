@@ -414,6 +414,8 @@
     }
   }
 
+  let cartPeekTimer = 0;
+
   function renderCartUI(bump) {
     const count = cartCount();
     $$(".cart-count").forEach((badge) => {
@@ -426,6 +428,13 @@
       }
     });
     if (bump && count > 0) {
+      // Al agregar, el carrito se asoma aunque la cabecera esté apartada.
+      const header = $(".site-header");
+      if (header) {
+        header.classList.add("header-pide");
+        window.clearTimeout(cartPeekTimer);
+        cartPeekTimer = window.setTimeout(() => header.classList.remove("header-pide"), 2600);
+      }
       $$(".cart-btn").forEach((btn) => {
         btn.classList.remove("bump");
         void btn.offsetWidth; // reinicia la animación
@@ -3164,6 +3173,7 @@
     if (window.matchMedia("(pointer:fine)").matches) {
       $$(".collage-item, .deck-card").forEach((card) => {
         if (card.closest(".editorial-garage")) return;
+        const img = card.querySelector("img");
         let frame = null;
         let pending = null;
         let r = null;
@@ -3621,34 +3631,34 @@
           card.appendChild(inner);
         });
 
-        // En el teléfono el último borde debe cerrar el carril: incluso un 10vw
-        // de margen dejaba un hueco tras la ficha final que parecía otra tarjeta
+        // En móvil el último borde debe cerrar el carril: incluso un 10vw de
+        // margen dejaba un hueco tras la ficha final que parecía otra tarjeta
         // vacía. El remate cinematográfico se conserva únicamente en escritorio.
         // Girado, un teléfono grande pasa de 899px de ancho y sigue siéndolo.
         const isPhone = () =>
           window.innerWidth <= 899 ||
           window.matchMedia("(orientation: landscape) and (max-height: 500px)").matches;
-        // El recorrido se mide hasta el borde de la ÚLTIMA FICHA, nunca con
-        // `track.scrollWidth`. La pista lleva `width: max-content` y Safari la
-        // calcula con el contenido de las fichas, no con su ancho en vw: en un
-        // iPhone de 390px, cargadas las fotos, daba 1898px para 1512 de fichas
-        // y el carril seguía 370px en negro después de la última.
-        const cardsWidth = () => {
-          const last = cards[cards.length - 1];
-          return last.offsetLeft + last.offsetWidth - cards[0].offsetLeft;
-        };
         const tailGap = () =>
-          isPhone()
-            ? 0
-            : (parseFloat(window.getComputedStyle(track).paddingRight) || 0) +
-              Math.min(120, Math.round(window.innerWidth * 0.1));
+          isPhone() ? 0 : Math.min(120, Math.round(window.innerWidth * 0.1));
+        // El largo de la fila se mide hasta el borde de la ÚLTIMA FICHA, nunca
+        // con `track.scrollWidth`. La pista lleva `width: max-content` y Safari
+        // la calcula con el contenido de las fichas, no con su ancho en vw: en
+        // un iPhone de 390px, cargadas las fotos, daba 2071px para 1512 de
+        // fichas y el carril seguía 557px en vacío después de la última.
+        const railWidth = () => {
+          const last = cards[cards.length - 1];
+          return last.offsetLeft + last.offsetWidth - cards[0].offsetLeft +
+            (parseFloat(window.getComputedStyle(track).paddingRight) || 0);
+        };
         const distance = () => {
-          // La fila empieza dentro de un contenedor, no en x=0. Descontar su
-          // traslación actual mantiene la medida estable cuando ScrollTrigger
-          // recalcula la escena a mitad del recorrido.
+          // La fila empieza dentro de un contenedor con margen, no en x=0:
+          // también en el teléfono, donde olvidarlo dejaba la última ficha
+          // pegada al borde y bajo el fundido lateral.
+          // Descontar su traslación actual mantiene la medida estable cuando
+          // ScrollTrigger recalcula la escena a mitad del recorrido.
           const origin = track.getBoundingClientRect().left -
             sec.getBoundingClientRect().left - (parseFloat(g.getProperty(track, "x")) || 0);
-          return Math.max(0, origin + cardsWidth() + tailGap() - sec.clientWidth);
+          return Math.max(0, origin + railWidth() - sec.clientWidth + tailGap());
         };
         if (distance() <= 1) {
           // Sólo prescindir de la escena cuando no queda recorrido real.
@@ -3673,18 +3683,12 @@
         // portada; igualados los anchos en `format-parity.css` era un no-op, y
         // un no-op con una constante mágica dentro es peor que no tenerlo.
         const travelFactor = () => (window.innerWidth <= 899 ? 1 : 1.4);
-        // En un teléfono girado las dos utilidades fijas de la esquina
-        // derecha pisan la última tarjeta del carril. No desaparecen de la
+        // Las dos utilidades fijas de la esquina derecha pisan el nombre de
+        // la tarjeta que entra por ese lado. No desaparecen de la
         // página: sólo se apartan mientras una escena horizontal está fija,
         // que es el único momento en el que compiten con su contenido.
         const setRailUtilitiesVisible = (visible) => {
-          if (
-            window.matchMedia(
-              "(orientation: landscape) and (max-height: 500px)"
-            ).matches
-          ) {
-            document.body.classList.toggle("rh-rail-active", visible);
-          }
+          document.body.classList.toggle("rh-rail-active", visible);
         };
         const scrollTween = g.to(track, {
           x: () => -distance(),
@@ -3710,6 +3714,7 @@
         // scroll, así que las fichas entran y salen exactamente igual que
         // bajando con el dedo o con la rueda.
         attachLateralGesture(sec, scrollTween.scrollTrigger, travelFactor);
+        keepRailMeasured(sec, scrollTween.scrollTrigger);
 
         /* --- Encaje de ficha al soltar ---------------------------------
            El carril se recorre con `scrub`, así que a media escena el borde
@@ -3815,6 +3820,30 @@
         });
       }
 
+      /* Un carril medido antes de que la página termine de crecer por encima
+       * se fija donde no es: al soltar la última ficha la sección salta ese
+       * tramo de más y deja la pantalla vacía. Cuando la página cambia de alto
+       * se compara lo medido con la posición real y sólo se recalcula si
+       * difieren, nunca a mitad de un carril. */
+      function keepRailMeasured(sec, st) {
+        const spacer = sec.parentElement;
+        if (!st || !spacer || !("ResizeObserver" in window)) return;
+        let timer = null;
+        const check = () => {
+          timer = null;
+          if (document.body.classList.contains("rh-rail-active")) {
+            timer = window.setTimeout(check, 400);
+            return;
+          }
+          const real = spacer.getBoundingClientRect().top + window.scrollY;
+          if (Math.abs(real - st.start) > 2) ST.refresh();
+        };
+        new ResizeObserver(() => {
+          if (timer) window.clearTimeout(timer);
+          timer = window.setTimeout(check, 250);
+        }).observe(document.querySelector("main") || document.body);
+      }
+
       /* Barrido lateral sobre un carril ya montado.
        *
        * La escena reparte `distance()` píxeles de fichas sobre
@@ -3847,7 +3876,11 @@
         // había llegado a su posición final. El carril no puede continuar
         // después de su cierre visual.
         const clamp = (value) => Math.min(st.end, Math.max(st.start, value));
-        const inRange = () => st.isActive;
+        // Se mide con el scroll y no con `isActive`, que en reposo sobre la
+        // primera o la última ficha ya vale `false`: ahí el dedo de lado no
+        // movía nada, justo donde el encaje deja siempre el carril.
+        const inRange = () =>
+          window.scrollY >= st.start - 2 && window.scrollY <= st.end + 2;
 
         // Se lee en cada gesto y no al construir: Lenis se monta en otra
         // función y puede no existir todavía —o no existir nunca, si su

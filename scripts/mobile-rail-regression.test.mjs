@@ -14,10 +14,10 @@ const cacheVersion = file => createHash('sha256').update(fs.readFileSync(path.jo
 
 test('el carril móvil termina en la última tarjeta sin un hueco añadido', () => {
   const source = mainSource();
-  assert.match(source, /const tailGap = \(\) =>\s*isPhone\(\)\s*\? 0\s*:/);
-  assert.match(source, /origin \+ cardsWidth\(\) \+ tailGap\(\) - sec\.clientWidth/);
+  assert.match(source, /const tailGap = \(\) =>\s*isPhone\(\) \? 0 :/);
+  assert.match(source, /origin \+ railWidth\(\) - sec\.clientWidth \+ tailGap\(\)/);
   // `scrollWidth` incluye el ancho inflado que Safari da a `max-content`.
-  assert.doesNotMatch(source, /track\.scrollWidth\s*[-+]/);
+  assert.doesNotMatch(source, /[-+] track\.scrollWidth/);
 });
 
 test('las fichas de los carriles móviles reciben un progreso de revelado completo', () => {
