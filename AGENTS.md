@@ -7,7 +7,7 @@ Este documento es de lectura **obligatoria** para cualquier agente de IA (Claude
 ## 1. Principio Fundamental y Regla de Oro
 
 > **REGLA ZERO: NO ALTERAR LA ESTÉTICA NI EL CONTENIDO SIN INSTRUCCIÓN EXPLÍCITA.**
-> El sitio web posee una dirección de arte propia, «A escala»: el verde del logo como campo, modelos recortados sin caja, tipografías Dela Gothic One y Archivo, y tres escenas de scroll que hablan de escala y control. No volver al fondo negro con acento neón ni a los clichés de F1: esa versión se reemplazó a pedido del propietario por genérica.
+> El sitio web posee una dirección de arte y experiencia editorial sumamente calibrada ("Black Racing", minimalismo automotriz F1/paddock, fondo negro absoluto, acento verde `#3dfe40`, tipografías Anton y Archivo, animaciones cinéticas controladas).
 > **Cualquier cambio no solicitado en diseño, tipografía, paleta de colores, espaciados o contenidos viola los objetivos del proyecto.**
 
 ---
@@ -16,7 +16,7 @@ Este documento es de lectura **obligatoria** para cualquier agente de IA (Claude
 
 - **Arquitectura:** Sitio web estático puro (Vanilla HTML5, CSS3 moderno, JavaScript ES6+ sin frameworks ni bundlers pesados de runtime).
 - **Páginas (8 HTML):**
-  - `index.html` (Portada / Escala / Ruta / Bestia / Vitrina / Repuestos / Redes / Ubicación)
+  - `index.html` (Portada / Hero cinético / Showcase / Manifiesto / Ubicación)
   - `catalogo.html` (Catálogo con 51+ productos, filtros, búsqueda, URL params)
   - `servicio-tecnico.html` (Taller y soporte técnico)
   - `nosotros.html` (Historia, misión y valores de la marca)
@@ -25,13 +25,13 @@ Este documento es de lectura **obligatoria** para cualquier agente de IA (Claude
   - `privacidad.html` (Política de privacidad y cookies)
   - `404.html` (Página de error)
 - **CSS:**
-  - `css/styles.css`: única hoja de las 8 páginas. Variables en `:root` y secciones numeradas. No añadir capas de override al final: editar la regla original.
-  - `css/seo.css`: complemento de las fichas, categorías y guías que genera `scripts/seo-pages.mjs`.
+  - `css/styles.css`: Estilos principales. Variables base al inicio (`:root`), componentes y al final la capa de override **MODO CARRERA**.
+  - `css/typography.css`: Jerarquía y fuentes tipográficas globales.
+  - Hojas de soporte: `home-responsive.css`, `community-fix.css`, `format-parity.css`, `cta-cards.css`.
   - **PROHIBIDO:** Editar directamente `css/styles.min.css`.
 - **JavaScript:**
   - Módulos en `js/*.js` encapsulados en IIFEs `(function () { "use strict"; ... })();`.
   - Utilidades expuestas en el namespace global `window.RH` cuando es necesario.
-  - `js/scenes.js`: escenas de la portada. Sólo lo carga `index.html`.
   - **PROHIBIDO:** Editar directamente archivos `js/*.min.js`.
 - **Compilación / Build:**
   - `scripts/build-production.sh` ejecuta `lightningcss-cli` y `terser` en versiones fijas.
@@ -56,33 +56,39 @@ Este documento es de lectura **obligatoria** para cualquier agente de IA (Claude
 
 ---
 
-## 4. Estándares de Diseño y UI («A escala»)
+## 4. Estándares de Diseño y UI ("Black Racing")
 
-El detalle está en `.github/STYLE_GUIDE.md`. Lo mínimo:
+Si alguna tarea requiere agregar o modificar elementos UI, deben respetarse minuciosamente estos criterios:
 
 ### Colores Clave
-- **Verde `--verde` `#3dfe40`:** el del logo. Se usa como campo grande (portada, cabeceras, menú), con texto en tinta. Nunca como texto sobre blanco; ahí va `--verde-hondo` `#0a7a12`.
-- **Tinta `--tinta` `#0b120c`:** texto, botones, suelo de las escenas y pie.
-- **Papel `--papel` `#fff` y `--bruma` `#eef2ee`:** fondo de lectura y panel de producto.
-- **Naranja `--naranja` `#ffb000`:** segundo campo, para monster trucks y T-Maxx. **Rojo `--rojo` `#d92b12`:** agotado y errores.
+- **Fondo primario:** `#000000` (negro absoluto de lienzo)
+- **Superficies / Cards:** `#0a0a0a` (bg2), `#141414` (surface), `#1d1d1d` (surface-2)
+- **Acento Verde de Marca:** `#3dfe40` (color exacto del logo, para CTAs, estados activos, selecciones y acentos sobre fondo oscuro)
+- **Verde profundo (para fondos claros si aplica):** `#0a7a12` (mínimo contraste AA 4.9:1)
+- **Texto principal:** `#f4f4f4`
+- **Texto atenuado / secundario:** `#b2b2b2` / `#929292` (mínimo contraste AA)
+- **Líneas / Bordes hairlines:** `rgba(255, 255, 255, 0.07)` (`--hair`) y `rgba(255, 255, 255, 0.14)` (`--hair2`)
 
 ### Tipografía
-- **Titulares, precios y escalas:** `"Dela Gothic One"` (`--display`), peso 400, sin mayúsculas forzadas.
-- **Todo lo demás:** `"Archivo"` (`--texto`).
-- Sin rótulos pequeños en mayúsculas encima de los titulares.
-
-### Modelos
-- Los protagonistas van recortados (`assets/img/escala/`) y apoyados en un suelo. Nunca en una caja blanca sobre color.
-- En la escena de escala, 1:10, 1:18 y 1:24 respetan su proporción relativa. No cambiarla por estética.
+- **Titulares e Impacto:** `"Anton", Impact, sans-serif`
+  - Uso: `h1`, `h2`, `h3`, `.sec-title`, `.statement`, `.page-hero h1`.
+  - Peso único: `400`.
+  - Letter-spacing: `0.01em`.
+  - Line-height apretado: `0.92` a `0.98`.
+- **Cuerpo, UI, Botones y Datos:** `"Archivo", Arial, sans-serif`
+  - Uso: párrafos, botones (`.btn`), kickers, navegación, formularios, tablas, precios.
+  - Kickers (`.kicker`): `0.75rem`, `letter-spacing: 0.18em`, `text-transform: uppercase` implícito o tipográfico.
+  - Botones (`.btn`): `0.76rem`, `letter-spacing: 0.14em`, `font-weight: 700+`.
 
 ### Botones y Controles
-- `.btn` / `.btn-volt`: fondo tinta, texto blanco. `.btn-line`: borde y texto del color actual.
-- Área táctil mínima de 44px y `:focus-visible` siempre visible.
+- `.btn.btn-volt`: Fondo verde `#3dfe40`, texto `#0a0a0a`, hover con leve escala o iluminación.
+- `.btn.btn-line`: Borde tenue (`var(--hair2)`), fondo transparente, texto `#f4f4f4`.
+- Todo botón interactivo debe tener `:focus-visible` definido con contorno visible (`outline: 2.5px solid var(--orange)` u outline correspondiente).
 
 ### Animaciones y Rendimiento
-- Scroll nativo: prohibido secuestrarlo o añadir librerías de scroll.
-- Las escenas sólo existen con la clase `escenas`, que `js/scenes.js` añade si no hay `prefers-reduced-motion`. Sin ella, el mismo contenido se ve como página normal.
-- Medir en `ResizeObserver`; en cada cuadro sólo escribir `transform`, `opacity` y el canvas.
+- Respetar siempre `@media (prefers-reduced-motion: reduce)`.
+- No forzar repaints ni lecturas de `scrollHeight`/`offsetTop` dentro de ciclos de scroll frecuentes.
+- En dispositivos táctiles y pantallas pequeñas, evitar parallax pesado o scrubs complejos.
 
 ---
 

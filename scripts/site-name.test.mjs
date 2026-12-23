@@ -27,7 +27,7 @@ test('la portada identifica un solo sitio con el nombre de marca y la URL canón
   assert.match(home, /<meta property="og:site_name" content="Racing Hobbies Ecuador">/);
   assert.match(home, /<title>Racing Hobbies Ecuador/);
   assert.match(home, /aria-label="Racing Hobbies Ecuador — Inicio"/);
-  assert.match(home, /<p class="portada-sub">En <strong>Racing Hobbies Ecuador<\/strong>/);
+  assert.match(home, /<p class="statement-sub"><span class="rc">Racing Hobbies Ecuador<\/span>/);
   const publisher = nodes.find(node => node['@id'] === site.publisher['@id']);
   assert.equal(publisher?.['@type'], 'Store');
   assert.equal(publisher?.name, site.name);

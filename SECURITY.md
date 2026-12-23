@@ -76,7 +76,7 @@ El primer comando regenera los artefactos minificados. El segundo comprueba
 CSP, hashes JSON-LD, iframes, scripts, enlaces externos, `security.txt` y
 sintaxis JavaScript. También rechaza JavaScript/CSS inline nuevo y recalcula
 SRI de todos los scripts y hojas CSS locales.
-Además verifica la huella fijada en `VENDOR-SHA256SUMS`.
+Además verifica la integridad de los bundles vendorizados.
 También rechaza que se versione cualquier archivo que `.gitignore` declare
 privado, para que no llegue a la salida pública de Cloudflare Pages.
 El tercer comando cierra un hueco distinto: la auditoría comprueba el SRI del

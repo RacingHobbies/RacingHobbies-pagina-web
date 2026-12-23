@@ -42,14 +42,36 @@ test('cualquier producto agotado recibe el estado visual y de interacción compl
   assert.match(source, /syncEditorialProductStates\(\)/);
 });
 
-test('un agotado pierde el color en todas las fichas y lo dice con palabras', () => {
+test('el oscurecido ocupa la ficha completa y no sólo los píxeles de la foto', () => {
   const styles = read('css/styles.css');
-  const regla = styles.match(/([^{}]*\.is-sold-out[^{}]*)\{([^}]*grayscale[^}]*)\}/);
-  assert.ok(regla, 'falta el estado visual de agotado');
-  for (const host of ['.tile-media img', '.prod-media img', '.feature-img', '.modelo.is-sold-out img']) {
-    assert.ok(regla[1].includes(host), host);
-  }
-  assert.match(regla[2], /grayscale\(1\)/);
-  assert.match(styles, /\.sold-out-watermark \{[^}]*z-index:\s*\d+/);
-  assert.match(read('js/main.js'), /soldOutWatermark\.textContent = "Agotado"/);
+
+  assert.match(
+    styles,
+    /\.prod-card\.is-sold-out::after,[\s\S]*?\.tile\.is-sold-out::after,[\s\S]*?\.feature-visual\.is-sold-out::after,[\s\S]*?\.collage-item\.is-sold-out::after/
+  );
+  assert.match(styles, /\.is-sold-out::after\s*\{[\s\S]*?inset:\s*0;[\s\S]*?pointer-events:\s*none;/);
+  assert.match(styles, /\.is-sold-out \.sold-out-watermark\s*\{[\s\S]*?z-index:\s*\d+/);
+  assert.match(styles, /\.prod-card\.is-sold-out::after[\s\S]*?opacity:\s*1\s*!important/);
 });
+
+test('los recortes transparentes agotados oscurecen su panel y fondo en igual proporción', () => {
+  const styles = read('css/styles.css');
+
+  assert.match(
+    styles,
+    /\.is-sold-out\s+\.prod-media\[data-image-surface="cutout"\]::before[\s\S]*?brightness\(0\.7\)/
+  );
+  assert.match(
+    styles,
+    /\.is-sold-out\s+\.tile-media\[data-image-surface="cutout"\]::before[\s\S]*?brightness\(0\.7\)/
+  );
+  assert.match(
+    styles,
+    /\.is-sold-out\s+\.prod-media\[data-image-surface="cutout"\][\s\S]*?background:\s*#a7a9ad/
+  );
+  assert.match(
+    styles,
+    /\.is-sold-out\s+\.tile-media\[data-image-surface="cutout"\][\s\S]*?background:\s*#a7a9ad/
+  );
+});
+

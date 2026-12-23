@@ -4,52 +4,82 @@ Esta guía documenta en detalle los componentes, patrones estéticos, convencion
 
 ---
 
-## 1. Identidad Visual: «A escala»
+## 1. Identidad Visual ("Black Racing")
 
-Racing Hobbies vende máquinas enormes en miniatura, y se manejan con un gatillo. De ahí salen las dos ideas del sitio: **escala** y **control**.
-
-- **El verde del logo es el espacio, no un detalle.** Inunda portada, cabeceras y menú.
-- **Modelos recortados y con peso.** Se apoyan en un suelo, trepan, saltan o vuelan. Sin cajas.
-- **Los números de escala son gráfica.** 1:10, 1:18 y 1:24 se componen en tamaño de titular.
-- **Ecuador se ve en el terreno:** los volcanes andinos de la ruta, sin banderas ni postales.
-- **Contraste:** WCAG 2.1 AA (4.5:1 en texto, 3:1 en controles y texto grande).
-
-Fuera de la identidad: fondo negro con acento neón, banderas a cuadros, HUD de carreras, cristal difuminado, brillos y rótulos en mayúsculas espaciadas.
-
-### Escenas de la portada (`js/scenes.js`)
-
-| Escena | Qué cuenta | Dónde se ajusta |
-|---|---|---|
-| `escala` | La silueta de un FJ40 a tamaño real se encoge a 1:10, se vuelve foto y recibe a sus hermanos 1:18 y 1:24 | `initEscala`, tramos de `paso()` |
-| `ruta` | El scroll es el gatillo: Trepa, Salta, Derrapa, Despega y Flota, un modelo por categoría | `TRAMOS`: colores, `perfil` del suelo, `eje` y `pie` de cada modelo |
-| `bestia` | El T-Maxx levanta la trompa | `initBestia` |
-
-Para cambiar un modelo de la ruta: recórtalo mirando a la izquierda, guarda `assets/img/escala/<id>.webp` y `<id>-480.webp`, y ajusta en `TRAMOS` `eje` (posición horizontal de las dos ruedas, de 0 a 1) y `pie` (altura del punto de apoyo).
+La estética del sitio se inspira en el ambiente de paddock y automovilismo deportivo de alto nivel (estilo F1 / GT3):
+- **Lienzo oscuro absoluto:** La base es negro puro `#000000`, evitando fondos grises planos y priorizando fondos profundos con iluminación ambiental tenue y calculada.
+- **Acento Verde de Marca:** El verde `#3dfe40` (extraído del óvalo original del logotipo de Racing Hobbies) es el único acento de energía para botones principales, indicadores activos, selecciones de texto y detalles cinéticos.
+- **Minimalismo y Restraint:** Líneas ultra finas (*hairlines*) de 1px semitransparentes, bordes suaves, desenfoque de fondo (*backdrop-filter: blur*), sin ruidos ni saturación excesiva de glows.
+- **Contraste de Accesibilidad:** Textos y elementos interactivos cumplen o superan la relación de contraste WCAG 2.1 AA (4.5:1 para texto normal, 3:1 para componentes y textos grandes).
 
 ---
 
 ## 2. Paleta de Colores y Variables CSS
 
+Las variables maestras se definen en `css/styles.css` (con overrides al final en el bloque **MODO CARRERA**):
+
+### Colores Base y Superficies
 ```css
---verde: #3dfe40;        /* Campo de marca; texto encima siempre en tinta */
---verde-hondo: #0a7a12;  /* Verde legible sobre blanco */
---tinta: #0b120c;        /* Texto, botones, suelos, pie */
---papel: #fff;           /* Fondo de lectura */
---bruma: #eef2ee;        /* Panel de producto */
---gris: #4d574e;         /* Texto secundario */
---naranja: #ffb000;      /* Segundo campo */
---rojo: #d92b12;         /* Agotado, errores, bordillo */
---borde                  /* Borde izquierdo común de titulares, escenas y carriles */
+--bg: #000000;         /* Fondo negro puro principal */
+--bg2: #0a0a0a;        /* Fondo alternativo / gradientes de sección */
+--surface: #141414;    /* Tarjetas y módulos nivel 1 */
+--surface-2: #1d1d1d;  /* Módulos elevados, popups y cajones */
+```
+
+### Colores de Marca y Estados
+```css
+--volt: #3dfe40;       /* Verde de marca exacto (CTAs, acentos, tags activos) */
+--volt-deep: #0a7a12;  /* Verde oscuro para fondos claros (accesibilidad AA) */
+--orange: #3dfe40;     /* Alias histórico para compatibilidad con código v1 */
+--blue-el: #4dff50;    /* Variante luminosa para iconos o trazos finos */
+--danger: #f5544a;     /* Rojo de error / advertencia (AA sobre fondo oscuro) */
+```
+
+### Tipografía y Líneas
+```css
+--txt: #f4f4f4;                      /* Texto primario de alto contraste */
+--txt-dim: #b2b2b2;                  /* Texto secundario, subtítulos */
+--txt-dim2: #929292;                 /* Metadatos, etiquetas pequeñas (AA >= 4.5:1) */
+--hair: rgba(255, 255, 255, 0.07);   /* Borde sutil de tarjetas y divisores */
+--hair2: rgba(255, 255, 255, 0.14);  /* Borde interactivo / hover */
+```
+
+### Easing y Tiempos de Transición
+```css
+--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+--ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+--ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 ```
 
 ---
 
 ## 3. Tipografía y Jerarquía
 
-1. **`Dela Gothic One`** (`dela-gothic-one-400.woff2`, OFL): titulares, precios y escalas. Peso 400, `letter-spacing` negativo, `line-height` cercano a 1. Sus descendentes son largas: deja aire bajo «p» y «g».
-2. **`Archivo`** variable: texto, botones, formularios y navegación. Cuerpo a `1.0625rem/1.55`.
+El sitio combina dos familias tipográficas servidas localmente en formato WOFF2:
 
-Ambas se sirven localmente. Una idea por titular y sin rótulo encima.
+1. **Titulares e Impacto:** `Anton` (`anton-400.woff2`)
+   - Peso: `400` únicamente.
+   - Usado en: `h1`, `h2`, `h3`, `.sec-title`, `.statement`, `.page-hero h1`, `.feature-name`.
+   - Propiedades recomendadas:
+     ```css
+     font-family: "Anton", Impact, sans-serif !important;
+     font-weight: 400 !important;
+     letter-spacing: 0.01em !important;
+     line-height: 0.92 a 0.98 !important;
+     text-wrap: balance;
+     ```
+
+2. **Cuerpo, UI y Metadatos:** `Archivo` (`archivo-var.woff2`)
+   - Peso variable (100 a 900).
+   - Usado en: Párrafos, botones, inputs, navegación, footer, precios, etiquetas.
+   - Párrafos: `font-size: 1rem; line-height: 1.55 to 1.6; color: var(--txt-dim);`
+
+### Jerarquía de Escala
+- **Page Hero Titles (`h1`):** `clamp(3.7rem, 8vw, 8rem)` (en móvil: `clamp(3rem, 16vw, 5.3rem)`)
+- **Títulos de Sección (`.sec-title`):** `clamp(2.8rem, 6vw, 5.6rem)`
+- **Kickers (`.kicker`):** `0.75rem`, `letter-spacing: 0.18em`, `font-weight: 700`, texto descriptivo sobre el titular.
+- **Precios (`.price`, `.prod-price`):** `font-weight: 800`, destacado, formato `$XX` o `$XX.XX`.
+- **Botones (`.btn`):** `0.76rem`, `letter-spacing: 0.14em`, `text-transform: uppercase` implícito en contexto.
 
 ---
 
@@ -73,8 +103,8 @@ Cada página debe cumplir una estructura canónica obligatoria para garantizar s
 
   <!-- Metadatos de SEO y Redes -->
   <meta name="description" content="...">
-  <meta name="theme-color" content="#3dfe40">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
   <title>...</title>
   <link rel="canonical" href="...">
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
@@ -92,11 +122,13 @@ Cada página debe cumplir una estructura canónica obligatoria para garantizar s
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Precarga de fuentes -->
-  <link rel="preload" href="assets/fonts/dela-gothic-one-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Hojas de estilos con SRI -->
   <link rel="stylesheet" href="css/styles.min.css?v=..." integrity="sha256-...">
+  <link rel="stylesheet" href="css/typography.css?v=..." integrity="sha256-...">
+  ...
 
   <!-- Schema.org JSON-LD autorizado por hash CSP -->
   <script type="application/ld+json">
@@ -140,17 +172,23 @@ Cada página debe cumplir una estructura canónica obligatoria para garantizar s
 ## 5. Componentes UI Clave
 
 ### 5.1. Botones (`.btn`)
-- **Primario (`.btn`, `.btn-volt`):** fondo tinta, texto blanco.
-- **Secundario (`.btn-line`):** transparente, borde y texto del color actual.
-- **Compacto (`.btn-sm`):** 44px de alto como mínimo.
+- **Primario (`.btn.btn-volt`):**
+  - Fondo verde de marca `#3dfe40`, texto oscuro `#0a0a0a`.
+  - Para acciones principales (e.g. "Ver catálogo", "Agregar al carrito", "Enviar mensaje").
+- **Secundario (`.btn.btn-line`):**
+  - Fondo transparente, borde de 1px (`var(--hair2)`), texto blanco/gris claro.
+  - Para acciones complementarias (e.g. "Servicio técnico", "Ver ficha").
+- **Botón compacto (`.btn-sm`):** Altura reducida para barras laterales o mapas.
 
-### 5.2. Producto (`.tile`, `.prod-card`)
-- Foto sobre panel `--bruma` con `mix-blend-mode: multiply`: el blanco de la foto desaparece.
-- Agotado: foto en gris, etiqueta «Agotado» y botón deshabilitado.
+### 5.2. Tarjetas de Producto y Módulos (`.card`, `.step-card`, etc.)
+- Bordes: `1px solid var(--hair)` o `rgba(255, 255, 255, 0.08)`.
+- Radio de borde: `12px` a `18px` según el tamaño del módulo.
+- Fondo: Gradientes sutiles oscuros (`linear-gradient(155deg, #1d1d1d, #0d0d0d)`).
+- Sombras: Suaves y difusas (`box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4)`).
 
 ### 5.3. Navegación y Menú Móvil
-- Escritorio: barra en tinta centrada sobre el contenido.
-- Móvil: panel verde a pantalla completa con `Escape`, ciclo de foco y bloqueo de scroll.
+- Desktop: Barra superior traslúcida con desenfoque (`backdrop-filter: blur(14px)`), borde inferior hairline.
+- Móvil: Menú colapsable a pantalla completa con navegación por teclado accesible, bloqueo de scroll en el body, soporte para tecla `Escape` y ciclo de foco (*focus trap*).
 
 ### 5.4. Carrito de Compras Drawer
 - Desplegable lateral con `inert` en el resto del documento al estar abierto.
@@ -189,7 +227,7 @@ Cada página debe cumplir una estructura canónica obligatoria para garantizar s
 2. **Visibilidad de Foco:** Nunca remover `outline: none` sin proveer `:focus-visible` de alto contraste:
    ```css
    :focus-visible {
-     outline: 3px solid currentColor;
+     outline: 2.5px solid var(--volt);
      outline-offset: 3px;
    }
    ```

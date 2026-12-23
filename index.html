@@ -11,8 +11,8 @@
   <script defer src="js/consent.min.js?v=67d1da01aaebea37" integrity="sha256-Z9HaAarr6jcJ6Y1xuK0Wwt9/AHvw17OA6iH3A8Bh9mA="></script>
   <script defer src="js/gtm-loader.min.js?v=0c88e390acaf9c89" integrity="sha256-DIjjkKyvnIngy3Pvldbk/HtOySwdOnN51m9ypsIHUDA="></script>
   <meta name="description" content="Racing Hobbies Ecuador: carros a control remoto 4x4, crawlers, aviones y helicópteros RC. Repuestos, servicio técnico en Quito y envíos a todo el país.">
-  <meta name="theme-color" content="#3dfe40">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
   <meta name="application-name" content="Racing Hobbies Ecuador">
   <meta name="apple-mobile-web-app-title" content="Racing Hobbies Ecuador">
   <title>Racing Hobbies Ecuador | Carros a control remoto en Quito</title>
@@ -37,9 +37,13 @@
   <meta name="twitter:description" content="Carros, aviones y helicópteros a control remoto, repuestos y servicio técnico especializado en Quito.">
   <meta name="twitter:image" content="https://racinghobbies.net/assets/img/racing-hobbies-ecuador-square.png">
   <meta name="twitter:image:alt" content="Racing Hobbies Ecuador — Adrenalina a control remoto">
-  <link rel="preload" href="assets/fonts/dela-gothic-one-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.min.css?v=e6a6cdf06b018af0" integrity="sha256-5qbN8GsBivBiPyPoKgB03Qb/7ajD6rydsjpayXwnZdQ=">
+  <link rel="stylesheet" href="css/styles.min.css?v=f1bb0b71368533f1" integrity="sha256-8bsLcTaFM/H4DhV1ehbb182O1XHzUW8RrK2U7nANJ1M=">
+  <link rel="stylesheet" href="css/typography.min.css?v=dce285ff307b4516" integrity="sha256-3OKF/zB7RRaqsFVDFVWeMnmwO3JTyZFa6CBXHY4xSXg=">
+  <link rel="stylesheet" href="css/community-fix.min.css?v=d16e238322c3dfdf" integrity="sha256-0W4jgyLD39/F2aIkpC++vsMUDHVR2Dh3xuv/Hvowo3E=">
+  <link rel="stylesheet" href="css/home-responsive.min.css?v=f79c3e2574f7512b" integrity="sha256-95w+JXT3UStFCorxV0dRHYa0fqd61QX2gY/1Z4clZCk=">
+  <link rel="stylesheet" href="css/format-parity.min.css?v=93dbc5d438f352fb" integrity="sha256-k9vF1DjzUvtUFHs67RGmyloAFG5e5ExJUVwPn0uBq6Y=">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -141,6 +145,21 @@
   </script>
 </head>
 <body class="page-home">
+  <div class="rh-loader" id="rh-loader" aria-hidden="true">
+    <img class="rh-start-mark" src="assets/img/logo-mark.png?v=2" alt="" width="1261" height="652" fetchpriority="high" decoding="async">
+    <div class="rh-start-shell">
+      <div class="rh-start-signal" role="img" aria-label="Semáforo de salida de carrera">
+        <div class="rh-start-lights">
+          <span class="rh-start-light"></span>
+          <span class="rh-start-light"></span>
+          <span class="rh-start-light"></span>
+          <span class="rh-start-light"></span>
+          <span class="rh-start-light"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <header class="site-header">
@@ -171,195 +190,176 @@
   </header>
 
   <main id="main">
-    <!-- ============ PORTADA ============ -->
-    <section class="portada" aria-labelledby="hero-title">
-      <div class="container portada-texto">
-        <p class="store-status" data-store-status aria-live="polite">Consulta el horario</p>
-        <h1 id="hero-title">Máquinas enormes, <span class="linea">escala 1:10</span></h1>
-        <p class="portada-sub">En <strong>Racing Hobbies Ecuador</strong> hay carros a control remoto, aviones, helicópteros, repuestos y taller propio en Quito.</p>
+    <!-- ============ HERO STATEMENT ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-meta">
+          <p class="hero-meta-loc">
+            <svg class="hero-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 21s-7 -5.8 -7 -11a7 7 0 0 1 14 0c0 5.2 -7 11 -7 11Z" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="10" r="2.6"/>
+            </svg>
+            Quito, Ecuador
+          </p>
+          <p class="store-status" data-store-status aria-live="polite">Consulta el horario</p>
+        </div>
+        <h1 class="statement" id="hero-title" data-reveal-lines>
+          <span class="w">Velocidad</span>
+          <span class="w w-ink">y adrenalina</span>
+          <span class="w w-volt">a control remoto.</span>
+        </h1>
+        <p class="statement-sub"><span class="rc">Racing Hobbies Ecuador</span> ofrece carros a control remoto, repuestos y servicio técnico en Quito.</p>
         <div class="hero-ctas">
-          <a class="btn btn-ink" href="catalogo.html">Ver catálogo</a>
+          <a class="btn btn-volt" href="catalogo.html">Ver catálogo</a>
           <a class="btn btn-line" href="servicio-tecnico.html">Servicio técnico</a>
         </div>
+        <ul class="hero-proof" aria-label="Ventajas de Racing Hobbies">
+          <li>
+            <span><strong>51+</strong> modelos RC</span>
+          </li>
+          <li>
+            <span>Servicio técnico especializado</span>
+          </li>
+          <li>
+            <span>Envíos a nivel nacional</span>
+          </li>
+        </ul>
       </div>
-      <div class="portada-suelo" aria-hidden="true"></div>
-      <div class="portada-modelo" data-portada-modelo>
-        <img src="assets/img/escala/fj40.webp" srcset="assets/img/escala/fj40-480.webp 480w, assets/img/escala/fj40.webp 943w" sizes="(max-width: 760px) 92vw, 54vw" alt="Toyota FJ40 a control remoto en escala 1:10" width="943" height="640" fetchpriority="high" decoding="async">
+      <div class="hero-machine" aria-hidden="true">
+        <img class="hero-machine-brand" src="assets/img/logo-mark-360.webp?v=2" alt="" width="360" height="186" fetchpriority="high" decoding="async">
+        <div class="hero-machine-trails"></div>
+        <div class="hero-machine-stage">
+          <img class="hero-brand-visual" src="assets/img/logo-oficial-clean.webp?v=2" srcset="assets/img/logo-oficial-clean-384.webp?v=2 384w, assets/img/logo-oficial-clean-576.webp?v=2 576w, assets/img/logo-oficial-clean-768.webp?v=2 768w, assets/img/logo-oficial-clean.webp?v=2 1240w" sizes="(max-width: 899px) 78vw, 46vw" alt="" width="1240" height="630" fetchpriority="high" decoding="async">
+        </div>
       </div>
-    </section>
-
-    <!-- ============ LA ESCALA: de 1:1 a 1:24 ============ -->
-    <section class="escala" aria-labelledby="escala-title" data-escena="escala">
-      <div class="escala-stage">
-        <h2 class="escala-titulo" id="escala-title">
-          <span class="escala-real">A tamaño real llena un garaje.</span>
-          <span class="escala-mini">A escala cabe en una repisa.</span>
-        </h2>
-        <p class="escala-ratio" aria-hidden="true">1:<b data-ratio>10</b></p>
-        <div class="escala-fila">
-          <figure class="modelo m-10" data-product="toyota-fj40">
-            <div class="modelo-cuerpo"><svg class="silueta" viewBox="0 0 943 640" aria-hidden="true"><path d="M912 7L908 5L852 6L760 3L759 0L582 0L581 3L525 5L521 7L405 10L354 9L349 11L345 18L338 52L332 55L332 62L377 63L378 68L328 78L321 87L324 88L318 127L306 179L301 189L299 205L294 212L296 218L293 227L277 229L275 220L271 218L265 202L266 195L275 195L276 178L278 176L276 155L275 181L270 180L267 172L266 175L254 175L259 180L258 189L271 222L270 228L216 235L207 241L130 258L123 263L91 273L86 280L85 314L83 316L45 316L42 326L45 343L37 353L0 352L0 361L27 365L25 401L18 403L18 429L29 436L30 441L39 438L39 445L43 449L43 454L36 458L34 462L34 469L40 469L40 474L35 478L35 483L42 487L42 491L35 496L35 500L41 506L40 518L47 523L46 535L54 541L56 550L63 553L63 558L67 562L75 565L79 570L95 576L103 576L104 579L116 583L144 587L257 587L258 582L263 582L197 574L198 559L209 556L210 546L218 543L218 530L227 528L228 524L224 518L225 513L230 513L245 526L271 529L289 523L296 528L291 541L297 549L296 562L303 567L300 575L301 579L307 587L311 588L312 594L320 597L322 605L333 609L336 614L361 621L365 625L405 627L428 623L439 617L447 617L451 608L457 609L460 606L463 596L470 596L474 592L474 582L480 581L482 578L481 565L490 564L492 560L489 547L494 546L497 541L493 535L493 528L500 527L502 523L501 518L497 515L497 510L502 506L515 509L516 513L528 516L531 520L547 524L597 527L635 525L636 523L628 519L614 517L612 511L614 507L620 507L623 504L624 498L631 493L632 485L637 484L640 480L639 471L644 468L644 457L657 456L662 464L672 470L701 474L710 472L716 465L727 465L728 476L731 478L728 492L734 497L732 503L733 508L738 512L737 522L745 528L745 533L752 537L752 541L765 550L791 556L792 561L839 557L850 554L854 550L863 550L867 542L873 541L876 532L883 530L886 518L891 514L891 502L898 500L899 493L896 490L896 485L902 483L899 470L906 467L906 460L903 458L906 444L903 442L903 438L907 432L902 423L903 413L899 408L900 400L892 392L892 388L901 387L903 379L910 379L919 389L927 391L942 381L942 366L933 357L933 243L936 225L936 201L933 191L930 88L925 87L924 82L912 72L875 63L876 58L913 56L914 51L912 48L891 47L891 17L893 15L911 14L913 12Z"/></svg>
-              <img src="assets/img/escala/fj40.webp" srcset="assets/img/escala/fj40-480.webp 480w, assets/img/escala/fj40.webp 943w" sizes="(max-width: 760px) 80vw, 42vw" alt="Toyota FJ40 en escala 1:10" width="943" height="640" loading="lazy" decoding="async">
-            </div>
-            <figcaption>
-              <strong>1:10</strong>
-              <button type="button" data-detail="toyota-fj40">Toyota FJ40</button>
-              <span data-price-of="toyota-fj40">$650</span>
-            </figcaption>
-          </figure>
-          <figure class="modelo m-18" data-product="redcat-ascent-118">
-            <div class="modelo-cuerpo">
-              <img src="assets/img/escala/ascent-18.webp" srcset="assets/img/escala/ascent-18-480.webp 480w, assets/img/escala/ascent-18.webp 931w" sizes="(max-width: 760px) 80vw, 42vw" alt="Redcat Ascent en escala 1:18" width="931" height="608" loading="lazy" decoding="async">
-            </div>
-            <figcaption>
-              <strong>1:18</strong>
-              <button type="button" data-detail="redcat-ascent-118">Redcat Ascent</button>
-              <span data-price-of="redcat-ascent-118">$220</span>
-            </figcaption>
-          </figure>
-          <figure class="modelo m-24" data-product="defender-124">
-            <div class="modelo-cuerpo">
-              <img src="assets/img/escala/defender-24.webp" srcset="assets/img/escala/defender-24-480.webp 480w, assets/img/escala/defender-24.webp 974w" sizes="(max-width: 760px) 80vw, 42vw" alt="Land Rover Defender en escala 1:24" width="974" height="643" loading="lazy" decoding="async">
-            </div>
-            <figcaption>
-              <strong>1:24</strong>
-              <button type="button" data-detail="defender-124">Land Rover Defender</button>
-              <span data-price-of="defender-124">$230</span>
-            </figcaption>
-          </figure>
+      <div class="hero-foot" aria-hidden="true">
+        <div class="container">
+          <span class="scroll-cue">Desliza</span>
+          <span class="hide-sm">Crawlers, Pista, Aviones, Helis</span>
+          <span>Est. Quito, EC</span>
         </div>
       </div>
     </section>
 
-    <!-- ============ LA RUTA: el scroll es el gatillo ============ -->
-    <section class="ruta" aria-labelledby="ruta-title" data-escena="ruta">
-      <div class="ruta-stage">
-        <canvas class="ruta-mundo" aria-hidden="true"></canvas>
-        <h2 class="visually-hidden" id="ruta-title">Elige tu terreno</h2>
-        <ol class="ruta-tramos">
-          <li class="tramo" data-tramo="roca">
-            <div class="tramo-texto">
-              <h3>Trepa</h3>
-              <p>Crawlers 4x4 para piedra, barro y quebrada. Despacio también es extremo.</p>
-              <a class="btn btn-ink" href="catalogo.html?cat=crawlers">Ver crawlers</a>
-            </div>
-            <img class="tramo-modelo" src="assets/img/escala/defender.webp" srcset="assets/img/escala/defender-480.webp 480w, assets/img/escala/defender.webp 755w" sizes="(max-width: 760px) 64vw, 36vw" alt="" width="755" height="452" loading="lazy" decoding="async">
-          </li>
-          <li class="tramo" data-tramo="tierra">
-            <div class="tramo-texto">
-              <h3>Salta</h3>
-              <p>Monster trucks y off-road con suspensión para caer bien parados.</p>
-              <a class="btn btn-ink" href="catalogo.html?cat=monster">Ver monster trucks</a>
-            </div>
-            <img class="tramo-modelo" src="assets/img/escala/mt18.webp" srcset="assets/img/escala/mt18-480.webp 480w, assets/img/escala/mt18.webp 739w" sizes="(max-width: 760px) 64vw, 36vw" alt="" width="739" height="421" loading="lazy" decoding="async">
-          </li>
-          <li class="tramo" data-tramo="asfalto">
-            <div class="tramo-texto">
-              <h3>Derrapa</h3>
-              <p>Autos de pista Tamiya para armar, ajustar y salir a buscar la curva.</p>
-              <a class="btn btn-ink" href="catalogo.html?cat=pista">Ver autos de pista</a>
-            </div>
-            <img class="tramo-modelo" src="assets/img/escala/c11.webp" srcset="assets/img/escala/c11-480.webp 480w, assets/img/escala/c11.webp 605w" sizes="(max-width: 760px) 64vw, 36vw" alt="" width="605" height="299" loading="lazy" decoding="async">
-          </li>
-          <li class="tramo" data-tramo="cielo">
-            <div class="tramo-texto">
-              <h3>Despega</h3>
-              <p>Aviones de entrenamiento, acrobacia y jets con ducted fan.</p>
-              <a class="btn btn-ink" href="catalogo.html?cat=aviones">Ver aviones</a>
-            </div>
-            <img class="tramo-modelo" src="assets/img/escala/t28.webp" srcset="assets/img/escala/t28-480.webp 480w, assets/img/escala/t28.webp 758w" sizes="(max-width: 760px) 64vw, 36vw" alt="" width="758" height="313" loading="lazy" decoding="async">
-          </li>
-          <li class="tramo" data-tramo="aire">
-            <div class="tramo-texto">
-              <h3>Flota</h3>
-              <p>Helicópteros listos para volar, incluso dentro de la sala.</p>
-              <a class="btn btn-ink" href="catalogo.html?cat=helis">Ver helicópteros</a>
-            </div>
-            <img class="tramo-modelo" src="assets/img/escala/mcx2.webp" srcset="assets/img/escala/mcx2-480.webp 480w, assets/img/escala/mcx2.webp 760w" sizes="(max-width: 760px) 64vw, 36vw" alt="" width="760" height="503" loading="lazy" decoding="async">
-          </li>
-        </ol>
-        <div class="ruta-radio" aria-hidden="true">
-          <svg viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M22 26h50l8 26-6 14H52l-6 58h14v14H20v-14h8l2-58-14-12z"/>
-            <path class="radio-gatillo" d="M54 70c10 2 12 12 6 22"/>
-            <path d="M32 26 24 6"/>
-            <g class="radio-volante"><circle cx="90" cy="46" r="20"/><path d="M90 26v40M73 36l34 20M73 56l34-20"/></g>
-          </svg>
-          <p>El scroll es tu gatillo.</p>
+    <!-- ============ MANIFIESTO CINEMATOGRÁFICO ============ -->
+    <section class="ln-manifesto" aria-label="Manifiesto Racing Hobbies">
+      <div class="ln-manifesto-meta" aria-hidden="true">
+        <span>Racing Hobbies</span>
+        <span>Quito — Ecuador</span>
+      </div>
+      <div class="ln-manifesto-stage">
+        <p class="ln-manifesto-copy" data-ln-kinetic>
+          <span>Encuentra tu modelo ideal.</span>
+          <span>Equípalo a tu medida.</span>
+          <span>Sal a la pista.</span>
+          <span class="ln-serif">Llévalo al siguiente nivel.</span>
+        </p>
+        <p class="ln-manifesto-copy ln-manifesto-white" aria-hidden="true">
+          <span>Encuentra tu modelo ideal.</span>
+          <span>Equípalo a tu medida.</span>
+          <span>Sal a la pista.</span>
+          <span class="ln-serif">Llévalo al siguiente nivel.</span>
+        </p>
+        <div class="ln-wipe-grid" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
       </div>
     </section>
 
-    <!-- ============ LA BESTIA DE LA CASA ============ -->
-    <section class="bestia" aria-labelledby="feature-title" data-escena="bestia">
-      <div class="container bestia-inner">
-        <div class="bestia-texto">
-          <h2 id="feature-title">T-Maxx <span class="linea">Nitro 4WD</span></h2>
-          <p>La bestia de la casa: motor nitro de verdad, arranque eléctrico y dos velocidades.</p>
-          <p class="bestia-precio" data-price-of="tmaxx">$800</p>
-          <div class="hero-ctas">
-            <button class="btn btn-ink" type="button" data-add="tmaxx">Agregar al carrito</button>
-            <button class="btn btn-line" type="button" data-detail="tmaxx">Ver ficha</button>
-          </div>
-        </div>
-        <button class="feature-visual" type="button" data-detail="tmaxx" aria-label="Ver detalle del T-Maxx Nitro 4WD">
-          <img class="feature-img" src="assets/img/escala/tmaxx.webp" srcset="assets/img/escala/tmaxx-480.webp 480w, assets/img/escala/tmaxx.webp 555w" sizes="(max-width: 760px) 92vw, 50vw" alt="Traxxas T-Maxx monster truck nitro 4WD" width="555" height="397" loading="lazy" decoding="async">
-        </button>
-      </div>
-      <div class="bestia-suelo" aria-hidden="true"></div>
-    </section>
-
-    <!-- ============ DESTACADOS ============ -->
-    <section class="vitrina" aria-labelledby="vitrina-title">
-      <div class="container cabeza">
-        <h2 id="vitrina-title">Los que más salen de la tienda</h2>
-        <a class="btn btn-line" href="catalogo.html">Todo el catálogo</a>
-      </div>
-      <div class="vitrina-riel" id="featured-grid" role="group" aria-label="Modelos destacados" tabindex="0"></div>
-    </section>
-
-    <!-- ============ ÁRBOL DE PIEZAS ============ -->
-    <section class="arbol" aria-labelledby="arbol-title">
+    <!-- ============ COLLAGE EDITORIAL ============ -->
+    <section class="editorial-garage" aria-labelledby="collage-title" data-lando-horizontal>
       <div class="container">
-        <div class="cabeza reveal">
-          <h2 id="arbol-title">Si se rompe, tiene arreglo</h2>
-          <p>146 repuestos Louis, baterías, cargadores, radios y combustible. Y si prefieres no ensuciarte las manos, lo arregla nuestro taller.</p>
+        <div class="sec-head reveal">
+          <p class="kicker" data-anim-high="right">Categorías</p>
+          <h2 class="sec-title" id="collage-title" data-reveal-lines>Explora por <span class="accent">categoría</span></h2>
         </div>
-        <ul class="arbol-marco reveal">
-          <li class="pieza p-ancha"><a href="catalogo.html?cat=louis"><img src="assets/img/louis/LNHA431-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Chasis de carbono</span></a></li>
-          <li class="pieza "><a href="catalogo.html?cat=louis"><img src="assets/img/louis/LNBA372-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Llantas y aros</span></a></li>
-          <li class="pieza "><a href="catalogo.html?cat=energia"><img src="assets/img/lipo-powerhobby-3s-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Baterías</span></a></li>
-          <li class="pieza p-alta"><a href="catalogo.html?cat=radios"><img src="assets/img/flysky-noble-nb4-pro-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Radios</span></a></li>
-          <li class="pieza "><a href="catalogo.html?cat=louis"><img src="assets/img/louis/LNBA225-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Resortes</span></a></li>
-          <li class="pieza "><a href="catalogo.html?cat=louis"><img src="assets/img/louis/LNBA232-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Diferenciales</span></a></li>
-          <li class="pieza "><a href="catalogo.html?cat=nitro"><img src="assets/img/nitro-merlin-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Nitro</span></a></li>
-          <li class="pieza "><a href="catalogo.html?cat=cargadores"><img src="assets/img/skyrc-t120-pico-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Cargadores</span></a></li>
-          <li class="pieza "><a href="catalogo.html?cat=louis"><img src="assets/img/louis/LNHA448-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Dirección</span></a></li>
-          <li class="pieza p-taller"><a href="servicio-tecnico.html"><strong>Taller propio en Quito</strong><span>Diagnóstico, reparación y upgrades</span></a></li>
-        </ul>
-        <h3 class="marcas-titulo" id="brands-title">Marcas originales que trabajamos</h3>
-        <ul class="marcas" aria-labelledby="brands-title">
-          <li><a href="catalogo.html?brand=traxxas" aria-label="Ver productos Traxxas"><img src="assets/img/marca-traxxas.webp" alt="Traxxas" width="612" height="254" loading="lazy" decoding="async"></a></li>
-          <li><a href="catalogo.html?brand=tamiya" aria-label="Ver productos Tamiya"><img src="assets/img/marca-tamiya.webp" alt="Tamiya" width="512" height="512" loading="lazy" decoding="async"></a></li>
-          <li><a href="catalogo.html?brand=e-flite" aria-label="Ver productos E-flite"><img src="assets/img/marca-eflite.webp" alt="E-flite" width="367" height="137" loading="lazy" decoding="async"></a></li>
-          <li><a href="catalogo.html?brand=redcat" aria-label="Ver productos RedCat Racing"><img src="assets/img/marca-redcat.webp" alt="RedCat Racing" width="452" height="202" loading="lazy" decoding="async"></a></li>
-          <li><a href="catalogo.html" aria-label="Ver el catálogo completo: ECX"><img src="assets/img/marca-ecx.webp" alt="ECX" width="600" height="600" loading="lazy" decoding="async"></a></li>
-          <li><a href="catalogo.html" aria-label="Ver el catálogo completo: Losi"><img src="assets/img/marca-losi.webp" alt="Losi" width="195" height="195" loading="lazy" decoding="async"></a></li>
-        </ul>
+        <div class="collage" data-lando-htrack data-lenis-prevent-horizontal>
+          <a class="collage-item c-1 reveal" data-plx="0.22" href="catalogo.html?cat=crawlers">
+            <img src="assets/img/everest-gen7-480.webp" srcset="assets/img/everest-gen7-480.webp 480w, assets/img/everest-gen7-640.webp 640w, assets/img/everest-gen7.webp 800w" sizes="(max-width: 760px) 44vw, 30vw" alt="Redcat Everest Gen7 Sport crawler 4x4" width="800" height="800" loading="lazy" decoding="async">
+            <span class="collage-caption"><strong>Crawlers</strong><small>4x4, 1/10</small></span>
+          </a>
+          <a class="collage-item c-2 reveal" data-plx="0.36" href="catalogo.html?cat=aviones">
+            <img src="assets/img/f4-phantom-480.webp" srcset="assets/img/f4-phantom-480.webp 480w, assets/img/f4-phantom-640.webp 640w, assets/img/f4-phantom.webp 800w" sizes="(max-width: 760px) 44vw, 30vw" alt="Jet RC F-4 Phantom con ducted fan" width="800" height="800" loading="lazy" decoding="async">
+            <span class="collage-caption"><strong>Aviones</strong><small>Jet, DF</small></span>
+          </a>
+          <a class="collage-item c-3 reveal" data-plx="0.18" data-product="golf-gti" href="catalogo.html?cat=pista">
+            <img src="assets/img/golf-gti-480.webp" srcset="assets/img/golf-gti-480.webp 480w, assets/img/golf-gti-640.webp 640w, assets/img/golf-gti.webp 800w" sizes="(max-width: 760px) 44vw, 30vw" alt="Tamiya VW Golf II GTI 16V Rally" width="800" height="800" loading="lazy" decoding="async">
+            <span class="collage-caption"><strong>Pista</strong><small>Golf GTI, 1/10</small></span>
+          </a>
+          <a class="collage-item c-4 reveal" data-plx="0.3" data-product="blade-mcx2" href="catalogo.html?cat=helis">
+            <img src="assets/img/blade-mcx2-480.webp" srcset="assets/img/blade-mcx2-480.webp 480w, assets/img/blade-mcx2-640.webp 640w, assets/img/blade-mcx2.webp 800w" sizes="(max-width: 760px) 44vw, 30vw" alt="Helicóptero Blade MCX2" width="800" height="800" loading="lazy" decoding="async">
+            <span class="collage-caption"><strong>Helis</strong><small>MCX2, RTF</small></span>
+          </a>
+          <a class="collage-item c-5 reveal" data-plx="0.24" href="catalogo.html?cat=monster">
+            <img src="assets/img/volcano-epx-480.webp" srcset="assets/img/volcano-epx-480.webp 480w, assets/img/volcano-epx-640.webp 640w, assets/img/volcano-epx.webp 800w" sizes="(max-width: 760px) 44vw, 30vw" alt="Redcat Volcano EPX monster truck 4WD" width="800" height="800" loading="lazy" decoding="async">
+            <span class="collage-caption"><strong>Monster</strong><small>4WD</small></span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- ============ REDES ============ -->
-    <section class="redes" aria-labelledby="social-title">
-      <div class="container cabeza">
-        <h2 id="social-title">Míralos rodar</h2>
-        <div class="social-links">
-          <a class="btn btn-ink" href="https://www.instagram.com/racinghobbies/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a class="btn btn-line" href="https://www.tiktok.com/@racinghobbies" target="_blank" rel="noopener noreferrer">TikTok</a>
-          <a class="btn btn-line" href="https://www.facebook.com/profile.php?id=61578637936920" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <!-- ============ PRODUCTO PROTAGONISTA ============ -->
+    <section class="sec-dark feature-hero" aria-labelledby="feature-title">
+      <p class="ghost" aria-hidden="true" data-plx="0.45">T-MAXX</p>
+      <div class="container feature-inner">
+        <p class="feature-tag reveal">La bestia de la casa</p>
+        <button class="feature-visual reveal" type="button" data-detail="tmaxx" aria-label="Ver detalle del T-Maxx Nitro 4WD">
+          <img class="feature-img" src="assets/img/tmaxx.webp" alt="Traxxas T-Maxx monster truck nitro 4WD" width="600" height="466" loading="lazy" decoding="async">
+        </button>
+        <h2 class="feature-name reveal" id="feature-title">T-Maxx<br>Nitro 4WD</h2>
+        <p class="feature-price reveal">Motor nitro, arranque eléctrico <strong data-price-of="tmaxx">$800</strong></p>
+        <div class="hero-ctas reveal">
+          <button class="btn btn-volt" type="button" data-add="tmaxx">Agregar al carrito</button>
+          <button class="btn btn-line" type="button" data-detail="tmaxx">Ver ficha</button>
         </div>
       </div>
-      <div class="redes-riel" role="group" aria-label="Videos en Instagram" tabindex="0">
+    </section>
+
+    <!-- ============ LA VITRINA (grid oscuro) ============ -->
+    <section class="sec-dark home-showcase" aria-labelledby="vitrina-title" data-lando-horizontal>
+      <div class="container">
+        <div class="vitrina-head reveal">
+          <div>
+            <p class="kicker" data-anim-high="right">Del catálogo</p>
+            <h2 class="sec-title" id="vitrina-title" data-reveal-lines>Modelos <span class="accent">destacados</span></h2>
+          </div>
+          <a class="btn btn-line" href="catalogo.html">Todo el catálogo</a>
+        </div>
+        <div class="vitrina-grid" id="featured-grid" data-lando-htrack data-lenis-prevent-horizontal></div>
+      </div>
+    </section>
+
+    <!-- ============ MARCAS ============ -->
+    <section class="brands-strip" aria-labelledby="brands-title">
+      <div class="container">
+        <p class="brands-label" id="brands-title" data-anim-high="right">Marcas originales que trabajamos</p>
+        <div class="brands-marquee" data-marquee data-marquee-speed="50" data-marquee-direction="left">
+        <div class="brands-track" data-marquee-track>
+        <a class="brand-logo" href="catalogo.html?brand=traxxas" aria-label="Ver productos Traxxas en el catálogo"><img src="assets/img/marca-traxxas.webp" alt="Traxxas" width="612" height="254" loading="lazy" decoding="async"></a>
+        <a class="brand-logo" href="catalogo.html?brand=tamiya" aria-label="Ver productos Tamiya en el catálogo"><img src="assets/img/marca-tamiya.webp" alt="Tamiya" width="512" height="512" loading="lazy" decoding="async"></a>
+        <a class="brand-logo" href="catalogo.html?brand=e-flite" aria-label="Ver productos E-flite en el catálogo"><img src="assets/img/marca-eflite.webp" alt="E-flite" width="367" height="137" loading="lazy" decoding="async"></a>
+        <a class="brand-logo" href="catalogo.html?brand=redcat" aria-label="Ver productos RedCat en el catálogo"><img src="assets/img/marca-redcat.webp" alt="RedCat Racing" width="452" height="202" loading="lazy" decoding="async"></a>
+        <a class="brand-logo" href="catalogo.html" aria-label="Ver el catálogo completo"><img src="assets/img/marca-ecx.webp" alt="ECX" width="600" height="600" loading="lazy" decoding="async"></a>
+        <a class="brand-logo" href="catalogo.html" aria-label="Ver el catálogo completo"><img src="assets/img/marca-losi.webp" alt="Losi" width="195" height="195" loading="lazy" decoding="async"></a>
+        <a class="brand-logo" href="catalogo.html?brand=traxxas" tabindex="-1" aria-hidden="true"><img src="assets/img/marca-traxxas.webp" alt="" width="612" height="254" loading="lazy" decoding="async"></a>
+        <a class="brand-logo" href="catalogo.html?brand=tamiya" tabindex="-1" aria-hidden="true"><img src="assets/img/marca-tamiya.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
+        <a class="brand-logo" href="catalogo.html?brand=e-flite" tabindex="-1" aria-hidden="true"><img src="assets/img/marca-eflite.webp" alt="" width="367" height="137" loading="lazy" decoding="async"></a>
+        <a class="brand-logo" href="catalogo.html?brand=redcat" tabindex="-1" aria-hidden="true"><img src="assets/img/marca-redcat.webp" alt="" width="452" height="202" loading="lazy" decoding="async"></a>
+        <a class="brand-logo" href="catalogo.html" tabindex="-1" aria-hidden="true"><img src="assets/img/marca-ecx.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></a>
+        <a class="brand-logo" href="catalogo.html" tabindex="-1" aria-hidden="true"><img src="assets/img/marca-losi.webp" alt="" width="195" height="195" loading="lazy" decoding="async"></a>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMUNIDAD / DECK ACCIONABLE ============ -->
+    <section class="community-section" aria-labelledby="social-title">
+      <div class="container deck-wrap">
+        <div class="reveal">
+          <p class="kicker" data-anim-high="right">Comunidad</p>
+          <h2 class="sec-title" id="social-title">Nuestras <a class="accent" href="https://www.instagram.com/racinghobbies/" target="_blank" rel="noopener noreferrer">redes</a></h2>
+        </div>
+        <div class="deck social-fan reveal">
           <a class="deck-card d-1" href="https://www.instagram.com/racinghobbies/reel/DSJDcBdj7EB/" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: FMS Land Rover Discovery 1:24 sobre barro"><img src="assets/img/social/land-rover-discovery.webp?v=2" srcset="assets/img/social/land-rover-discovery-240.webp?v=2 240w, assets/img/social/land-rover-discovery.webp?v=2 361w" sizes="(max-width: 760px) 42vw, 20vw" alt="FMS Land Rover Discovery 1:24 avanzando sobre barro" width="361" height="548" loading="lazy" decoding="async"><span>Land Rover</span></a>
           <a class="deck-card d-2" href="https://www.instagram.com/racinghobbies/reel/DaGpCRjtpCp/" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: crawler RC franqueando rocas"><img src="assets/img/social/crawler-rocas.webp" srcset="assets/img/social/crawler-rocas-240.webp 240w, assets/img/social/crawler-rocas.webp 361w" sizes="(max-width: 760px) 42vw, 20vw" alt="Crawler RC franqueando un tramo de rocas" width="361" height="548" loading="lazy" decoding="async"><span>Crawler</span></a>
           <a class="deck-card d-3" href="https://www.instagram.com/racinghobbies/reel/DaWQWKtJFvc/" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: FMS Defender frente a Toyota FJ40 en escala 1:10"><img src="assets/img/social/defender-vs-fj40.webp" srcset="assets/img/social/defender-vs-fj40-240.webp 240w, assets/img/social/defender-vs-fj40.webp 361w" sizes="(max-width: 760px) 42vw, 20vw" alt="FMS Defender Camel Trophy frente a Toyota FJ40, ambos escala 1:10" width="361" height="537" loading="lazy" decoding="async"><span>Duelo 1:10</span></a>
@@ -368,12 +368,21 @@
           <a class="deck-card d-6" href="https://www.instagram.com/racinghobbies/reel/DZ0oh_IxcdP/" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: crawler Everest Ascent 1:10"><img src="assets/img/social/everest-ascent-110.webp?v=2" srcset="assets/img/social/everest-ascent-110-240.webp?v=2 240w, assets/img/social/everest-ascent-110.webp?v=2 361w" sizes="(max-width: 760px) 42vw, 20vw" alt="Crawler Everest Ascent 1:10 rojo sobre terreno rocoso" width="361" height="480" loading="lazy" decoding="async"><span>Ascent 1:10</span></a>
           <a class="deck-card d-7" href="https://www.instagram.com/racinghobbies/reel/DZz8DL4OKGy/" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: BMW M3 Warsteiner Nano TTR a escala 1/64"><img src="assets/img/social/bmw-m3-nano.webp?v=2" srcset="assets/img/social/bmw-m3-nano-240.webp?v=2 240w, assets/img/social/bmw-m3-nano.webp?v=2 361w" sizes="(max-width: 760px) 42vw, 20vw" alt="BMW M3 Warsteiner Nano TTR a escala 1/64" width="361" height="534" loading="lazy" decoding="async"><span>BMW M3</span></a>
         </div>
+        <div class="social-links reveal">
+          <a class="btn btn-ink" href="https://www.instagram.com/racinghobbies/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="btn btn-line" href="https://www.tiktok.com/@racinghobbies" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a class="btn btn-line" href="https://www.facebook.com/profile.php?id=61578637936920" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
+      </div>
     </section>
 
     <!-- ============ UBICACIÓN ============ -->
-    <section class="ubicacion" aria-labelledby="visit-title">
+    <section class="home-location" aria-labelledby="visit-title">
       <div class="container">
-        <h2 id="visit-title">Eloy Alfaro y Granados, <span class="linea">Quito</span></h2>
+        <div class="sec-head reveal">
+          <p class="kicker" data-anim-high="right">Visítanos</p>
+          <h2 class="sec-title" id="visit-title" data-reveal-lines>Estamos en <span class="accent">Quito</span></h2>
+        </div>
         <div class="info-grid">
           <div class="info-list reveal">
             <div class="info-item">
@@ -444,8 +453,8 @@
                   <circle cx="12" cy="10" r="2.6"/>
                 </svg>
               </span>
-              <p class="kicker">Racing Hobbies Ecuador — Quito</p>
-              <h3>Frente a Petroecuador, con parqueadero</h3>
+              <p class="kicker" data-anim-high="right">Racing Hobbies Ecuador — Quito</p>
+              <h3>Encuéntranos en la pista</h3>
               <button class="btn btn-line btn-sm" type="button" data-load-map>Cargar mapa</button>
             </div>
             <a class="btn btn-volt btn-sm map-cta" href="https://www.google.com/maps/search/?api=1&amp;query=Racing+Hobbies+Av+Eloy+Alfaro+N40-413+Quito" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-7-5.8-7-11a7 7 0 0 1 14 0c0 5.2-7 11-7 11Z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6"/></svg>Cómo llegar</a>
@@ -489,13 +498,13 @@
         <div class="footer-col">
           <h3>Explorar</h3>
           <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="catalogo.html">Catálogo</a></li>
-            <li><a href="servicio-tecnico.html">Servicio Técnico</a></li>
-            <li><a href="nosotros.html">Nosotros</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
-            <li><a href="/guias">Guías RC</a></li>
-            <li><a href="https://simracingec.com/" target="_blank" rel="noopener noreferrer">SimRacing Ecuador</a></li>
+            <li><a href="index.html" data-anim="text-hover">Inicio</a></li>
+            <li><a href="catalogo.html" data-anim="text-hover">Catálogo</a></li>
+            <li><a href="servicio-tecnico.html" data-anim="text-hover">Servicio Técnico</a></li>
+            <li><a href="nosotros.html" data-anim="text-hover">Nosotros</a></li>
+            <li><a href="contacto.html" data-anim="text-hover">Contacto</a></li>
+            <li><a href="/guias" data-anim="text-hover">Guías RC</a></li>
+            <li><a href="https://simracingec.com/" target="_blank" rel="noopener noreferrer" data-anim="text-hover">SimRacing Ecuador</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -534,10 +543,15 @@
       <path d="M12 3a9 9 0 0 0 -7.8 13.5L3 21l4.6 -1.2A9 9 0 1 0 12 3Zm4.4 12.6c-.2 .6 -1.2 1.1 -1.7 1.2 -.4 .1 -1 .1 -1.6 -.1a13 13 0 0 1 -1.5 -.6 11.3 11.3 0 0 1 -4.3 -3.8c-.5 -.7 -1 -1.6 -1 -2.5 0 -.9 .5 -1.4 .7 -1.6a1 1 0 0 1 .7 -.3h.5c.2 0 .4 0 .6 .4l.8 2c.1 .2 .1 .4 0 .6l-.4 .6c-.2 .2 -.3 .4 -.1 .7a8.6 8.6 0 0 0 1.6 2 7.8 7.8 0 0 0 2.3 1.4c.3 .1 .5 .1 .6 -.1l.7 -.9c.2 -.3 .4 -.2 .7 -.1l1.9 .9c.3 .1 .5 .2 .5 .4 .1 .1 .1 .5 0 .8Z"/>
     </svg>
   </a>
+
+  <script defer src="js/vendor/lenis.min.js?v=53195c9797e7ce7b" integrity="sha256-Uxlcl5fnznv51/qSQrCCCeV/Rt5MnawSamSU+ngOM0Y="></script>
+  <script defer src="js/vendor/gsap.min.js?v=92bb9a96476f983d" integrity="sha256-krualkdvmD0hKivE9UyIkDnBaW3URh1ApzaGCThXD7s="></script>
+
+  <script defer src="js/vendor/ScrollTrigger.min.js?v=b0b14d67b55b0c43" integrity="sha256-sLFNZ7VbDEPHVqwLEGz8sJ0IeZRfbq1kRRBlsGcpFqI="></script>
   <script defer src="js/config.min.js?v=8397257de6e816fe" integrity="sha256-g5clfeboFv5C83stztHDPBzHzzD4k+OSL07NcQQ1ark="></script>
   <script defer src="js/data.min.js?v=d081fda1fc4eda33" integrity="sha256-0IH9ofxO2jOv2mrcy31jCUr7jp18sam3qREsRyDo8gY="></script>
   <script defer src="js/analytics.min.js?v=6b1aaf5c2808ab72" integrity="sha256-axqvXCgIq3Lc9tb0MMKiQzG/d3pnU37JjX1z4vfemyc="></script>
-  <script defer src="js/main.min.js?v=d016dc746d4bcfa1" integrity="sha256-0BbcdG1Lz6HZBTB96yjNYBeMPjuD64B8Wt7jEh2HOis="></script>
-  <script defer src="js/scenes.min.js?v=f9b9991e972ae04c" integrity="sha256-+bmZHpcq4EyTB9G1o+Gtx8hMiee88Z7TCH9Z2COBXCI="></script>
+  <script defer src="js/main.min.js?v=c87db368c277b606" integrity="sha256-yH2zaMJ3tga3A39z7AizZwpg6boXj1IT0/QGL5fHtgk="></script>
+  <script defer src="js/manifesto-timing-fix.js?v=df84d47615ec21f1" integrity="sha256-34TUdhXsIfHF7gRkSNAlek6Vfb2KBYV6tr8WX082iSQ="></script>
 </body>
 </html>

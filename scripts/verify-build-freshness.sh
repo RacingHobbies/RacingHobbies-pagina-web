@@ -31,7 +31,7 @@ trap 'rm -rf "$work"' EXIT
 
 stale=0
 
-for source in config data main scenes catalog contact analytics consent gtm-loader frame-guard; do
+for source in config data main catalog contact analytics consent gtm-loader frame-guard; do
   npx --yes "terser@${TERSER_VERSION}" "js/${source}.js" \
     --compress --mangle --comments false \
     --output "${work}/${source}.min.js" >/dev/null 2>&1
@@ -43,7 +43,7 @@ for source in config data main scenes catalog contact analytics consent gtm-load
   fi
 done
 
-for source in styles; do
+for source in styles typography community-fix home-responsive format-parity cta-cards; do
   npx --yes "lightningcss-cli@${LIGHTNINGCSS_VERSION}" --minify --targets "${CSS_TARGETS}" "css/${source}.css" \
     -o "${work}/${source}.min.css" >/dev/null 2>&1
   if cmp -s "${work}/${source}.min.css" "css/${source}.min.css"; then
