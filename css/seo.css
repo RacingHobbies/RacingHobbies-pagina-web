@@ -103,7 +103,7 @@ html body.page-seo .seo-product-copy .seo-price { margin: 1.1rem 0 .6rem; color:
 .seo-topics { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
 .seo-topics a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 10px; color: #f4f4f4; font-weight: 700; font-size: .9rem; text-decoration: none; }
 .seo-topics a:hover { border-color: #3dfe40; color: #3dfe40; }
-.seo-hub .seo-topic { padding: clamp(2.2rem, 4vw, 3.6rem) 0 0; scroll-margin-top: 40px; background: none; }
+.seo-hub .seo-topic { padding: clamp(2.2rem, 4vw, 3.6rem) 0 0; scroll-margin-top: -100px; background: none; }
 .seo-hub .seo-topic h2 { margin-bottom: 1.4rem; font-size: clamp(1.9rem, 3.4vw, 3rem); text-transform: uppercase; }
 
 @media (max-width: 720px) {
@@ -120,3 +120,10 @@ html body.page-seo .seo-product-copy .seo-price { margin: 1.1rem 0 .6rem; color:
   body.page-seo:has(.seo-product) .wa-float { display: none; }
 }
 @media (max-width: 420px) { .seo-assurances { grid-template-columns: minmax(0, 1fr); } }
+
+/* Agotado: la etiqueta va en su franja y la foto se atenúa. */
+html body.page-seo .prod-media:has(.seo-out) img { opacity: .5 !important; transform: translateY(5%) scale(.86); }
+/* La barra de compra se separa del texto que pasa por debajo. */
+@media (max-width: 720px) {
+  html body.page-seo .seo-product-actions { padding-top: 1.6rem; background: linear-gradient(transparent, #000 1.5rem); }
+}

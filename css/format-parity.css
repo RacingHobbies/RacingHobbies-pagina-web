@@ -5807,7 +5807,7 @@ body a.btn { text-decoration: none !important; }
 
 /* Pie en teléfono: las dos listas de enlaces van lado a lado. */
 @media (max-width: 599px) {
-  .site-footer .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 20px !important; }
+  html .site-footer .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 20px !important; }
   .site-footer .footer-grid > * { grid-column: 1 / -1; }
   .site-footer .footer-grid > .footer-col:nth-child(2) { grid-column: 1; }
   .site-footer .footer-grid > .footer-col:nth-child(3) { grid-column: 2; }
@@ -6024,7 +6024,7 @@ body.overlay-open :is(.wa-float, .back-top) { visibility: hidden; }
 /* Menú: «Servicio Técnico» en dos líneas se leía como dos opciones. */
 .rh-nav-content .rh-nav-link { white-space: nowrap; }
 @media (min-width: 900px) { .rh-nav-content .rh-nav-link { font-size: clamp(3rem, 4.55vw, 5.4rem); } }
-.rh-nav-content .rh-nav-status { margin: 0 auto 14px; }
+.rh-nav-content .rh-nav-status { margin: 0 auto 26px; }
 @media (max-height: 640px) { .rh-nav-content .rh-nav-status { display: none; } }
 
 /* Avance del carril mientras la escena está fijada. */
@@ -6118,4 +6118,99 @@ body.overlay-open :is(.wa-float, .back-top) { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .consent-banner[data-consent-banner], .home-guides-list a, .home-guides-list a::after { transition: none; }
+}
+
+/* Repaso final: detalles vistos en captura, página por página. */
+
+/* Las fotos del taller venían con un velo morado, fuera de la paleta. */
+html body .static-step-card .step-media img,
+html body.page-about .collage-item.static-story-visual img { filter: grayscale(1) contrast(1.06) brightness(0.92) !important; }
+
+/* El primer paso arranca en el mismo borde que su titular. */
+@media (min-width: 900px) {
+  html.lando-anim body:not(.page-home) [data-lando-horizontal] [data-lando-htrack] { padding-left: 0 !important; }
+}
+
+/* Cierre del catálogo: el mismo Anton que los demás titulares. */
+html body.page-catalog .pit-band h2,
+html body.page-catalog .pit-band h2 .accent {
+  font: 400 clamp(2.9rem, 6.2vw, 5.6rem)/1.06 "Anton", Impact, sans-serif !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Con la cabecera apartada, el buscador ocupa su sitio. */
+@media (min-width: 901px) {
+  .page-catalog .catalog-section .toolbar { margin-inline: 0 !important; transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  body.page-catalog:has(.site-header.header-away) .toolbar { top: 14px !important; }
+}
+
+/* Aviso de «agregado»: una línea en teléfono y nunca sobre el carrito abierto. */
+.toast { width: max-content; max-width: calc(100vw - 28px); }
+body:has(.cart-drawer.open) .toast { opacity: 0; }
+@media (max-width: 599px) { .toast { padding: 13px 18px; font-size: 0.82rem; } }
+
+/* Ficha rápida en teléfono: la foto usa el hueco que quedaba bajo ella. */
+@media (max-width: 899px) and (orientation: portrait) {
+  .modal { grid-template-rows: auto minmax(0, 1fr); }
+  .modal .modal-media { height: clamp(170px, calc(100svh - 560px), 340px) !important; }
+  .modal .modal-foot { position: sticky; bottom: 0; margin: auto -20px calc(-22px - env(safe-area-inset-bottom)); padding: 14px 20px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, #141414 12px); }
+}
+
+/* Selector del formulario con la misma flecha que el catálogo. */
+.page-contact .contact-form-section .field select {
+  padding-right: 38px !important;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.055) url("../assets/img/chevron-muted.svg") no-repeat right 14px center / 12px !important;
+}
+.page-contact .field select option { background: #141414; color: #f4f4f4; }
+
+/* Teléfonos apilados: sin la barra suelta al final del primero. */
+@media (max-width: 899px) {
+  .tel-sep { display: none; }
+  .info-item p:has(> .tel-sep) > a { display: block !important; width: fit-content; }
+}
+
+/* 404: el botón de vuelta se ve sin bajar. */
+@media (min-width: 900px) {
+  .page-error .error-page { padding-block: 96px 64px !important; }
+  .page-error .error-code { font-size: min(18rem, 23svh); }
+  .page-error .error-page .trazo { width: min(40%, 26svh); margin-top: 8px; margin-bottom: 14px; }
+}
+
+@media (max-width: 420px) { .page-home .modelo:not(.m-10) button { font-size: 0.86rem; } }
+
+/* Selectores del catálogo: el texto termina antes de la flecha. */
+.page-catalog .toolbar .sort-select { padding-right: 34px !important; text-overflow: ellipsis; }
+@media (max-width: 359px) {
+  .page-catalog .toolbar .sort-select { padding-inline: 9px 24px !important; background-position: right 8px center !important; letter-spacing: -0.03em; }
+}
+
+/* El buscador llena su fila en tableta y teléfono girado. */
+@media (max-width: 900px) and (min-width: 600px) and (min-height: 501px) {
+  .page-catalog .catalog-section .toolbar .search-wrap { max-width: none; }
+}
+
+/* Cierre del catálogo: sin retícula repetida y sin una pantalla a medio llenar. */
+html body.page-catalog main > .pit-band > .container { background-size: auto !important; }
+@media (max-width: 899px) {
+  html body.page-catalog main > section.race-sector.pit-band { min-height: 0 !important; padding-block: 90px !important; }
+  html body.page-catalog main > section.race-sector.pit-band > .container { justify-content: flex-start !important; align-items: flex-start !important; gap: 28px; padding: 36px 24px !important; }
+}
+
+/* Correo y horarios de contacto a todo el ancho, para que no se partan. */
+@media (max-width: 599px) {
+  .page-contact .info-item:has(a[href^="mailto:"]),
+  .page-contact .info-item:has([data-store-status]) { grid-column: 1 / -1 !important; order: 1; }
+  .page-catalog .pit-band .kicker { font-size: 0.75rem !important; letter-spacing: 0.12em !important; white-space: nowrap; }
+}
+
+/* Teléfono girado: letra legible y nada bajo el logotipo. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .page-service .service-catalog-section .feature h3 { font-size: 0.95rem !important; }
+  .page-service .service-catalog-section .feature p { font-size: 0.8rem !important; line-height: 1.4 !important; }
+  .page-about .collage-caption strong { font-size: 0.7rem !important; }
+  html body.page-seo .page-hero { padding-top: 98px !important; }
+  .page-error .error-page .trazo { display: none; }
+  .page-error .error-page { padding-block: 84px 40px !important; }
 }

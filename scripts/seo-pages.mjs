@@ -211,7 +211,7 @@ export function generateSeoPages(root) {
         if (!product || !priced(product)) throw Error('Precio inexistente en una guía: ' + id);
         return money(product.price);
       });
-    return `<div class="seo-guide"><h2>${escape(content.guide)}</h2>${content.questions.map(([question, answer]) => `<h3>${escape(question)}</h3><p>${escape(fill(answer))}</p>`).join('')}<p>¿Tienes dudas? Visítanos en <a href="/contacto">Av. Eloy Alfaro N40-413 y Granados, Quito</a>, o conoce nuestro <a href="/servicio-tecnico">servicio técnico RC</a>.</p></div>`;
+    return `<div class="seo-guide"><h2>${escape(content.guide)}</h2>${content.questions.map(([question, answer]) => `<h3>${escape(question)}</h3><p>${nameHtml(fill(answer))}</p>`).join('')}<p>¿Tienes dudas? Visítanos en <a href="/contacto">Av. Eloy Alfaro <span class="nb">N40-413</span> y Granados, Quito</a>, o conoce nuestro <a href="/servicio-tecnico">servicio técnico RC</a>.</p></div>`;
   }
   function listing({ path, label, content, items, filterUrl, category, group, action = 'Filtrar y comparar', productsTitle }) {
     const inventory = `<h2>${escape(productsTitle || label + ' en el catálogo')}</h2><div class="prod-grid" itemscope itemtype="https://schema.org/ItemList">${items.map(card).join('\n')}</div>`;
