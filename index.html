@@ -8,7 +8,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="google-site-verification" content="ZOFZaG3eflxhzeY_kbs07hIuzW3nqVHNTA-sfw0keUI">
   <script src="js/frame-guard.min.js?v=a267ea16d6122e00" integrity="sha256-omfqFtYSLgAsJEbmFHczRiUdMurlrdQToP6ZK1foFsg="></script>
-  <script defer src="js/consent.min.js?v=67d1da01aaebea37" integrity="sha256-Z9HaAarr6jcJ6Y1xuK0Wwt9/AHvw17OA6iH3A8Bh9mA="></script>
+  <script defer src="js/consent.min.js?v=e78faa342ed25d66" integrity="sha256-54+qNC7SXWYteSF1iPLWTTPV5WgEilVOGoVjSdk9AFs="></script>
   <script defer src="js/gtm-loader.min.js?v=0c88e390acaf9c89" integrity="sha256-DIjjkKyvnIngy3Pvldbk/HtOySwdOnN51m9ypsIHUDA="></script>
   <meta name="description" content="Racing Hobbies Ecuador: carros a control remoto 4x4, crawlers, aviones y helicópteros RC. Repuestos, servicio técnico en Quito y envíos a todo el país.">
   <meta name="theme-color" content="#000000">
@@ -39,11 +39,11 @@
   <meta name="twitter:image:alt" content="Racing Hobbies Ecuador — Adrenalina a control remoto">
   <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.min.css?v=f1bb0b71368533f1" integrity="sha256-8bsLcTaFM/H4DhV1ehbb182O1XHzUW8RrK2U7nANJ1M=">
+  <link rel="stylesheet" href="css/styles.min.css?v=649a0b901855dff0" integrity="sha256-ZJoLkBhV3/Bo4fs0K1MWDji8s7Wa6oWIkMXGreE1S3k=">
   <link rel="stylesheet" href="css/typography.min.css?v=dce285ff307b4516" integrity="sha256-3OKF/zB7RRaqsFVDFVWeMnmwO3JTyZFa6CBXHY4xSXg=">
   <link rel="stylesheet" href="css/community-fix.min.css?v=d16e238322c3dfdf" integrity="sha256-0W4jgyLD39/F2aIkpC++vsMUDHVR2Dh3xuv/Hvowo3E=">
   <link rel="stylesheet" href="css/home-responsive.min.css?v=f79c3e2574f7512b" integrity="sha256-95w+JXT3UStFCorxV0dRHYa0fqd61QX2gY/1Z4clZCk=">
-  <link rel="stylesheet" href="css/format-parity.min.css?v=bc168d0fd47d1c77" integrity="sha256-vBaND9R9HHevkZfRUf2LHqunxt2h3S9fCnsfUUkfXZQ=">
+  <link rel="stylesheet" href="css/format-parity.min.css?v=f79fcd78d5a2872e" integrity="sha256-95/NeNWihy7yGyBpgTGFHZAiS9RUyRDj1CTZPqlbqIU=">
   <link rel="stylesheet" href="css/trazo.min.css?v=97ce75d1afa8aa3b" integrity="sha256-l8510a+oqjvngBr9MoAr2kLdTKvGN0UNum5wQevobUc=">
   <link rel="stylesheet" href="css/portada.min.css?v=2c977b6ad817cc06" integrity="sha256-LJd7atgXzAafEwzHSZjTfInTNBh/wxJva+N70/j7AWk=">
   <script type="application/ld+json">
@@ -412,6 +412,25 @@
       </div>
     </section>
 
+    <!-- ============ GUÍAS PARA EMPEZAR ============ -->
+    <!-- Es un div y no una section: los fondos de pista se reparten por nth-of-type. -->
+    <div class="home-guides" role="region" aria-labelledby="guides-title">
+      <div class="container">
+        <div class="home-guides-head reveal">
+          <p class="kicker" data-anim-high="right">Antes de comprar</p>
+          <h2 class="sec-title" id="guides-title" data-reveal-lines>¿Primer <span class="accent">RC?</span></h2>
+          <p class="sec-sub">Lo que más nos preguntan en la tienda, respondido con calma.</p>
+          <a class="btn btn-line" href="/guias">Todas las guías</a>
+        </div>
+        <ul class="home-guides-list">
+          <li class="reveal"><a href="/guias/que-carro-a-control-remoto-comprar"><strong>Qué carro comprar</strong><span>Según quién lo maneja y dónde</span></a></li>
+          <li class="reveal"><a href="/guias/cuanto-cuesta-un-carro-a-control-remoto"><strong>Cuánto cuesta</strong><span>Precios reales del catálogo</span></a></li>
+          <li class="reveal"><a href="/guias/que-es-un-crawler-rc"><strong>Qué es un crawler</strong><span>El 4x4 que sube piedras despacio</span></a></li>
+          <li class="reveal"><a href="/guias/cargar-bateria-lipo"><strong>Cargar una batería LiPo</strong><span>Sin riesgos y para que dure</span></a></li>
+        </ul>
+      </div>
+    </div>
+
     <!-- ============ COMUNIDAD / DECK ACCIONABLE ============ -->
     <section class="community-section" aria-labelledby="social-title">
       <div class="container deck-wrap">
@@ -452,7 +471,7 @@
               </svg>
               <div>
                 <h3>Dirección</h3>
-                <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Racing+Hobbies+Av+Eloy+Alfaro+N40-413+Quito" target="_blank" rel="noopener noreferrer">Av. Eloy Alfaro N40-413 y Granados, frente a Petroecuador (Quito)</a></p>
+                <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Racing+Hobbies+Av+Eloy+Alfaro+N40-413+Quito" target="_blank" rel="noopener noreferrer">Av. Eloy Alfaro <span class="nb">N40-413</span> y Granados, frente a Petroecuador (Quito)</a></p>
               </div>
             </div>
             <div class="info-item">
@@ -461,7 +480,7 @@
               </svg>
               <div>
                 <h3>Teléfonos</h3>
-                <p><a data-tel-link href="tel:+593989019836">098&nbsp;901&nbsp;9836</a> / <a href="tel:+59323341561">02&nbsp;334&#8209;1561</a></p>
+                <p><a data-tel-link href="tel:+593989019836">098&nbsp;901&nbsp;9836</a><span class="tel-sep"> / </span><a href="tel:+59323341561">02&nbsp;334&#8209;1561</a></p>
               </div>
             </div>
             <div class="info-item">
@@ -472,6 +491,7 @@
               <div>
                 <h3>Horarios</h3>
                 <p>Lun 10:00–14:00, Mar–Vie 9:30–18:30, Sáb 9:30–16:30</p>
+                <p><span class="store-status store-status-inline" data-store-status>Consulta el horario</span></p>
               </div>
             </div>
             <div class="info-item">
@@ -580,10 +600,11 @@
         <div class="footer-col">
           <h3>Contacto</h3>
           <ul>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Racing+Hobbies+Av+Eloy+Alfaro+N40-413+Quito" target="_blank" rel="noopener noreferrer">Av. Eloy Alfaro N40-413 y Granados, Quito</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Racing+Hobbies+Av+Eloy+Alfaro+N40-413+Quito" target="_blank" rel="noopener noreferrer">Av. Eloy Alfaro <span class="nb">N40-413</span> y Granados, Quito</a></li>
             <li><a data-tel-link href="tel:+593989019836">098&nbsp;901&nbsp;9836</a></li>
             <li><a href="tel:+59323341561">02&nbsp;334&#8209;1561</a></li>
             <li><!--email_off--><a href="mailto:racinghobbiesquito@gmail.com">racinghobbiesquito@gmail.com</a><!--/email_off--></li>
+            <li class="footer-hours">Lun 10:00–14:00<br>Mar–Vie 9:30–18:30<br>Sáb 9:30–16:30</li>
           </ul>
         </div>
       </div>
@@ -613,7 +634,7 @@
   <script defer src="js/config.min.js?v=8397257de6e816fe" integrity="sha256-g5clfeboFv5C83stztHDPBzHzzD4k+OSL07NcQQ1ark="></script>
   <script defer src="js/data.min.js?v=d081fda1fc4eda33" integrity="sha256-0IH9ofxO2jOv2mrcy31jCUr7jp18sam3qREsRyDo8gY="></script>
   <script defer src="js/analytics.min.js?v=6b1aaf5c2808ab72" integrity="sha256-axqvXCgIq3Lc9tb0MMKiQzG/d3pnU37JjX1z4vfemyc="></script>
-  <script defer src="js/main.min.js?v=23496236a16ab111" integrity="sha256-I0liNqFqsRGP+jEDGfO3VyqQ+PrG3h7goMXxF9X7/qw="></script>
+  <script defer src="js/main.min.js?v=b9661f1c5b560e82" integrity="sha256-uWYfHFtWDoJ6/mLLt07V13lSkQqPxMnxPC4Lf+Welz4="></script>
   <script defer src="js/manifesto-timing-fix.js?v=df84d47615ec21f1" integrity="sha256-34TUdhXsIfHF7gRkSNAlek6Vfb2KBYV6tr8WX082iSQ="></script>
 </body>
 </html>

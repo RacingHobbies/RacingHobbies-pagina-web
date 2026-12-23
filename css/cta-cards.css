@@ -65,19 +65,6 @@
   border-left: 1px solid rgba(195, 195, 195, 0.24);
 }
 
-.service-cta-section .cta-action::before,
-.about-vision-section .vision-action::before {
-  content: "PIT LANE";
-  position: absolute;
-  top: 0;
-  left: clamp(28px, 4vw, 64px);
-  color: rgba(229, 229, 229, 0.44);
-  font-family: "Archivo", Arial, sans-serif;
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-}
-
 .service-cta-section .cta-action .sec-sub,
 .about-vision-section .vision-action .sec-sub {
   max-width: 38ch;
@@ -134,12 +121,6 @@
     padding: 38px 0 0;
     border-top: 1px solid rgba(195, 195, 195, 0.24);
     border-left: 0;
-  }
-
-  .service-cta-section .cta-action::before,
-  .about-vision-section .vision-action::before {
-    top: 14px;
-    left: 0;
   }
 
   .about-vision-section .vision-copy {

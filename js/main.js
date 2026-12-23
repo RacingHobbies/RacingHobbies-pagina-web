@@ -579,7 +579,7 @@
 
     const title = document.createElement("h2");
     title.id = "rh-modal-title";
-    title.textContent = p.name;
+    setProductName(title, p.name);
 
     const desc = document.createElement("p");
     desc.className = "desc";
@@ -627,7 +627,14 @@
     }
     foot.append(price, btn);
 
-    body.append(cat, title, desc, specs, foot);
+    // La vista rápida no enlazaba a la página del producto, que es donde
+    // están la garantía, las preguntas y los modelos relacionados.
+    const full = document.createElement("a");
+    full.className = "modal-full";
+    full.href = "/productos/" + p.id;
+    full.textContent = "Ver ficha completa";
+
+    body.append(cat, title, desc, specs, full, foot);
 
     backdrop.hidden = false;
     setBackgroundInert(true);
@@ -655,6 +662,23 @@
   /* ---------- Tarjetas de producto ----------
      variant "tile"  → sección oscura (vitrina)
      variant "card"  → catálogo sobre crema                      */
+
+  // «T-Maxx», «TT-02» o «E-flite» se partían por el guion al final de línea.
+  // Van en un `span` que no admite salto; el texto sigue siendo el mismo.
+  function setProductName(el, name) {
+    el.textContent = "";
+    String(name).split(/(\b[A-Z][A-Za-z0-9]{0,3}-[A-Za-z0-9]{1,6}\b)/).forEach((part, i) => {
+      if (!part) return;
+      if (i % 2 === 0) {
+        el.appendChild(document.createTextNode(part));
+        return;
+      }
+      const span = document.createElement("span");
+      span.className = "nb";
+      span.textContent = part;
+      el.appendChild(span);
+    });
+  }
 
   function productCard(p, delayIndex, variant) {
     const dark = variant === "tile";
@@ -707,7 +731,7 @@
     const nameBtn = document.createElement("a");
     nameBtn.href = "/productos/" + p.id;
     nameBtn.dataset.productPage = p.id;
-    nameBtn.textContent = p.name;
+    setProductName(nameBtn, p.name);
     name.appendChild(nameBtn);
 
     const foot = document.createElement("div");
@@ -1986,6 +2010,11 @@
     const eyebrow = document.createElement("p");
     eyebrow.className = "rh-nav-eyebrow";
     eyebrow.innerHTML = "<span>Racing Hobbies</span><span> - </span><span>Quito, EC</span>";
+    // El horario en vivo también en el menú: `initStoreStatus` lo rellena.
+    const status = document.createElement("p");
+    status.className = "store-status rh-nav-status";
+    status.dataset.storeStatus = "";
+    status.textContent = "Consulta el horario";
     const links = document.createElement("nav");
     links.className = "rh-nav-links";
     links.setAttribute("aria-label", "Páginas");
@@ -2010,6 +2039,7 @@
     const meta = document.createElement("div");
     meta.className = "rh-nav-meta";
     meta.innerHTML =
+      '<a href="/guias">Guías RC</a>' +
       '<a href="https://www.instagram.com/racinghobbies/" target="_blank" rel="noopener noreferrer">Instagram</a>' +
       '<a href="https://www.tiktok.com/@racinghobbies" target="_blank" rel="noopener noreferrer">TikTok</a>' +
       '<a data-wa-link target="_blank" rel="noopener noreferrer">WhatsApp</a>';
@@ -2019,7 +2049,7 @@
     // `wireContactLinks` rellena el href desde `RH_CONFIG`, la misma fuente
     // que el resto del sitio.
 
-    content.append(eyebrow, links, meta);
+    content.append(eyebrow, status, links, meta);
     panel.append(gallery, content);
     document.body.appendChild(panel);
     menuBtn.setAttribute("aria-controls", panel.id);
@@ -3567,6 +3597,44 @@
      `accept` filtra qué secciones reciben escena. Sin filtro entran todas,
      que es lo que hace escritorio; el teléfono pasa uno.
      ================================================================== */
+  /* Avance del carril: una línea que se llena y «02 / 04». Mientras la escena
+     está fijada la página parece quieta; esto dice cuánto falta para salir.
+     Sólo lee el progreso que ScrollTrigger ya calculó: no mide nada. */
+  function addRailProgress(sec) {
+    if (!sec.classList.contains("rh-rail-built")) return;
+    const st = window.ScrollTrigger.getAll().find((t) => t.trigger === sec && t.pin);
+    const total = sec.querySelectorAll("[data-lando-htrack] > .rh-hcard").length;
+    if (!st || total < 2) return;
+
+    const bar = document.createElement("div");
+    bar.className = "rh-rail-progress";
+    bar.setAttribute("aria-hidden", "true");
+    const line = document.createElement("span");
+    line.className = "rh-rail-line";
+    const fill = document.createElement("span");
+    line.appendChild(fill);
+    const count = document.createElement("span");
+    count.className = "rh-rail-count";
+    bar.append(line, count);
+    sec.appendChild(bar);
+
+    const two = (n) => String(n).padStart(2, "0");
+    let painted = -1;
+    let shown = 0;
+    const paint = () => {
+      const p = st.progress;
+      if (p === painted) return;
+      painted = p;
+      fill.style.transform = "scaleX(" + (1 / total + (1 - 1 / total) * p).toFixed(4) + ")";
+      const current = 1 + Math.round(p * (total - 1));
+      if (current === shown) return;
+      shown = current;
+      count.textContent = two(current) + " / " + two(total);
+    };
+    paint();
+    window.addEventListener("scroll", paint, { passive: true });
+  }
+
   function initHorizontalRails(accept) {
     const g = window.gsap;
     const ST = window.ScrollTrigger;
@@ -3575,6 +3643,7 @@
         if (accept && !accept(sec)) return;
         try {
           buildHorizontalRail(sec);
+          addRailProgress(sec);
         } catch (err) {
           // Una galería que falle no puede llevarse por delante el resto de la
           // capa de movimiento (la otra galería, el riel de scroll, la cortina
