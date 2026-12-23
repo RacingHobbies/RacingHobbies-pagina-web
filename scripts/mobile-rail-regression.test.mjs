@@ -13,10 +13,11 @@ const pages = ['index.html', 'catalogo.html', 'contacto.html', 'nosotros.html',
 const cacheVersion = file => createHash('sha256').update(fs.readFileSync(path.join(project, file))).digest('hex').slice(0, 16);
 
 test('el carril móvil termina en la última tarjeta sin un hueco añadido', () => {
-  assert.match(
-    mainSource(),
-    /const tailGap = \(\) =>\s*\n\s*window\.innerWidth <= 899 \? 0 : Math\.min\(120, Math\.round\(window\.innerWidth \* 0\.1\)\);/
-  );
+  const source = mainSource();
+  assert.match(source, /const tailGap = \(\) =>\s*isPhone\(\)\s*\? 0\s*:/);
+  assert.match(source, /origin \+ cardsWidth\(\) \+ tailGap\(\) - sec\.clientWidth/);
+  // `scrollWidth` incluye el ancho inflado que Safari da a `max-content`.
+  assert.doesNotMatch(source, /track\.scrollWidth\s*[-+]/);
 });
 
 test('las fichas de los carriles móviles reciben un progreso de revelado completo', () => {

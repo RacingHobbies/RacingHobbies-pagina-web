@@ -3621,21 +3621,34 @@
           card.appendChild(inner);
         });
 
-        // En móvil el último borde debe cerrar el carril: incluso un 10vw de
-        // margen dejaba un hueco tras la ficha final que parecía otra tarjeta
+        // En el teléfono el último borde debe cerrar el carril: incluso un 10vw
+        // de margen dejaba un hueco tras la ficha final que parecía otra tarjeta
         // vacía. El remate cinematográfico se conserva únicamente en escritorio.
+        // Girado, un teléfono grande pasa de 899px de ancho y sigue siéndolo.
+        const isPhone = () =>
+          window.innerWidth <= 899 ||
+          window.matchMedia("(orientation: landscape) and (max-height: 500px)").matches;
+        // El recorrido se mide hasta el borde de la ÚLTIMA FICHA, nunca con
+        // `track.scrollWidth`. La pista lleva `width: max-content` y Safari la
+        // calcula con el contenido de las fichas, no con su ancho en vw: en un
+        // iPhone de 390px, cargadas las fotos, daba 1898px para 1512 de fichas
+        // y el carril seguía 370px en negro después de la última.
+        const cardsWidth = () => {
+          const last = cards[cards.length - 1];
+          return last.offsetLeft + last.offsetWidth - cards[0].offsetLeft;
+        };
         const tailGap = () =>
-          window.innerWidth <= 899 ? 0 : Math.min(120, Math.round(window.innerWidth * 0.1));
+          isPhone()
+            ? 0
+            : (parseFloat(window.getComputedStyle(track).paddingRight) || 0) +
+              Math.min(120, Math.round(window.innerWidth * 0.1));
         const distance = () => {
-          if (window.innerWidth <= 899) {
-            return Math.max(0, track.scrollWidth - window.innerWidth + tailGap());
-          }
-          // La fila empieza dentro de un contenedor centrado, no en x=0.
-          // Descontar su traslación actual mantiene la medida estable cuando
-          // ScrollTrigger recalcula la escena a mitad del recorrido.
+          // La fila empieza dentro de un contenedor, no en x=0. Descontar su
+          // traslación actual mantiene la medida estable cuando ScrollTrigger
+          // recalcula la escena a mitad del recorrido.
           const origin = track.getBoundingClientRect().left -
             sec.getBoundingClientRect().left - (parseFloat(g.getProperty(track, "x")) || 0);
-          return Math.max(0, origin + track.scrollWidth - sec.clientWidth + tailGap());
+          return Math.max(0, origin + cardsWidth() + tailGap() - sec.clientWidth);
         };
         if (distance() <= 1) {
           // Sólo prescindir de la escena cuando no queda recorrido real.
@@ -3736,7 +3749,11 @@
           const step = cardStep();
           const travel = distance();
           if (step <= 1 || travel <= 1) return;
-          const target = Math.min(travel, Math.round((st.progress * travel) / step) * step);
+          // El final del carril también es una parada: si el recorrido no es
+          // múltiplo del paso, sin esto la última ficha se iba hacia atrás.
+          const position = st.progress * travel;
+          const snapped = Math.min(travel, Math.round(position / step) * step);
+          const target = travel - position < Math.abs(snapped - position) ? travel : snapped;
           const scrollTarget = st.start + (target / travel) * (st.end - st.start);
           const delta = scrollTarget - lenis.targetScroll;
           // Ni un ajuste imperceptible, ni un salto mayor que media ficha:
