@@ -619,6 +619,13 @@ export const hubs = {
     description: 'Guías RC en español: qué carro a control remoto comprar, cómo repararlo, baterías LiPo, crawlers, drift, aviones y helicópteros. Desde Quito.',
     intro: 'Respuestas claras a las dudas que más escuchamos en la tienda y en el taller: cómo elegir, usar, cargar, mantener y reparar un modelo a control remoto.',
     guide: 'Todas las guías',
+    topics: [
+      { id: 'empezar', label: 'Para empezar', guides: ['que-carro-a-control-remoto-comprar', 'cuanto-cuesta-un-carro-a-control-remoto', 'tipos-de-carros-rc', 'escalas-rc', 'carros-a-control-remoto-para-ninos', 'regalos-control-remoto', 'como-funciona-un-carro-a-control-remoto', 'glosario-rc'] },
+      { id: 'carros', label: 'Carros y camiones', guides: ['que-es-un-crawler-rc', 'carros-rc-rapidos', 'carros-drift-a-control-remoto', 'carros-a-control-remoto-a-gasolina', 'camiones-tamiya-1-14', 'pista-para-carros-rc'] },
+      { id: 'taller', label: 'Taller y baterías', guides: ['arreglar-carro-a-control-remoto', 'mantenimiento-carro-rc', 'cargar-bateria-lipo', 'lipo-o-nimh', 'bateria-para-carro-a-control-remoto', 'motor-brushed-o-brushless', 'vincular-control-remoto-rc', 'como-armar-un-carro-rc', 'pintar-carroceria-rc'] },
+      { id: 'aire', label: 'Aviones y helicópteros', guides: ['aeromodelismo-ecuador', 'como-volar-un-avion-rc', 'como-volar-un-helicoptero-rc', 'camara-fpv-rc'] },
+      { id: 'tienda', label: 'La tienda', guides: ['tienda-rc-modelismo-quito', 'envios-guayaquil-cuenca-ecuador'] },
+    ],
   },
   marcas: {
     path: '/marcas', label: 'Marcas RC', title: 'Marcas de radio control en Ecuador', h1: 'Marcas RC en Ecuador',

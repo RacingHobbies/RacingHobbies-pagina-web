@@ -101,6 +101,45 @@
     };
     let lastSearchEvent = "";
 
+    /* El catálogo entero medía 48 pantallas en el teléfono y nadie llegaba a
+       «Lo conseguimos por ti» ni al pie. Se muestra por tandas; la cantidad
+       abierta viaja en `history.state` para que «Atrás» devuelva al sitio. */
+    const PAGE_SIZE = 24;
+    const savedShown = Number(window.history.state && window.history.state.rhShown);
+    let shown = savedShown > PAGE_SIZE ? Math.min(savedShown, RH_PRODUCTS.length) : PAGE_SIZE;
+    let currentList = [];
+
+    const more = document.createElement("div");
+    more.className = "catalog-more";
+    more.hidden = true;
+    const moreInfo = document.createElement("p");
+    const moreButton = document.createElement("button");
+    moreButton.className = "btn btn-line";
+    moreButton.type = "button";
+    moreButton.setAttribute("aria-controls", "catalog-grid");
+    more.append(moreInfo, moreButton);
+    grid.after(more);
+
+    function updateMore() {
+      const visible = Math.min(shown, currentList.length);
+      const left = currentList.length - visible;
+      more.hidden = left <= 0;
+      moreInfo.textContent = `Viste ${visible} de ${currentList.length} productos`;
+      moreButton.textContent = `Mostrar ${Math.min(PAGE_SIZE, left)} más`;
+    }
+
+    moreButton.addEventListener("click", () => {
+      const from = Math.min(shown, currentList.length);
+      shown = from + PAGE_SIZE;
+      currentList.slice(from, shown).forEach((p, i) => grid.appendChild(productCard(p, i % 8)));
+      initReveals();
+      updateMore();
+      syncURL();
+      // Quien navega con teclado sigue en el primer producto nuevo.
+      const next = grid.children[from] && grid.children[from].querySelector("a, button");
+      if (next) next.focus({ preventScroll: true });
+    });
+
     /* Chips de categoría */
     const cats = [{ slug: "all", label: "Todo" }].concat(RH_CATEGORIES);
     cats.forEach((c) => {
@@ -322,14 +361,17 @@
       attribution.forEach((value, key) => next.set(key, value));
       const query = next.toString();
       window.history.replaceState(
-        null,
+        { rhShown: shown },
         "",
         window.location.pathname + (query ? "?" + query : "")
       );
     }
 
-    function render() {
+    function render(keepShown) {
       const list = filterProducts();
+      if (keepShown !== true) shown = PAGE_SIZE;
+      currentList = list;
+      updateMore();
       syncURL();
       unobserveReveals(grid);
       grid.textContent = "";
@@ -409,10 +451,10 @@
         ].filter(Boolean).join(" — ");
         window.RH_ANALYTICS.viewItemList(listName, list);
       }
-      list.forEach((p, i) => grid.appendChild(productCard(p, i % 8)));
+      list.slice(0, shown).forEach((p, i) => grid.appendChild(productCard(p, i % 8)));
       initReveals();
     }
 
-    render();
+    render(true);
   });
 })();
