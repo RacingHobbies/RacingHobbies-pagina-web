@@ -28,6 +28,7 @@ Este documento es de lectura **obligatoria** para cualquier agente de IA (Claude
   - `css/styles.css`: Estilos principales. Variables base al inicio (`:root`), componentes y al final la capa de override **MODO CARRERA**.
   - `css/typography.css`: Jerarquía y fuentes tipográficas globales.
   - Hojas de soporte: `home-responsive.css`, `community-fix.css`, `format-parity.css`, `cta-cards.css`.
+  - `css/portada.css` y `js/portada.js`: modelos recortados de la portada (`assets/img/noche/`) y la escena de escala 1:1 a 1:10. Sólo los carga `index.html`.
   - **PROHIBIDO:** Editar directamente `css/styles.min.css`.
 - **JavaScript:**
   - Módulos en `js/*.js` encapsulados en IIFEs `(function () { "use strict"; ... })();`.

@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Racing Hobbies Ecuador — Modelos de la portada
+   Los carros salen de su caja blanca y entran en la pista de noche.
+     1. Hero: el Defender sobre el asfalto, bajo el logo.
+     2. Escala: del tamaño real a 1:10, 1:18 y 1:24 (js/portada.js).
+     3. Categorías: modelos recortados con contraluz verde.
+     4. T-Maxx: suelto, levanta la trompa.
+   Sólo la carga index.html. Los !important responden a los de styles.css y
+   format-parity.css, que fijan esas mismas propiedades con !important.
+   ========================================================================== */
+
+/* ---------- 1. Hero ---------- */
+
+.hero-carro { display: none; }
+@media (min-width: 900px) and (min-height: 701px) {
+  html body.page-home .hero .hero-machine { margin-top: -13.5vh; }
+  html body.page-home .hero .hero-machine-stage { transform: scale(0.8); }
+  .hero-carro { position: absolute; z-index: 3; right: 3.5vw; bottom: 5vh; display: block; width: min(43vw, 62vh); pointer-events: none; }
+  .hero-carro::before { content: ""; position: absolute; inset: 62% -14% -12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(61, 254, 64, 0.3), transparent); }
+  .hero-carro::after { content: ""; position: absolute; left: -46%; bottom: 3%; width: 62%; height: 34%; background: radial-gradient(ellipse at 100% 40%, rgba(255, 244, 214, 0.36), transparent 68%); }
+  .hero-carro img { position: relative; width: 100%; height: auto; filter: drop-shadow(0 26px 22px rgba(0, 0, 0, 0.75)); }
+}
+
+/* ---------- 2. Escala ---------- */
+
+.escala { position: relative; background: #000; color: #f4f4f4; }
+.escala-stage { position: relative; overflow: hidden; padding: 100px clamp(14px, 3.7vw, 72px) 60px; background: linear-gradient(rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.5) 45%, #000), url("../assets/img/atmosphere/start-grid-reflections-960.webp") center / cover; }
+.escala-titulo { margin: 0; font: 400 clamp(2.7rem, 6vw, 5.8rem)/0.98 "Anton", Impact, sans-serif; letter-spacing: 0.01em; text-transform: uppercase; }
+.escala-titulo span { display: block; }
+html body .escala-titulo em, html body .escala-ratio b { font: inherit !important; }
+.escala-titulo em { display: block; color: #3dfe40; }
+.escala-ratio, .silueta, .faros { display: none; }
+.escala-fila { display: grid; grid-template-columns: 42fr 26.5fr 21fr; align-items: end; gap: 3vw; margin-top: 48px; }
+.modelo { min-width: 0; margin: 0; }
+.modelo-cuerpo { position: relative; }
+.modelo-cuerpo::before { content: ""; position: absolute; inset: 52% -9% -11%; border-radius: 50%; background: radial-gradient(closest-side, rgba(61, 254, 64, 0.26), rgba(61, 254, 64, 0.08) 60%, transparent); }
+.modelo-cuerpo img { position: relative; display: block; width: 100%; height: auto; }
+.modelo figcaption { display: grid; justify-items: start; margin-top: 20px; padding-top: 12px; border-top: 1px solid rgba(61, 254, 64, 0.6); }
+.modelo strong { color: #3dfe40; font: 400 clamp(1.7rem, 3vw, 3rem)/1.1 "Anton", Impact, sans-serif; letter-spacing: 0.01em; }
+.modelo button { min-height: 44px; padding: 0; border: 0; background: none; color: #f4f4f4; font: 700 1rem/1.3 "Archivo", Arial, sans-serif; text-align: left; cursor: pointer; }
+.modelo button:hover { color: #3dfe40; }
+.modelo button:focus-visible { outline: 2.5px solid #3dfe40; outline-offset: 3px; }
+.modelo figcaption > span { color: #b2b2b2; font-weight: 600; }
+
+.escala-viva { height: 400vh; }
+.escala-viva .escala-stage { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: flex-end; height: 100vh; height: 100svh; padding-block: 0 5svh; }
+.escala-viva .escala-titulo { position: absolute; z-index: 3; top: 13svh; }
+.escala-viva .escala-titulo > span { position: absolute; top: 0; left: 0; width: max-content; max-width: 90vw; }
+.escala-viva .escala-mini { opacity: 0; }
+.escala-viva .escala-ratio { position: absolute; z-index: 3; right: max(92px, 7vw); bottom: 5svh; display: block; margin: 0; color: #3dfe40; font: 400 clamp(6rem, 19vw, 19rem)/0.9 "Anton", Impact, sans-serif; pointer-events: none; }
+.escala-viva .escala-ratio b { display: inline-block; min-width: 0.86em; }
+.escala-viva .m-10 { position: relative; z-index: 2; }
+.escala-viva .modelo-cuerpo { transform-origin: 54% 48%; }
+.escala-viva .silueta { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; fill: rgba(0, 0, 0, 0.72); stroke: #3dfe40; stroke-linejoin: round; pointer-events: none; }
+.escala-viva .m-10 .modelo-cuerpo::before, .escala-viva .m-10 img, .escala-viva figcaption, .escala-viva .faros { opacity: 0; }
+/* Los dos faros del FJ40: se encienden cuando la silueta se vuelve foto. */
+.escala-viva .faros { position: absolute; inset: 0; display: block; pointer-events: none; }
+.faros::before, .faros::after { content: ""; position: absolute; top: 54%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #fff, rgba(255, 246, 220, 0.75) 14%, rgba(255, 240, 200, 0.2) 42%, transparent); transform: translate(-50%, -50%); }
+.faros::before { left: 11.6%; }
+.faros::after { left: 28.3%; }
+.escala-viva:not(.escala-lista) figcaption { visibility: hidden; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .escala-fila { grid-template-columns: 1.26fr 1fr; gap: 20px 6vw; }
+  .m-10 { grid-column: 1 / -1; width: min(92%, 54svh); }
+  .modelo figcaption { margin-top: 12px; padding-top: 6px; }
+  .m-10 figcaption { grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; }
+  .escala-viva { height: 340vh; }
+  .escala-viva .escala-titulo { top: 11svh; }
+}
+@media (max-height: 520px) and (min-width: 561px) {
+  .escala-fila { width: 62%; margin-inline: auto 84px; }
+  .escala-viva .escala-titulo { top: 24svh; font-size: 1.9rem; }
+  .modelo figcaption { margin-top: 8px; padding-top: 4px; }
+  .modelo button { min-height: 34px; font-size: 0.86rem; white-space: nowrap; }
+}
+
+/* ---------- 3. Categorías ---------- */
+
+html.js body.page-home .editorial-garage .collage-item[class] .rh-card::after { display: none !important; }
+html body.page-home .editorial-garage .collage-item img {
+  background: transparent !important;
+  box-shadow: none !important;
+  object-fit: contain !important;
+  padding: 4% !important;
+  filter: drop-shadow(0 20px 16px rgba(0, 0, 0, 0.7)) !important;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html body.page-home .editorial-garage .collage-item .rh-card { background: radial-gradient(75% 42% at 50% 56%, rgba(61, 254, 64, 0.3), rgba(61, 254, 64, 0.07) 62%, transparent), linear-gradient(155deg, #1d1d1d, #0a0a0a) !important; }
+@media (hover: hover) {
+  html body.page-home .editorial-garage .collage-item:hover img { transform: translateX(-4%) scale(1.06) !important; }
+}
+
+/* ---------- 4. T-Maxx ---------- */
+
+html body.page-home .feature-hero .feature-visual { overflow: visible !important; border: 0 !important; background: radial-gradient(56% 46% at 52% 58%, rgba(61, 254, 64, 0.34), rgba(61, 254, 64, 0.08) 62%, transparent) !important; box-shadow: none !important; clip-path: none !important; }
+html body.page-home .feature-hero .feature-visual::before, html body.page-home .feature-hero .feature-visual::after { display: none !important; }
+html body.page-home .feature-hero .feature-img { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; object-fit: contain !important; filter: drop-shadow(0 30px 24px rgba(0, 0, 0, 0.8)) !important; rotate: var(--caballito, 0deg); transform-origin: 13% 80% !important; }

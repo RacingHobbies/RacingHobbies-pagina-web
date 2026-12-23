@@ -9,11 +9,11 @@ cd "$PROJECT_DIR"
 # shellcheck source=scripts/build-config.sh
 source "${PROJECT_DIR}/scripts/build-config.sh"
 
-for source in styles typography community-fix home-responsive format-parity cta-cards; do
+for source in styles typography community-fix home-responsive format-parity cta-cards portada; do
   npx --yes "lightningcss-cli@${LIGHTNINGCSS_VERSION}" --minify --targets "${CSS_TARGETS}" "css/${source}.css" -o "css/${source}.min.css"
 done
 
-for source in config data main catalog contact analytics consent gtm-loader frame-guard; do
+for source in config data main portada catalog contact analytics consent gtm-loader frame-guard; do
   npx --yes "terser@${TERSER_VERSION}" "js/${source}.js" \
     --compress \
     --mangle \

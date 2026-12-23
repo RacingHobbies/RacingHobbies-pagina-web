@@ -44,6 +44,7 @@
   <link rel="stylesheet" href="css/community-fix.min.css?v=d16e238322c3dfdf" integrity="sha256-0W4jgyLD39/F2aIkpC++vsMUDHVR2Dh3xuv/Hvowo3E=">
   <link rel="stylesheet" href="css/home-responsive.min.css?v=f79c3e2574f7512b" integrity="sha256-95w+JXT3UStFCorxV0dRHYa0fqd61QX2gY/1Z4clZCk=">
   <link rel="stylesheet" href="css/format-parity.min.css?v=93dbc5d438f352fb" integrity="sha256-k9vF1DjzUvtUFHs67RGmyloAFG5e5ExJUVwPn0uBq6Y=">
+  <link rel="stylesheet" href="css/portada.min.css?v=fcb7ea85c1f13afb" integrity="sha256-/LfqhcHxOvtZBEmFXeet5e9fj5FoMQRzgjahLKsbN+U=">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -232,6 +233,9 @@
           <img class="hero-brand-visual" src="assets/img/logo-oficial-clean.webp?v=2" srcset="assets/img/logo-oficial-clean-384.webp?v=2 384w, assets/img/logo-oficial-clean-576.webp?v=2 576w, assets/img/logo-oficial-clean-768.webp?v=2 768w, assets/img/logo-oficial-clean.webp?v=2 1240w" sizes="(max-width: 899px) 78vw, 46vw" alt="" width="1240" height="630" fetchpriority="high" decoding="async">
         </div>
       </div>
+      <div class="hero-carro" aria-hidden="true">
+        <img src="assets/img/noche/defender.webp" srcset="assets/img/noche/defender-480.webp 480w, assets/img/noche/defender.webp 755w" sizes="43vw" alt="" width="755" height="452" decoding="async">
+      </div>
       <div class="hero-foot" aria-hidden="true">
         <div class="container">
           <span class="scroll-cue">Desliza</span>
@@ -266,6 +270,51 @@
       </div>
     </section>
 
+    <!-- ============ ESCALA: DE TAMAÑO REAL A 1:10 (js/portada.js) ============ -->
+    <!-- Es un div y no una section: los fondos de pista se reparten por nth-of-type. -->
+    <div class="escala" role="region" aria-labelledby="escala-title">
+      <div class="escala-stage">
+        <h2 class="escala-titulo" id="escala-title">
+          <span class="escala-real">A tamaño real <em>llena un garaje.</em></span>
+          <span class="escala-mini">A escala <em>cabe en tu repisa.</em></span>
+        </h2>
+        <p class="escala-ratio" aria-hidden="true">1:<b data-ratio>10</b></p>
+        <div class="escala-fila">
+          <figure class="modelo m-10" data-product="toyota-fj40">
+            <div class="modelo-cuerpo"><svg class="silueta" viewBox="0 0 943 640" aria-hidden="true"><path d="M912 7L908 5L852 6L760 3L759 0L582 0L581 3L525 5L521 7L405 10L354 9L349 11L345 18L338 52L332 55L332 62L377 63L378 68L328 78L321 87L324 88L318 127L306 179L301 189L299 205L294 212L296 218L293 227L277 229L275 220L271 218L265 202L266 195L275 195L276 178L278 176L276 155L275 181L270 180L267 172L266 175L254 175L259 180L258 189L271 222L270 228L216 235L207 241L130 258L123 263L91 273L86 280L85 314L83 316L45 316L42 326L45 343L37 353L0 352L0 361L27 365L25 401L18 403L18 429L29 436L30 441L39 438L39 445L43 449L43 454L36 458L34 462L34 469L40 469L40 474L35 478L35 483L42 487L42 491L35 496L35 500L41 506L40 518L47 523L46 535L54 541L56 550L63 553L63 558L67 562L75 565L79 570L95 576L103 576L104 579L116 583L144 587L257 587L258 582L263 582L197 574L198 559L209 556L210 546L218 543L218 530L227 528L228 524L224 518L225 513L230 513L245 526L271 529L289 523L296 528L291 541L297 549L296 562L303 567L300 575L301 579L307 587L311 588L312 594L320 597L322 605L333 609L336 614L361 621L365 625L405 627L428 623L439 617L447 617L451 608L457 609L460 606L463 596L470 596L474 592L474 582L480 581L482 578L481 565L490 564L492 560L489 547L494 546L497 541L493 535L493 528L500 527L502 523L501 518L497 515L497 510L502 506L515 509L516 513L528 516L531 520L547 524L597 527L635 525L636 523L628 519L614 517L612 511L614 507L620 507L623 504L624 498L631 493L632 485L637 484L640 480L639 471L644 468L644 457L657 456L662 464L672 470L701 474L710 472L716 465L727 465L728 476L731 478L728 492L734 497L732 503L733 508L738 512L737 522L745 528L745 533L752 537L752 541L765 550L791 556L792 561L839 557L850 554L854 550L863 550L867 542L873 541L876 532L883 530L886 518L891 514L891 502L898 500L899 493L896 490L896 485L902 483L899 470L906 467L906 460L903 458L906 444L903 442L903 438L907 432L902 423L903 413L899 408L900 400L892 392L892 388L901 387L903 379L910 379L919 389L927 391L942 381L942 366L933 357L933 243L936 225L936 201L933 191L930 88L925 87L924 82L912 72L875 63L876 58L913 56L914 51L912 48L891 47L891 17L893 15L911 14L913 12Z"/></svg>
+              <img src="assets/img/noche/fj40.webp" srcset="assets/img/noche/fj40-480.webp 480w, assets/img/noche/fj40.webp 943w" sizes="(max-width: 760px) 80vw, 42vw" alt="Toyota FJ40 en escala 1:10" width="943" height="640" loading="lazy" decoding="async">
+              <span class="faros" aria-hidden="true"></span>
+            </div>
+            <figcaption>
+              <strong>1:10</strong>
+              <button type="button" data-detail="toyota-fj40">Toyota FJ40</button>
+              <span data-price-of="toyota-fj40">$650</span>
+            </figcaption>
+          </figure>
+          <figure class="modelo m-18" data-product="redcat-ascent-118">
+            <div class="modelo-cuerpo">
+              <img src="assets/img/noche/ascent-18.webp" srcset="assets/img/noche/ascent-18-480.webp 480w, assets/img/noche/ascent-18.webp 931w" sizes="(max-width: 760px) 80vw, 42vw" alt="Redcat Ascent en escala 1:18" width="931" height="608" loading="lazy" decoding="async">
+            </div>
+            <figcaption>
+              <strong>1:18</strong>
+              <button type="button" data-detail="redcat-ascent-118">Redcat Ascent</button>
+              <span data-price-of="redcat-ascent-118">$220</span>
+            </figcaption>
+          </figure>
+          <figure class="modelo m-24" data-product="defender-124">
+            <div class="modelo-cuerpo">
+              <img src="assets/img/noche/defender-24.webp" srcset="assets/img/noche/defender-24-480.webp 480w, assets/img/noche/defender-24.webp 974w" sizes="(max-width: 760px) 80vw, 42vw" alt="Land Rover Defender en escala 1:24" width="974" height="643" loading="lazy" decoding="async">
+            </div>
+            <figcaption>
+              <strong>1:24</strong>
+              <button type="button" data-detail="defender-124">Land Rover Defender</button>
+              <span data-price-of="defender-124">$230</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
     <!-- ============ COLLAGE EDITORIAL ============ -->
     <section class="editorial-garage" aria-labelledby="collage-title" data-lando-horizontal>
       <div class="container">
@@ -275,23 +324,23 @@
         </div>
         <div class="collage" data-lando-htrack data-lenis-prevent-horizontal>
           <a class="collage-item c-1 reveal" data-plx="0.22" href="catalogo.html?cat=crawlers">
-            <img src="assets/img/everest-gen7-480.webp" srcset="assets/img/everest-gen7-480.webp 480w, assets/img/everest-gen7-640.webp 640w, assets/img/everest-gen7.webp 800w" sizes="(max-width: 760px) 44vw, 30vw" alt="Redcat Everest Gen7 Sport crawler 4x4" width="800" height="800" loading="lazy" decoding="async">
-            <span class="collage-caption"><strong>Crawlers</strong><small>4x4, 1/10</small></span>
+            <img src="assets/img/noche/ascent-18-480.webp" srcset="assets/img/noche/ascent-18-480.webp 480w, assets/img/noche/ascent-18.webp 931w" sizes="(max-width: 760px) 74vw, 30vw" alt="Redcat Ascent, crawler 4x4 en escala 1:18" width="931" height="608" loading="lazy" decoding="async">
+            <span class="collage-caption"><strong>Crawlers</strong><small>Ascent, 1/18</small></span>
           </a>
           <a class="collage-item c-2 reveal" data-plx="0.36" href="catalogo.html?cat=aviones">
-            <img src="assets/img/f4-phantom-480.webp" srcset="assets/img/f4-phantom-480.webp 480w, assets/img/f4-phantom-640.webp 640w, assets/img/f4-phantom.webp 800w" sizes="(max-width: 760px) 44vw, 30vw" alt="Jet RC F-4 Phantom con ducted fan" width="800" height="800" loading="lazy" decoding="async">
-            <span class="collage-caption"><strong>Aviones</strong><small>Jet, DF</small></span>
+            <img src="assets/img/noche/t28-480.webp" srcset="assets/img/noche/t28-480.webp 480w, assets/img/noche/t28.webp 758w" sizes="(max-width: 760px) 74vw, 30vw" alt="Avión RC T-28 Trojan" width="758" height="313" loading="lazy" decoding="async">
+            <span class="collage-caption"><strong>Aviones</strong><small>T-28 Trojan</small></span>
           </a>
           <a class="collage-item c-3 reveal" data-plx="0.18" data-product="golf-gti" href="catalogo.html?cat=pista">
             <img src="assets/img/golf-gti-480.webp" srcset="assets/img/golf-gti-480.webp 480w, assets/img/golf-gti-640.webp 640w, assets/img/golf-gti.webp 800w" sizes="(max-width: 760px) 44vw, 30vw" alt="Tamiya VW Golf II GTI 16V Rally" width="800" height="800" loading="lazy" decoding="async">
             <span class="collage-caption"><strong>Pista</strong><small>Golf GTI, 1/10</small></span>
           </a>
           <a class="collage-item c-4 reveal" data-plx="0.3" data-product="blade-mcx2" href="catalogo.html?cat=helis">
-            <img src="assets/img/blade-mcx2-480.webp" srcset="assets/img/blade-mcx2-480.webp 480w, assets/img/blade-mcx2-640.webp 640w, assets/img/blade-mcx2.webp 800w" sizes="(max-width: 760px) 44vw, 30vw" alt="Helicóptero Blade MCX2" width="800" height="800" loading="lazy" decoding="async">
+            <img src="assets/img/noche/mcx2-480.webp" srcset="assets/img/noche/mcx2-480.webp 480w, assets/img/noche/mcx2.webp 760w" sizes="(max-width: 760px) 74vw, 30vw" alt="Helicóptero Blade MCX2" width="760" height="503" loading="lazy" decoding="async">
             <span class="collage-caption"><strong>Helis</strong><small>MCX2, RTF</small></span>
           </a>
           <a class="collage-item c-5 reveal" data-plx="0.24" href="catalogo.html?cat=monster">
-            <img src="assets/img/volcano-epx-480.webp" srcset="assets/img/volcano-epx-480.webp 480w, assets/img/volcano-epx-640.webp 640w, assets/img/volcano-epx.webp 800w" sizes="(max-width: 760px) 44vw, 30vw" alt="Redcat Volcano EPX monster truck 4WD" width="800" height="800" loading="lazy" decoding="async">
+            <img src="assets/img/noche/volcano-480.webp" srcset="assets/img/noche/volcano-480.webp 480w, assets/img/noche/volcano.webp 950w" sizes="(max-width: 760px) 74vw, 30vw" alt="Redcat Volcano EPX monster truck 4WD" width="950" height="534" loading="lazy" decoding="async">
             <span class="collage-caption"><strong>Monster</strong><small>4WD</small></span>
           </a>
         </div>
@@ -304,7 +353,7 @@
       <div class="container feature-inner">
         <p class="feature-tag reveal">La bestia de la casa</p>
         <button class="feature-visual reveal" type="button" data-detail="tmaxx" aria-label="Ver detalle del T-Maxx Nitro 4WD">
-          <img class="feature-img" src="assets/img/tmaxx.webp" alt="Traxxas T-Maxx monster truck nitro 4WD" width="600" height="466" loading="lazy" decoding="async">
+          <img class="feature-img" src="assets/img/noche/tmaxx.webp" alt="Traxxas T-Maxx monster truck nitro 4WD" width="555" height="397" loading="lazy" decoding="async">
         </button>
         <h2 class="feature-name reveal" id="feature-title">T-Maxx<br>Nitro 4WD</h2>
         <p class="feature-price reveal">Motor nitro, arranque eléctrico <strong data-price-of="tmaxx">$800</strong></p>
@@ -548,6 +597,7 @@
   <script defer src="js/vendor/gsap.min.js?v=92bb9a96476f983d" integrity="sha256-krualkdvmD0hKivE9UyIkDnBaW3URh1ApzaGCThXD7s="></script>
 
   <script defer src="js/vendor/ScrollTrigger.min.js?v=b0b14d67b55b0c43" integrity="sha256-sLFNZ7VbDEPHVqwLEGz8sJ0IeZRfbq1kRRBlsGcpFqI="></script>
+  <script defer src="js/portada.min.js?v=5e460eaf384fde61" integrity="sha256-XkYOrzhP3mHX54QreuksI7wvzZzpmpOObx1aND65ebQ="></script>
   <script defer src="js/config.min.js?v=8397257de6e816fe" integrity="sha256-g5clfeboFv5C83stztHDPBzHzzD4k+OSL07NcQQ1ark="></script>
   <script defer src="js/data.min.js?v=d081fda1fc4eda33" integrity="sha256-0IH9ofxO2jOv2mrcy31jCUr7jp18sam3qREsRyDo8gY="></script>
   <script defer src="js/analytics.min.js?v=6b1aaf5c2808ab72" integrity="sha256-axqvXCgIq3Lc9tb0MMKiQzG/d3pnU37JjX1z4vfemyc="></script>
