@@ -24,5 +24,5 @@ test('las ocho páginas comparten el pie completo con horarios', () => {
 test('cada guía aparece en un solo tema del índice', () => {
   const listed = hubs.guias.topics.flatMap((topic) => topic.guides);
   assert.equal(new Set(listed).size, listed.length);
-  assert.deepEqual([...listed].sort(), guides.map((guide) => guide.slug).sort());
+  assert.deepEqual([...listed].sort(), guides.map((guide) => guide.path.split('/').pop()).sort());
 });
