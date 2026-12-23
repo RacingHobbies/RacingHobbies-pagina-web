@@ -212,7 +212,7 @@ if [[ -n "$missing_rel" ]]; then
 fi
 
 # Todo JavaScript que el sitio sirve, no solo los cuatro históricos:
-# `config.js`, `data.js` y `manifesto-timing-fix.js` también se descargan.
+# `config.js`, `data.js` y `scenes.js` también se descargan.
 for script in js/*.js; do
   [[ "$script" == *.min.js ]] && continue
   node --check "$script"

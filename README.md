@@ -136,7 +136,7 @@ documentación del repositorio.
 | `.github/STYLE_GUIDE.md` | Sistema de diseño, componentes, paleta y guía de estilo detallada |
 | `nginx-security-headers.conf.example` | Cabeceras listas para Nginx/OpenResty |
 | `.htaccess` | HTTPS, cabeceras, 404 y bloqueo de archivos sensibles para Apache/cPanel |
-| `VENDOR-SHA256SUMS` | Huellas SHA-256 de los bundles de terceros y del guardia anti-clickjacking |
+| `VENDOR-SHA256SUMS` | Huella SHA-256 del guardia anti-clickjacking |
 | `scripts/verify-domain-security.sh` | Comprueba SPF, DMARC, DNSSEC y presencia de CAA; no modifica DNS |
 | `scripts/security-regression.test.mjs` | Pruebas del empaquetador, reglas Apache, página 404 y verificador CAA |
 | `assets/img/` | Fotos reales de productos y logos de marcas |
