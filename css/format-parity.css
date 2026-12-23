@@ -5815,7 +5815,7 @@ body a.btn { text-decoration: none !important; }
 
 /* Ubicación en teléfono: horarios y correo a todo el ancho para que el correo
    no se parta por la mitad. */
-@media (max-width: 599px) {
+@media (max-width: 599px), (max-width: 899px) and (orientation: portrait) {
   .page-home .home-location .info-item:nth-child(3),
   .page-home .home-location .info-item:nth-child(4) { grid-column: 1 / -1 !important; }
 }
