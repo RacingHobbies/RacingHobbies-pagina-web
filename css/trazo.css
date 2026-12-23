@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Racing Hobbies Ecuador — El trazo
+   Un solo gesto para todo el sitio: una línea verde dibuja el modelo y la
+   línea se vuelve foto. De fondo, negro y una única luz.
+     1. Fondos: negro con una luz que cruza al bajar.
+     2. Nada tapa un título: cabecera y accesos se apartan al leer.
+     3. Escenas de cabecera de las páginas internas (js/trazo.js).
+     4. Cordillera de Quito sobre el pie.
+   Los !important responden a los de styles.css y format-parity.css, que fijan
+   esas mismas propiedades con !important.
+   ========================================================================== */
+
+/* ---------- 1. Fondos ---------- */
+
+html body main > section:not(.hero), html body main > .pin-spacer > section { --sector-art: none !important; --section-art: none !important; background: #000 !important; }
+html body main > section:not(.hero)::before, html body main > .pin-spacer > section::before { background: none !important; }
+html body main section.race-sector:not(.hero) > .race-atmosphere { display: none !important; }
+html body main section.race-sector:not(.hero) > .race-art { overflow: hidden; background: none !important; opacity: 1 !important; filter: none !important; }
+html body main section.race-sector:not(.hero) > .race-art::after { content: ""; position: absolute; inset: -8% -30%; background: radial-gradient(38% 46% at 66% 62%, rgba(61, 254, 64, 0.15), rgba(61, 254, 64, 0.045) 48%, transparent 74%); }
+html body main section.race-sector:nth-of-type(even):not(.hero) > .race-art::after { background: radial-gradient(38% 46% at 32% 58%, rgba(61, 254, 64, 0.13), rgba(61, 254, 64, 0.04) 48%, transparent 74%); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html body main section.race-sector:not(.hero) > .race-art::after { animation: trazo-luz linear both; animation-timeline: view(); }
+  }
+}
+@keyframes trazo-luz {
+  from { transform: translateX(-16%); }
+  to { transform: translateX(16%); }
+}
+
+/* ---------- 2. Nada tapa un título ---------- */
+
+.site-header .header-actions { transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+body:not(.menu-open):not(.cart-open) .site-header.header-away:not(.header-pide):not(:focus-within) .header-actions { opacity: 0 !important; visibility: hidden !important; transform: translateY(-140%) !important; pointer-events: none !important; }
+html body:is(.rh-rail-active, .rh-escena, .rh-carril):not(.menu-open):not(.cart-open) .site-header:not(.header-pide):not(:focus-within) :is(.logo, .header-actions) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+/* Al bajar se lee; WhatsApp y «subir» vuelven al primer gesto hacia arriba. */
+body:has(.site-header.header-away) .wa-float:not(:focus-visible), body:has(.site-header.header-away) .back-top:not(:focus-visible),
+body:is(.rh-rail-active, .rh-escena, .rh-carril) :is(.wa-float, .back-top) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+.wa-float, .back-top { transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease; }
+
+/* El ordinal de pasos y valores va sobre la foto, no encima de ella. */
+html.lando-anim body:not(.page-home) [data-lando-htrack] > .rh-hcard .rh-card-num { position: static !important; flex: none; margin: 0 !important; padding: 14px 18px 10px !important; font-size: clamp(1.6rem, 2.4vw, 2.2rem) !important; line-height: 1 !important; transform: none !important; }
+/* La etiqueta tiene su propia franja: la foto empieza debajo. */
+.prod-card:has(.prod-tag) .prod-media img { transform: translateY(5%) scale(0.86) !important; }
+/* Brillo de barrido que quedaba aparcado fuera de la ficha. */
+html.lando-anim .page-home .home-showcase .tile.rh-hcard::before { display: none !important; }
+@media (min-width: 900px) { .site-footer .footer-bottom { padding-right: 84px; } }
+@media (max-width: 899px) { .site-footer .footer-bottom { padding-bottom: 84px; } }
+
+/* ---------- 3. Escenas de cabecera ---------- */
+
+.trazo { position: relative; z-index: 1; pointer-events: none; }
+.trazo-cuerpo { position: relative; width: 100%; transform: translate3d(calc(var(--sale, 0) * var(--rumbo, -1) * 75%), 0, 0); }
+.trazo-cuerpo::before { content: ""; position: absolute; inset: 62% -6% -14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(61, 254, 64, 0.26), transparent); }
+.trazo-cuerpo img { position: relative; display: block; width: 100%; height: auto; }
+.trazo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #3dfe40; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.trazo-derecha { --rumbo: 1; }
+.trazo-dibujo svg { position: static; display: block; height: auto; stroke-width: 4; }
+.trazo-cuerpo > svg { opacity: 0; }
+
+.trazo-viva .trazo-cuerpo > svg { opacity: 1; }
+.trazo-viva path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.trazo-viva .trazo-cuerpo::before, .trazo-viva .trazo-cuerpo img { opacity: 0; }
+.trazo-on path { animation: trazo-dibuja 1.5s cubic-bezier(0.6, 0, 0.2, 1) var(--espera, 0s) both; }
+.trazo-on .trazo-cuerpo > svg { animation: trazo-apaga 0.5s linear calc(var(--espera, 0s) + 1.7s) both; }
+.trazo-on .trazo-cuerpo::before, .trazo-on .trazo-cuerpo img { animation: trazo-foto 0.5s ease calc(var(--espera, 0s) + 1.35s) both; }
+@keyframes trazo-dibuja { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes trazo-foto { from { opacity: 0; } to { opacity: 1; } }
+@keyframes trazo-apaga { from { opacity: 1; } to { opacity: 0; } }
+
+/* Taller: una línea recorre el modelo y lo revisa de punta a punta. */
+.trazo-laser { position: absolute; top: -8%; bottom: -8%; left: 0; width: 2px; background: #3dfe40; box-shadow: 0 0 22px 3px rgba(61, 254, 64, 0.55); opacity: 0; }
+.trazo-escaner.trazo-on .trazo-cuerpo img { animation: trazo-revela 1.5s cubic-bezier(0.5, 0, 0.3, 1) 1.3s both; }
+.trazo-escaner.trazo-on .trazo-cuerpo > svg { animation-delay: 2.9s; }
+.trazo-escaner.trazo-on .trazo-laser { animation: trazo-laser 1.5s cubic-bezier(0.5, 0, 0.3, 1) 1.3s both; }
+@keyframes trazo-revela { from { opacity: 1; clip-path: inset(-5% 100% -5% 0); } to { opacity: 1; clip-path: inset(-5% 0 -5% 0); } }
+@keyframes trazo-laser { 0% { left: 0; opacity: 0; } 8%, 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+
+/* Catálogo: tres modelos se relevan y se queda el último. */
+.trazo-relevo { display: grid; align-items: end; }
+.trazo-relevo .trazo-cuerpo { grid-area: 1 / 1; }
+.trazo-relevo .trazo-cuerpo:not(:last-child) { opacity: 0; }
+.trazo-relevo.trazo-viva .trazo-cuerpo:nth-child(2) { --espera: 1.5s; }
+.trazo-relevo.trazo-viva .trazo-cuerpo:nth-child(3) { --espera: 3s; }
+.trazo-relevo.trazo-on path { animation-duration: 0.9s; }
+.trazo-relevo.trazo-on .trazo-cuerpo > svg { animation-delay: calc(var(--espera, 0s) + 1s); }
+.trazo-relevo.trazo-on .trazo-cuerpo::before, .trazo-relevo.trazo-on .trazo-cuerpo img { animation-duration: 0.3s; animation-delay: calc(var(--espera, 0s) + 0.8s); }
+.trazo-relevo.trazo-on .trazo-cuerpo:not(:last-child) { animation: trazo-turno 1.75s linear var(--espera, 0s) both; }
+@keyframes trazo-turno { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Dibujos: ruta a la tienda, escudo y candado. */
+.trazo-escudo, .trazo-candado { --forma: 0.9; }
+.trazo-tenue { stroke: rgba(255, 255, 255, 0.2); }
+.trazo-dos { --espera: 0.9s; }
+.trazo-tres { --espera: 1.7s; }
+.trazo-candado .trazo-arco { transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 1.9s; }
+.trazo-candado.trazo-viva:not(.trazo-on) .trazo-arco { transform: translateY(-26px); }
+
+/* En el teléfono la escena va en el flujo: por construcción no pisa texto. */
+.page-hero .trazo { width: min(64%, calc(20svh * var(--forma, 1.6))); margin: 0 0 clamp(18px, 3svh, 30px) auto; }
+.error-page .trazo { width: min(58%, 250px); margin: 0 auto 26px; }
+.error-page .trazo-cuerpo { rotate: -9deg; }
+@media (max-width: 899px) {
+  .trazo svg { stroke-width: 6; }
+  .trazo-dibujo svg { stroke-width: 6; }
+}
+@media (max-width: 899px) and (max-height: 520px), (max-width: 899px) and (max-height: 640px) { .page-hero .trazo { display: none; } }
+@media (min-width: 900px) {
+  .page-hero > .container { position: relative; }
+  .page-hero .trazo { position: absolute; top: 0; right: 2%; width: min(40%, calc(42svh * var(--forma, 1.6))); margin: 0; }
+  /* Aquí el párrafo sube más: la escena sube con él. */
+  .page-hero .trazo-escaner, .page-hero .trazo-escudo, .page-hero .trazo-candado { top: -12svh; }
+  .error-page .trazo { margin-top: 18px; }
+}
+
+/* ---------- 4. Cordillera ---------- */
+
+.cordillera { position: relative; height: clamp(74px, 11vw, 150px); margin-bottom: clamp(22px, 3vw, 44px); overflow: hidden; pointer-events: none; }
+.cordillera svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #3dfe40; clip-path: inset(0 calc((1 - var(--trazo, 1)) * 100%) 0 0); }
+.cordillera path { vector-effect: non-scaling-stroke; stroke-width: 2; stroke-linejoin: round; }
+.cordillera i { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px 5px rgba(61, 254, 64, 0.8); }
+.site-footer.con-cordillera { border-top: 0 !important; background: #000 !important; }
+.site-footer.con-cordillera::before { display: none !important; }
