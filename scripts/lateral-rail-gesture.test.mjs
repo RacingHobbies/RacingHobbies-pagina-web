@@ -47,7 +47,9 @@ test('el gesto lateral sólo se captura mientras el carril está fijado', () => 
   // Fuera del pin el scroll pertenece a la sección vecina; no debe haber una
   // zona extendida que permita sobrepasar el cierre del carril.
   const source = mainSource();
-  assert.match(source, /const inRange = \(\) => st\.isActive;/);
+  // `isActive` es falso en reposo sobre la primera y la última ficha: ahí el
+  // dedo de lado no hacía nada. El límite se mide con el propio scroll.
+  assert.match(source, /const inRange = \(\) =>\s*window\.scrollY >= st\.start - 2 && window\.scrollY <= st\.end \+ 2;/);
   assert.doesNotMatch(source, /st\.end \+ margin\(\)/);
   // Las dos entradas del gesto, dedo y rueda, comparten ese límite.
   assert.equal((source.match(/inRange\(\)/g) || []).length, 2, "las dos entradas del gesto");
