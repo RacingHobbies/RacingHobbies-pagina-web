@@ -98,16 +98,15 @@ test('las imágenes dinámicas se resuelven desde rutas anidadas sin admitir URL
   }
 });
 
-test('el arte de secciones se resuelve desde la carpeta CSS también dentro de productos', () => {
-  const source = fs.readFileSync(root + '/js/main.js', 'utf8');
-  const helper = source.slice(source.indexOf('  function sectorArtURL('), source.indexOf('  function initAtmosphereLoading('));
-  const context = vm.createContext({
-    URL,
-    document: { baseURI: 'https://racinghobbies.net/productos/camel-defender' },
-    getComputedStyle() { return { getPropertyValue() { return 'url("../assets/img/menu-catalog.webp")'; } }; },
-  });
-  vm.runInContext(helper, context);
-  assert.equal(context.sectorArtURL({}), 'https://racinghobbies.net/assets/img/menu-catalog.webp');
+test('los recursos de las hojas se resuelven desde css/ y existen', () => {
+  for (const file of ['css/styles.css', 'css/seo.css']) {
+    const source = fs.readFileSync(root + '/' + file, 'utf8');
+    for (const [, url] of source.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+      if (url.startsWith('data:') || url.startsWith('#')) continue;
+      const { pathname } = new URL(url, 'https://racinghobbies.net/css/');
+      assert.ok(fs.existsSync(root + pathname), file + ': ' + url);
+    }
+  }
 });
 
 // Los canónicos y el sitemap declaran rutas limpias, pero los enlaces internos

@@ -113,7 +113,7 @@ documentación del repositorio.
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | Portada: hero cinético, collage accionable, T-Maxx protagonista, vitrina, marcas, deck social y ubicación real |
+| `index.html` | Portada: escena de escala, ruta de categorías, T-Maxx, vitrina, repuestos, marcas, redes y ubicación real |
 | `catalogo.html` | Catálogo con los 51 productos reales: búsqueda, filtros, orden y selección compartible |
 | `servicio-tecnico.html` | Taller: piezas, reparación, mantenimiento, diagnóstico |
 | `nosotros.html` | Historia, misión y valores (texto real de la marca) |
@@ -122,7 +122,8 @@ documentación del repositorio.
 | `css/styles.min.css` | Hoja optimizada que cargan las páginas publicadas |
 | `js/config.js` | **Teléfono y número de WhatsApp** (cambiar aquí) |
 | `js/data.js` | **Catálogo de productos** (nombres, precios, categorías, fotos) |
-| `js/main.js` | Carrito, menú inmersivo, transiciones de página, scroll inercial, modal accesible, horario vivo, mapa bajo demanda, reveals, escenas GSAP, parallax y progreso de lectura |
+| `js/main.js` | Carrito, menú, modal accesible, horario vivo, mapa bajo demanda y reveals |
+| `js/scenes.js` | Escenas de scroll de la portada (escala, ruta y T-Maxx), sin librerías |
 | `js/catalog.js` | Búsqueda sin acentos, filtros/orden, atajo `/` y selección compartible |
 | `js/contact.js` | Validación del formulario |
 | `js/analytics.js` | Capa `dataLayer` local y eventos de navegación, ecommerce y contacto |
@@ -140,7 +141,7 @@ documentación del repositorio.
 | `scripts/security-regression.test.mjs` | Pruebas del empaquetador, reglas Apache, página 404 y verificador CAA |
 | `assets/img/` | Fotos reales de productos y logos de marcas |
 | `assets/img/social/` | Pósters de los reels de Instagram que salen en "Lo que pasa en redes" |
-| `assets/fonts/` | Anton y Archivo (woff2 locales, licencia OFL) |
+| `assets/fonts/` | Dela Gothic One y Archivo (woff2 locales, licencia OFL; textos en `licenses/`) |
 | `_headers` | CSP, anti-clickjacking, permisos, HSTS y caché en Cloudflare Pages |
 | `js/frame-guard.js` | Defensa adicional de cliente contra clickjacking |
 | `.nojekyll` | Conserva compatibilidad si se publica el paquete fuera de Cloudflare Pages |
@@ -167,9 +168,8 @@ documentación del repositorio.
   (único), `name`, `cat` (slug de `RH_CATEGORIES`), `price`, `tag`
   (`"top" | "nuevo" | "oferta" | null`), `img` (ruta en `assets/img/`),
   `desc`, `specs`.
-- **Cambiar colores:** editar las variables del bloque
-  **"LANDONORRIS.COM UX SYSTEM"** al final de `css/styles.css`: `--ln-paper`,
-  `--ln-ink`, `--ln-dark`, `--ln-accent` y `--ln-line`.
+- **Cambiar colores:** editar las variables de `:root` al inicio de `css/styles.css`. Los
+  colores del terreno de la ruta están en `TRAMOS`, en `js/scenes.js`.
 - **Después de editar CSS o JS:** ejecuta
   `bash scripts/build-production.sh` para actualizar los archivos minificados
   que usa el sitio publicado.
@@ -177,7 +177,7 @@ documentación del repositorio.
   transparente, usado grande en el hero) y `assets/img/logo-mark.webp` (solo el
   óvalo, usado en header y footer).
 - **Cambiar los reels de "Lo que pasa en redes":** las 7 tarjetas viven en
-  `index.html` (bloque `.social-fan`). Cada una enlaza a un reel y muestra su
+  `index.html` (tarjetas `.deck-card`). Cada una enlaza a un reel y muestra su
   póster desde `assets/img/social/`. Para reemplazar uno, copia el enlace del
   reel en Instagram y baja su póster —Instagram lo publica en la etiqueta
   `og:image`, sin necesidad de iniciar sesión:
@@ -259,9 +259,7 @@ vistas por cambios de historial. Evita duplicar los eventos explícitos y
 recoger texto incluido en enlaces de WhatsApp. La recepción real debe
 verificarse en Analytics después de publicar y aceptar la medición.
 
-Las hojas auxiliares de estilo también se minifican durante el build; se
-mantienen sus fuentes y su orden de carga. La portada pasa de 188.719 a
-83.478 bytes de CSS auxiliar antes de compresión HTTP. Consentimiento y
+Todas las páginas cargan una sola hoja de estilo. Consentimiento y
 etiqueta se cargan con `defer`, respetando el orden previo a la capa de eventos.
 
 ## Seguridad
@@ -305,8 +303,7 @@ etiqueta se cargan con `defer`, respetando el orden previo a la capa de eventos.
   control de origen.
 - Animaciones respetan `prefers-reduced-motion`; foco visible, enlace de salto,
   regiones vivas y mensajes de error asociados a cada campo.
-- Cada sección se presenta como un sector numerado, separado por una línea de
-  meta animada; los barridos ambientales y la iluminación reactiva al puntero
-  refuerzan la atmósfera de circuito sin bloquear la interacción.
+- Las escenas de la portada usan scroll nativo y sólo trabajan mientras se ven;
+  sin JavaScript o con movimiento reducido, el mismo contenido se muestra fijo.
 - El estado “abierto/cerrado” se calcula en la zona horaria de Quito y el
   catálogo permite copiar o compartir la URL exacta de cualquier filtro.

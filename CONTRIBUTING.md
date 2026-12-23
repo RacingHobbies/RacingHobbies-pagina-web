@@ -4,10 +4,9 @@ Guía de contribución para colaboradores humanos y agentes de IA. Antes de
 cualquier cambio, lee esta guía y `AGENTS.md` (para agentes) o
 `.github/STYLE_GUIDE.md` (referencia visual y de código completa).
 
-> **Regla cero:** no rompas la estética actual. Este sitio tiene una identidad
-> visual muy definida (negro puro, verde de marca, tipografía cinética,
-> atmósfera de carreras por restraint). Cualquier cambio debe ser indistinguible
-> del trabajo existente.
+> **Regla cero:** no cambies la identidad sin pedido del propietario. El sitio
+> sigue el concepto «A escala» (verde del logo como campo, modelos recortados,
+> Dela Gothic One). Está descrito en `.github/STYLE_GUIDE.md`.
 
 ## Stack tecnológico
 
@@ -16,7 +15,7 @@ cualquier cambio, lee esta guía y `AGENTS.md` (para agentes) o
 | Markup | HTML5 estático, 8 páginas |
 | Estilos | CSS puro (variables, `clamp`, `@media`), sin preprocesadores |
 | JavaScript | Vanilla ES6+ en IIFEs con `"use strict"`, sin frameworks |
-| Fuentes | Anton (display) + Archivo variable (body), woff2 locales |
+| Fuentes | Dela Gothic One (display) + Archivo variable (body), woff2 locales |
 | Imágenes | WebP con variantes de ancho (`-480`, `-640`, full), `srcset` |
 | Build | `lightningcss-cli` (CSS) + `terser` (JS), versiones fijadas |
 | Seguridad | CSP estricta, SRI en todos los assets, hashes JSON-LD |
@@ -35,9 +34,8 @@ git checkout -b feat/descripcion-breve
 
 ### 2. Editar fuentes (nunca `.min.*`)
 
-- **CSS:** edita `css/styles.css` o los archivos auxiliares (`typography.css`,
-  `community-fix.css`, `home-responsive.css`, `format-parity.css`,
-  `cta-cards.css`). **Nunca** edites `styles.min.css`.
+- **CSS:** edita `css/styles.css`, la única hoja de las 8 páginas (`css/seo.css`
+  complementa las páginas generadas). **Nunca** edites `styles.min.css`.
 - **JS:** edita `js/<modulo>.js`. **Nunca** edites `js/<modulo>.min.js`.
 - **HTML:** edita las páginas directamente, respetando la estructura del
   `<head>` (ver `.github/STYLE_GUIDE.md`).
@@ -100,18 +98,14 @@ Usa prefijos semánticos:
 ```
 ├── index.html, catalogo.html, …   ← 8 páginas HTML
 ├── css/
-│   ├── styles.css                  ← diseño principal (variables al inicio,
-│   │                                  MODO CARRERA al final)
+│   ├── styles.css                  ← todo el diseño, por secciones numeradas
 │   ├── styles.min.css              ← generado (no editar)
-│   ├── typography.css              ← escala tipográfica global
-│   ├── community-fix.css           ← ajustes sección social
-│   ├── home-responsive.css         ← responsive portada
-│   ├── format-parity.css           ← paridad visual entre páginas
-│   └── cta-cards.css               ← tarjetas CTA
+│   └── seo.css                     ← fichas, categorías y guías generadas
 ├── js/
 │   ├── config.js                   ← teléfono/WhatsApp (editar aquí)
 │   ├── data.js                     ← catálogo de productos
-│   ├── main.js                     ← núcleo: header, carrito, reveals, GSAP
+│   ├── main.js                     ← núcleo: header, carrito, modal, reveals
+│   ├── scenes.js                   ← escenas de scroll de la portada
 │   ├── catalog.js                  ← filtros, búsqueda, orden
 │   ├── contact.js                  ← validación formulario
 │   ├── analytics.js                ← dataLayer GA4/GTM
@@ -120,7 +114,7 @@ Usa prefijos semánticos:
 │   ├── frame-guard.js              ← anti-clickjacking cliente
 │   └── *.min.js                    ← generados (no editar)
 ├── assets/
-│   ├── fonts/                      ← anton-400.woff2, archivo-var.woff2
+│   ├── fonts/                      ← dela-gothic-one-400.woff2, archivo-var.woff2
 │   ├── img/                        ← productos, logos, social
 │   └── favicon.svg
 ├── scripts/                        ← build, auditoría, empaquetado

@@ -1,28 +1,23 @@
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const styles = () => fs.readFileSync(path.join(root, 'css/format-parity.css'), 'utf8');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
-test('los titulares editoriales comparten una segunda línea de acento alineada', () => {
-  const css = styles();
+const css = read('css/styles.css');
 
-  assert.match(css, /V127 — RETÍCULA ÚNICA PARA TITULARES EDITORIALES/);
-  assert.match(
-    css,
-    /\.editorial-garage \.sec-title \.accent,[\s\S]*?\.home-showcase \.sec-title \.accent,[\s\S]*?\.home-location \.sec-title \.accent,[\s\S]*?\.service-catalog-section \.sec-title \.accent,[\s\S]*?\.service-process-section \.sec-title \.accent,[\s\S]*?\.about-values-section \.sec-title \.accent/
-  );
-  assert.match(css, /display: block !important;/);
+test('titulares, escenas y carriles comparten el mismo borde izquierdo', () => {
+  assert.match(css, /--borde: max\(var\(--margen\), calc\(50vw - 780px \+ var\(--margen\)\)\);/);
+  assert.match(css, /\.escala-stage \{ padding: [^;]*var\(--borde\)/);
+  assert.match(css, /\.escenas \.tramo-texto \{[^}]*left: var\(--borde\)/);
+  assert.match(css, /\.container \{[^}]*max-width: 1560px[^}]*padding-inline: var\(--margen\)/);
 });
 
-test('la ceja, el titular y su subrayado usan el mismo borde editorial', () => {
-  const css = styles();
-
-  assert.match(css, /--rh-editorial-heading-width: min\(100%, 42rem\);/);
-  assert.match(css, /inline-size: var\(--rh-editorial-heading-width\) !important;/);
-  assert.match(css, /margin-inline: 0 !important;/);
-  assert.match(css, /\.sec-title \.accent::after,[\s\S]*?left: 0 !important;/);
+test('cada página tiene un único h1', () => {
+  for (const page of fs.readdirSync(root).filter(file => file.endsWith('.html'))) {
+    assert.equal((read(page).match(/<h1[\s>]/g) || []).length, 1, page);
+  }
 });

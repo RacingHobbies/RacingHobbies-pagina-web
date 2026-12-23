@@ -7,16 +7,14 @@ const stylesSource = fs.readFileSync('css/styles.css', 'utf8');
 const dataSource = fs.readFileSync('js/data.js', 'utf8');
 const mainSource = fs.readFileSync('js/main.js', 'utf8');
 
-test('la tarjeta editorial de pista conserva el marco y panel del resto', () => {
-  assert.match(indexSource, /data-product="golf-gti"[\s\S]*?golf-gti-480\.webp/);
-  assert.match(
-    stylesSource,
-    /\.page-home \.editorial-garage \.collage-item\[data-product="golf-gti"\] img[\s\S]*?background:\s*transparent/
-  );
-  assert.match(
-    stylesSource,
-    /\.collage-item\[data-product="golf-gti"\] \.rh-card::after[\s\S]*?top:\s*14\.5%[\s\S]*?width:\s*82%[\s\S]*?aspect-ratio:\s*1[\s\S]*?background:\s*#fff/
-  );
+test('los modelos recortados de la portada tienen transparencia real', () => {
+  const recortes = [...indexSource.matchAll(/assets\/img\/escala\/[a-z0-9-]+\.webp/g)].map(match => match[0]);
+  assert.ok(recortes.length > 8);
+  for (const file of new Set(recortes)) {
+    const data = fs.readFileSync(file);
+    assert.equal(data.subarray(12, 16).toString(), 'VP8X', file);
+    assert.ok(data[20] & 0x10, file + ' no declara canal alfa');
+  }
 });
 
 test('los recortes transparentes usan un contrato común en todas las tarjetas', () => {
@@ -49,14 +47,9 @@ test('los recortes transparentes usan un contrato común en todas las tarjetas',
   }
   assert.match(mainSource, /card\.dataset\.imageSurface = p\.imageSurface;/);
   assert.match(mainSource, /media\.dataset\.imageSurface = p\.imageSurface;/);
-  assert.match(stylesSource, /\.tile-media\[data-image-surface="cutout"\]::before/);
-  assert.match(stylesSource, /\.prod-media\[data-image-surface="cutout"\]::before/);
+  // Un solo panel para foto y recorte: el blanco de la foto se funde con él.
   assert.match(
     stylesSource,
-    /\.tile-media\[data-image-surface="cutout"\]::before[\s\S]*?width:\s*86%[\s\S]*?height:\s*86%/
-  );
-  assert.match(
-    stylesSource,
-    /\.tile-media\[data-image-surface="cutout"\] img[\s\S]*?width:\s*82%[\s\S]*?background:\s*transparent/
+    /\.tile-media img, \.prod-media img \{[^}]*object-fit: contain[^}]*mix-blend-mode: multiply/
   );
 });
