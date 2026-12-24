@@ -2356,7 +2356,7 @@ section {
   font-weight: 800;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(242, 240, 232, 0.42);
+  color: rgba(242, 240, 232, 0.52); /* AA: 5.2:1 sobre la tarjeta */
 }
 
 .tile-name {
@@ -2397,7 +2397,7 @@ section {
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: rgba(242, 240, 232, 0.4);
+  color: rgba(242, 240, 232, 0.52);
 }
 
 .tile .add-btn {

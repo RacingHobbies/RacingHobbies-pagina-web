@@ -135,7 +135,12 @@
     return assets.length > 0 ? Array.from(new Set(assets)) : ["assets/img/logo-mark-180.webp"];
   }
 
-  function productImg(p, source) {
+  // Ancho real de la foto en la rejilla del catálogo, medido de 320 a 1920 px. Con
+  // el valor general, el teléfono creía que la foto ocupaba toda la pantalla y
+  // bajaba la de 640 px después de haber mostrado ya la de 480.
+  const CARD_SIZES = "(max-width: 600px) calc(50vw - 47px), (max-width: 1100px) 28vw, 274px";
+
+  function productImg(p, source, sizes) {
     const img = document.createElement("img");
     const asset = safeProductAsset(source || p.img);
     img.src = asset;
@@ -148,7 +153,7 @@
         asset +
         (p.id === "tmaxx" ? " 600w" : " 800w");
     }
-    img.sizes = "(max-width: 680px) 84vw, (max-width: 1100px) 44vw, 300px";
+    img.sizes = sizes || "(max-width: 680px) 84vw, (max-width: 1100px) 44vw, 300px";
     img.alt = p.name;
     img.width = p.id === "tmaxx" ? 600 : 800;
     img.height = p.id === "tmaxx" ? 466 : 800;
@@ -702,7 +707,7 @@
     );
     media.dataset.detail = p.id;
     media.dataset.imageSurface = p.imageSurface;
-    media.appendChild(productImg(p));
+    media.appendChild(productImg(p, null, dark ? null : CARD_SIZES));
     if (p.tag && !soldOut) {
       const tag = document.createElement("span");
       tag.className =
@@ -2171,15 +2176,12 @@
       // saltaba entre enlaces y para cerrar con teclado había que conocer ESC.
       const visible = [menuBtn, ...panelLinks.filter((link) => link.offsetParent !== null)];
       if (!visible.length) return;
-      const first = visible[0];
-      const last = visible[visible.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
+      // El botón y el panel están lejos en el documento: si se deja avanzar al
+      // navegador desde el botón, el foco cae en la página tapada por el menú.
+      e.preventDefault();
+      const at = visible.indexOf(document.activeElement);
+      const next = e.shiftKey ? (at <= 0 ? visible.length - 1 : at - 1) : (at + 1) % visible.length;
+      visible[next].focus({ preventScroll: true });
     });
 
   }
@@ -3681,6 +3683,23 @@
     };
     paint();
     window.addEventListener("scroll", paint, { passive: true });
+
+    // Con el teclado, la ficha enfocada puede estar fuera del encuadre: se lleva
+    // el scroll al punto del recorrido donde esa ficha se ve.
+    const cards = Array.from(sec.querySelectorAll("[data-lando-htrack] > .rh-hcard"));
+    sec.addEventListener("focusin", (event) => {
+      const at = cards.findIndex((card) => card.contains(event.target));
+      if (at < 0 || !event.target.matches(":focus-visible")) return;
+      const target = Math.round(st.start + (st.end - st.start) * (at / (total - 1)));
+      window.requestAnimationFrame(() => {
+        // El navegador también intenta acercarla desplazando la sección.
+        sec.scrollLeft = 0;
+        const box = cards[at].getBoundingClientRect();
+        if (st.isActive && box.left >= 0 && box.right <= window.innerWidth) return;
+        if (window.rhLenis) window.rhLenis.scrollTo(target, { immediate: true, force: true });
+        else window.scrollTo(0, target);
+      });
+    });
   }
 
   function initHorizontalRails(accept) {
