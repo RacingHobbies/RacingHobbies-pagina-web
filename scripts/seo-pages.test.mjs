@@ -223,7 +223,7 @@ test('las guías se enlazan desde el catálogo y responden antes de mostrar prod
     const html = pages.get(path.slice(1) + '.html');
     assert.equal(pages.get('catalogo.html').includes('href="' + path + '"'), !secondary, path);
     assert.ok(pages.get('guias.html').includes('href="' + path + '"'), path);
-    for (const [question] of content.questions) assert.ok(html.includes('<h3>' + question + '</h3>'), question);
+    for (const [question] of content.questions) assert.ok(html.includes('<h3 itemprop="name">' + question + '</h3>'), question);
     assert.ok(html.indexOf('class="seo-guide"') < html.indexOf('class="prod-grid"'), path);
   }
 });
@@ -340,4 +340,24 @@ test('las fotos de catálogo y ficha ofrecen variantes reales sin reducir el ori
   for (const [route, html] of pages) if (route.endsWith('.html')) for (const [, srcset] of html.matchAll(/ srcset="([^"]+)"/g)) {
     for (const entry of srcset.split(',')) assert.ok(fs.existsSync(root + '/' + entry.trim().split(/[ ?]/)[0].replace(/^\//, '')), route + ' ' + entry);
   }
+});
+
+test('las preguntas publicadas se declaran como FAQPage con su respuesta', () => {
+  const conPreguntas = [...pages].filter(([file, html]) => /^(?:categorias|marcas|guias|productos)\//.test(file) && html.includes('class="seo-guide"') && html.includes('<h3 itemprop="name">'));
+  assert.ok(conPreguntas.length > 100, String(conPreguntas.length));
+  for (const [file, html] of conPreguntas) {
+    const count = type => html.split(`itemtype="https://schema.org/${type}"`).length - 1;
+    assert.equal(count('FAQPage'), 1, file);
+    assert.ok(count('Question') >= 2 && count('Question') === count('Answer'), file);
+  }
+});
+
+test('las guías no repiten respuestas entre sí ni dejan precios sin resolver', () => {
+  const answers = guides.flatMap(({ content }) => content.questions.map(([, answer]) => answer));
+  assert.equal(new Set(answers).size, answers.length);
+  for (const { path } of guides) assert.doesNotMatch(pages.get(path.slice(1) + '.html'), /\{(?:precio|desde|hasta)|\$(?:Infinity|NaN)/, path);
+});
+
+test('las páginas públicas permiten vistas previas grandes en los buscadores', () => {
+  for (const [file, html] of pages) if (file.endsWith('.html') && file !== '404.html') assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large/, file);
 });

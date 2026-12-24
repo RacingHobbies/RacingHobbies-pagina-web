@@ -132,7 +132,7 @@ html body.page-seo .prod-media:has(.seo-out) img { opacity: .5 !important; trans
    la «g» y la «q» tocaban la línea de abajo. */
 html body.page-seo .seo-product-copy h1 { line-height: 1.1 !important; }
 html body.page-seo main h2 { line-height: 1.14 !important; }
-html body.page-seo main .seo-guide h3 { line-height: 1.18 !important; }
+html body.page-seo main :is(.seo-guide, .seo-hub) h3 { line-height: 1.18 !important; }
 
 /* Descripciones sin espacios (códigos de repuestos) dentro de su ficha. */
 .page-seo .prod-card .prod-body > p { overflow-wrap: anywhere; }

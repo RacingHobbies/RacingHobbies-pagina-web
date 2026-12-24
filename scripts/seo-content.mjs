@@ -7,6 +7,7 @@
 // `{desde}`, `{hasta}` y `{modelos}` se calculan con el inventario publicado,
 // así que los precios nunca quedan desfasados respecto a js/data.js.
 import { moreGuides } from './seo-guides.mjs';
+import { usageGuides } from './seo-guides-uso.mjs';
 
 export const siteName = 'Racing Hobbies Ecuador';
 
@@ -609,7 +610,7 @@ export const guides = [{
       ['¿Puedo enviar mi carro a reparar desde otra ciudad?', 'Escríbenos primero con el modelo y un video de la falla. A veces basta con enviarte un repuesto; si conviene revisarlo en el taller, coordinamos el envío. No mandes baterías sin consultarnos.'],
     ],
   },
-}, ...moreGuides.map(guide => ({ ...guide, secondary: true }))];
+}, ...[...moreGuides, ...usageGuides].map(guide => ({ ...guide, secondary: true }))];
 
 // Páginas índice. Reúnen en un solo lugar lo que antes sólo se alcanzaba por
 // los enlaces al pie de cada listado.
@@ -620,10 +621,10 @@ export const hubs = {
     intro: 'Respuestas claras a las dudas que más escuchamos en la tienda y en el taller: cómo elegir, usar, cargar, mantener y reparar un modelo a control remoto.',
     guide: 'Todas las guías',
     topics: [
-      { id: 'empezar', label: 'Para empezar', guides: ['que-carro-a-control-remoto-comprar', 'cuanto-cuesta-un-carro-a-control-remoto', 'tipos-de-carros-rc', 'escalas-rc', 'carros-a-control-remoto-para-ninos', 'regalos-control-remoto', 'como-funciona-un-carro-a-control-remoto', 'glosario-rc'] },
-      { id: 'carros', label: 'Carros y camiones', guides: ['que-es-un-crawler-rc', 'carros-rc-rapidos', 'carros-drift-a-control-remoto', 'carros-a-control-remoto-a-gasolina', 'camiones-tamiya-1-14', 'pista-para-carros-rc'] },
-      { id: 'taller', label: 'Taller y baterías', guides: ['arreglar-carro-a-control-remoto', 'mantenimiento-carro-rc', 'cargar-bateria-lipo', 'lipo-o-nimh', 'bateria-para-carro-a-control-remoto', 'motor-brushed-o-brushless', 'vincular-control-remoto-rc', 'como-armar-un-carro-rc', 'pintar-carroceria-rc'] },
-      { id: 'aire', label: 'Aviones y helicópteros', guides: ['aeromodelismo-ecuador', 'como-volar-un-avion-rc', 'como-volar-un-helicoptero-rc', 'camara-fpv-rc'] },
+      { id: 'empezar', label: 'Para empezar', guides: ['que-carro-a-control-remoto-comprar', 'cuanto-cuesta-un-carro-a-control-remoto', 'tipos-de-carros-rc', 'escalas-rc', 'carros-a-control-remoto-para-ninos', 'regalos-control-remoto', 'como-funciona-un-carro-a-control-remoto', 'primeros-pasos-carro-rc', 'mejores-marcas-carros-rc', 'glosario-rc'] },
+      { id: 'carros', label: 'Carros y camiones', guides: ['que-es-un-crawler-rc', 'carros-rc-rapidos', 'carros-drift-a-control-remoto', 'carros-a-control-remoto-a-gasolina', 'crawler-o-monster-truck', 'camiones-tamiya-1-14', 'pista-para-carros-rc', 'carros-rc-agua-lluvia-barro'] },
+      { id: 'taller', label: 'Taller y baterías', guides: ['arreglar-carro-a-control-remoto', 'mantenimiento-carro-rc', 'cargar-bateria-lipo', 'lipo-o-nimh', 'bateria-para-carro-a-control-remoto', 'motor-brushed-o-brushless', 'vincular-control-remoto-rc', 'como-armar-un-carro-rc', 'pintar-carroceria-rc', 'repuestos-para-carros-a-control-remoto', 'cuanto-dura-la-bateria-de-un-carro-rc', 'que-radio-control-comprar'] },
+      { id: 'aire', label: 'Aviones y helicópteros', guides: ['aeromodelismo-ecuador', 'primer-avion-a-control-remoto', 'avion-helicoptero-o-drone-rc', 'como-volar-un-avion-rc', 'como-volar-un-helicoptero-rc', 'camara-fpv-rc', 'radio-control-en-la-altura'] },
       { id: 'tienda', label: 'La tienda', guides: ['tienda-rc-modelismo-quito', 'envios-guayaquil-cuenca-ecuador'] },
     ],
   },

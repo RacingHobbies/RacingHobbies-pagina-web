@@ -5992,10 +5992,15 @@ html.rh-scroll-reveal.js .community-section .social-links.reveal { opacity: 1 !i
 .consent-banner .consent-banner-actions > a { padding: 8px 4px; color: #b2b2b2; }
 .consent-banner .consent-banner-actions > a:hover { color: #3dfe40; }
 @media (max-width: 680px) {
-  .consent-banner[data-consent-banner] { display: block; padding: 14px 16px; }
-  .consent-banner .consent-banner-actions { margin-top: 10px; }
-  .consent-banner .consent-banner-actions .btn { flex: 1 1 0; }
-  .consent-banner .consent-banner-actions > a { flex: 0 0 auto; padding-inline: 8px; }
+  /* Una sola franja: en tarjeta tapaba un quinto de la pantalla y el nombre de
+     las categorías. */
+  .consent-banner[data-consent-banner] { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 8px; padding: 10px 10px 8px 14px; }
+  .consent-banner .consent-banner-copy { grid-column: 1; }
+  .consent-banner .consent-banner-copy strong { display: none; }
+  .consent-banner .consent-banner-copy p { margin: 0; font-size: 0.78rem; line-height: 1.3; }
+  .consent-banner .consent-banner-actions { display: contents; }
+  .consent-banner .consent-banner-actions .btn { grid-row: 1 / 3; min-height: 44px; padding: 0 12px; font-size: 0.72rem; letter-spacing: 0.04em; }
+  .consent-banner .consent-banner-actions > a { grid-column: 1; grid-row: 2; justify-self: start; padding: 4px 0; }
 }
 @media (max-width: 899px) {
   body:has(.consent-banner:not(.is-waiting)) :is(.wa-float, .back-top) { visibility: hidden; }
