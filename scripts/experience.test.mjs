@@ -26,3 +26,9 @@ test('cada guía aparece en un solo tema del índice', () => {
   assert.equal(new Set(listed).size, listed.length);
   assert.deepEqual([...listed].sort(), guides.map((guide) => guide.path.split('/').pop()).sort());
 });
+
+test('carrito, menú, filtros y tarjetas muestran el foco del teclado', () => {
+  const css = read('css/format-parity.css');
+  assert.match(css, /:is\(\.cart-btn, \.menu-btn, \.chip, \.modal-close\):focus-visible \{ outline: 2\.5px solid/);
+  assert.match(css, /:is\(\.feature-visual, \.deck-card\):focus-visible \{ outline: 2\.5px solid/);
+});

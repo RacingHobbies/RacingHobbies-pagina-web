@@ -127,3 +127,23 @@ html body.page-seo .prod-media:has(.seo-out) img { opacity: .5 !important; trans
 @media (max-width: 720px) {
   html body.page-seo .seo-product-actions { padding-top: 1.6rem; background: linear-gradient(transparent, #000 1.5rem); }
 }
+
+/* Titulares en minúscula: con el interlineado de los rótulos en mayúscula,
+   la «g» y la «q» tocaban la línea de abajo. */
+html body.page-seo .seo-product-copy h1 { line-height: 1.1 !important; }
+html body.page-seo main h2 { line-height: 1.14 !important; }
+html body.page-seo main .seo-guide h3 { line-height: 1.18 !important; }
+
+/* Descripciones sin espacios (códigos de repuestos) dentro de su ficha. */
+.page-seo .prod-card .prod-body > p { overflow-wrap: anywhere; }
+
+/* Teléfono: si queda una ficha sola en la última fila, la ocupa entera. */
+@media (max-width: 540px) {
+  html body.page-seo .prod-grid > .prod-card:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; flex-direction: row; align-items: stretch; }
+  html body.page-seo .prod-grid > .prod-card:last-child:nth-child(odd):not(:only-child) .prod-media { flex: 0 0 44%; width: 44%; align-self: center; }
+  html body.page-seo .prod-grid > .prod-card:last-child:nth-child(odd):not(:only-child) .prod-body { flex: 1; min-width: 0; }
+}
+
+/* Las fichas se ven igual en guías, categorías y productos. */
+html body.page-seo .prod-grid .prod-card .prod-cat,
+html body.page-seo .prod-grid .prod-card .prod-body > p { color: rgba(229, 229, 229, 0.68) !important; }

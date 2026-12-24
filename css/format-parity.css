@@ -6214,3 +6214,41 @@ html body.page-catalog main > .pit-band > .container { background-size: auto !im
   .page-error .error-page .trazo { display: none; }
   .page-error .error-page { padding-block: 84px 40px !important; }
 }
+
+/* La sombra de las fichas destacadas es para modelos recortados: en una foto
+   con fondo blanco dibuja un rectángulo gris dentro de la caja. */
+html body.page-home .vitrina-grid .tile .tile-media:not([data-image-surface="cutout"]) img { filter: none; }
+
+/* La bajada de la portada no deja una palabra suelta en la última línea. */
+.page-home .hero .statement-sub { text-wrap: balance; }
+
+/* Nosotros: la tarjeta final mide lo mismo que las demás en teléfono. */
+@media (max-width: 599px) {
+  .page-about .about-vision-section .two-col { width: 100% !important; }
+}
+
+/* Modelos recortados: el mismo lienzo blanco que las fotos. El panel con
+   sombra que llevaban detrás se leía como una caja dentro de otra. */
+html body .tile-media[data-image-surface="cutout"],
+html body .prod-media[data-image-surface="cutout"] { background: #fff !important; }
+html body .is-sold-out .tile-media[data-image-surface="cutout"],
+html body .is-sold-out .prod-media[data-image-surface="cutout"] { background: #b3b3b3 !important; }
+html body .tile-media[data-image-surface="cutout"]::before,
+html body .prod-media[data-image-surface="cutout"]::before { content: none; }
+html body .tile-media[data-image-surface="cutout"] img:not(.hero-brand-visual),
+html body .prod-media[data-image-surface="cutout"] img:not(.hero-brand-visual) { width: 100% !important; height: 100% !important; }
+
+/* ---------- Foco de teclado ----------
+   En estos controles una sombra propia tapaba el anillo de `box-shadow` y no
+   se veía dónde estaba el foco. El contorno no compite con esas sombras. */
+html body :is(.cart-btn, .menu-btn, .chip, .modal-close):focus-visible { outline: 2.5px solid #3dfe40 !important; outline-offset: 4px !important; }
+html body :is(.feature-visual, .deck-card):focus-visible { outline: 2.5px solid #3dfe40 !important; outline-offset: -3px !important; }
+
+/* «Saltar al contenido» se lee entero: por encima del logotipo. */
+.skip-link:focus { z-index: 100000 !important; }
+
+/* Con el aviso de medición abierto, lo enfocado no queda debajo de él. */
+html:has(.consent-banner:not([hidden])) { scroll-padding-bottom: 120px; }
+
+/* Menú en teléfono: la marca de página actual quedaba suelta en el borde. */
+@media (max-width: 899px) { .rh-nav-link[aria-current="page"]::before { content: none; } }
