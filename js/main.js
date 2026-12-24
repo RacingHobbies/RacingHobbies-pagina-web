@@ -4551,6 +4551,10 @@
     $$("main svg path, main svg circle, main svg rect, footer svg path").forEach(
       (shape, index) => {
         if (typeof shape.getTotalLength !== "function") return;
+        // `trazo.js` y `portada.js` dirigen sus propios trazos. Miden en otra
+        // unidad: fijarles aquí el guion los dejaba enteros antes de tiempo en
+        // las cabeceras y cortados sobre el pie.
+        if (shape.closest(".trazo, .modelos-pie, .silueta, .aire-estela")) return;
         const stroke = getComputedStyle(shape).stroke;
         if (!stroke || stroke === "none" || stroke === "rgba(0, 0, 0, 0)") return;
         let length = 0;

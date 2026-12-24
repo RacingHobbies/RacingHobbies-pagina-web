@@ -58,6 +58,8 @@
     let dy = 0;
     let ancho = 1;
     let unidad = 1;
+    let inicio = 1;
+    let fin = 1;
     let pintado = -1;
     section.classList.add("escala-viva");
 
@@ -72,8 +74,13 @@
       // Centrado en el hueco que deja la franja del título.
       const apaisado = s.width > s.height && s.height <= 520;
       const banda = apaisado ? 0 : textoReal.getBoundingClientRect().bottom - s.top;
-      if (apaisado) dx = 0;
+      if (apaisado) dx += s.width * 0.21;
       dy = s.top + banda + (s.height - banda) * 0.5 - (c.top + c.height / 2);
+      // El contorno nace tan grande como quepa entero bajo la franja, sin que
+      // el título ni los bordes le corten nada, y se encoge a menos de la mitad.
+      inicio = Math.min(3.2, (s.height * 0.89 - banda) / c.height,
+        (s.width * (apaisado ? 0.52 : 0.92)) / c.width);
+      fin = Math.min(1, inicio / 2.2);
     };
 
     escena(section, medir, () => {
@@ -82,11 +89,11 @@
       llena(section, fija(section));
       if (p === pintado) return;
       pintado = p;
-      // Interpolación geométrica: el ojo percibe la escala en proporción.
-      // De 3,2 veces a 1: a «1:1» ya no cabe en pantalla y aún se reconoce.
+      // Interpolación geométrica: el ojo percibe la escala en proporción. Al
+      // apartarse para dejar sitio a los otros dos recupera su tamaño.
       const avance = paso(0.08, 0.5, p);
-      const escala = 3.2 * Math.pow(1 / 3.2, avance);
       const aparta = paso(0.64, 0.82, p);
+      const escala = inicio * Math.pow(fin / inicio, avance) * Math.pow(1 / fin, aparta);
       cuerpo.style.transform =
         "translate3d(" + (dx * (1 - aparta)).toFixed(1) + "px," + (dy * (1 - aparta)).toFixed(1) +
         "px,0) scale(" + escala.toFixed(4) + ")";

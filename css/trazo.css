@@ -76,17 +76,20 @@ html.lando-anim .page-home .home-showcase .tile.rh-hcard::before { display: none
 @keyframes trazo-revela { from { opacity: 1; clip-path: inset(-5% 100% -5% 0); } to { opacity: 1; clip-path: inset(-5% 0 -5% 0); } }
 @keyframes trazo-laser { 0% { left: 0; opacity: 0; } 8%, 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
 
-/* Catálogo: tres modelos se relevan y se queda el último. */
+/* Catálogo: tres modelos se relevan y se queda el último. Nunca hay dos a la
+   vez: cada uno está oculto hasta su turno y el siguiente empieza cuando el
+   anterior ya se apagó (1.85s de turno, 1.9s entre uno y otro). */
 .trazo-relevo { display: grid; align-items: end; }
 .trazo-relevo .trazo-cuerpo { grid-area: 1 / 1; }
-.trazo-relevo .trazo-cuerpo:not(:last-child) { opacity: 0; }
-.trazo-relevo.trazo-viva .trazo-cuerpo:nth-child(2) { --espera: 1.5s; }
-.trazo-relevo.trazo-viva .trazo-cuerpo:nth-child(3) { --espera: 3s; }
+.trazo-relevo .trazo-cuerpo:not(:last-child), .trazo-relevo.trazo-viva .trazo-cuerpo { opacity: 0; }
+.trazo-relevo.trazo-viva .trazo-cuerpo:nth-child(2) { --espera: 1.9s; }
+.trazo-relevo.trazo-viva .trazo-cuerpo:nth-child(3) { --espera: 3.8s; }
 .trazo-relevo.trazo-on path { animation-duration: 0.9s; }
-.trazo-relevo.trazo-on .trazo-cuerpo > svg { animation-delay: calc(var(--espera, 0s) + 1s); }
+.trazo-relevo.trazo-on .trazo-cuerpo > svg { animation-duration: 0.3s; animation-delay: calc(var(--espera, 0s) + 0.95s); }
 .trazo-relevo.trazo-on .trazo-cuerpo::before, .trazo-relevo.trazo-on .trazo-cuerpo img { animation-duration: 0.3s; animation-delay: calc(var(--espera, 0s) + 0.8s); }
-.trazo-relevo.trazo-on .trazo-cuerpo:not(:last-child) { animation: trazo-turno 1.75s linear var(--espera, 0s) both; }
-@keyframes trazo-turno { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
+.trazo-relevo.trazo-on .trazo-cuerpo { animation: trazo-turno 1.85s linear var(--espera, 0s) both; }
+.trazo-relevo.trazo-on .trazo-cuerpo:last-child { animation: trazo-foto 0.04s linear var(--espera, 0s) both; }
+@keyframes trazo-turno { 0% { opacity: 0; } 2%, 86% { opacity: 1; } 100% { opacity: 0; } }
 
 /* Dibujos: ruta a la tienda, escudo y candado. */
 .trazo-escudo, .trazo-candado { --forma: 0.9; }
