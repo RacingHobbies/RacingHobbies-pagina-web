@@ -14827,9 +14827,6 @@ body.rh-intro-running .hero::before {
   }
 }
 
-.page-contact .page-hero h1 .accent .rh-word + .rh-word {
-  margin-left: 0.14em;
-}
 
 /* ==========================================================================
    V47 — PÁGINAS INTERNAS / MISMO UNIVERSO QUE INICIO
@@ -16474,14 +16471,14 @@ body.rh-intro-running.page-home .hero-meta {
   opacity: 0.2;
   background-image:
     linear-gradient(90deg, rgba(0, 0, 0, 0.74), rgba(0, 0, 0, 0.28) 58%, rgba(0, 0, 0, 0.7)),
-    url("../assets/img/atmosphere/racing-line-clean.webp?v=8") !important;
+    url("../assets/img/atmosphere/racing-line-clean.webp?v=9") !important;
   background-position: center;
 }
 
 .race-sector:nth-of-type(7n + 1) {
   background-image:
     linear-gradient(90deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.62) 58%, rgba(0, 0, 0, 0.86)),
-    url("../assets/img/atmosphere/racing-line-clean.webp?v=8") !important;
+    url("../assets/img/atmosphere/racing-line-clean.webp?v=9") !important;
   background-position: center;
   background-size: cover;
 }
@@ -16665,7 +16662,7 @@ body.rh-intro-running.page-home .hero-meta {
    sin autos ni productos.
    ========================================================================== */
 .page-home main .hero {
-  --sector-art: url("../assets/img/atmosphere/racing-line-clean.webp?v=8");
+  --sector-art: url("../assets/img/atmosphere/racing-line-clean.webp?v=9");
 }
 
 .page-home main .ln-manifesto {
@@ -17783,7 +17780,7 @@ body.rh-intro-complete .statement {
 .rh-loader {
   background-image:
     linear-gradient(110deg, rgba(1, 1, 1, 0.94), rgba(5, 5, 5, 0.68) 54%, rgba(0, 0, 0, 0.9)),
-    url("../assets/img/atmosphere/racing-line-clean.webp?v=8") !important;
+    url("../assets/img/atmosphere/racing-line-clean.webp?v=9") !important;
   background-position: 50% !important;
   background-repeat: no-repeat !important;
   background-size: cover !important;
@@ -17880,7 +17877,7 @@ body.rh-intro-release .rh-loader::after {
   right: -48px !important;
   background:
     linear-gradient(110deg, rgba(1, 1, 1, 0.94), rgba(5, 5, 5, 0.68) 54%, rgba(0, 0, 0, 0.9)),
-    url("../assets/img/atmosphere/racing-line-clean.webp?v=8") center / cover no-repeat !important;
+    url("../assets/img/atmosphere/racing-line-clean.webp?v=9") center / cover no-repeat !important;
   background-color: #000000 !important;
   transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
@@ -17906,7 +17903,7 @@ body.rh-intro-release .rh-loader {
   right: -48px !important;
   background:
     linear-gradient(110deg, rgba(1, 1, 1, 0.94), rgba(5, 5, 5, 0.68) 54%, rgba(0, 0, 0, 0.9)),
-    url("../assets/img/atmosphere/racing-line-clean.webp?v=8") center / cover no-repeat !important;
+    url("../assets/img/atmosphere/racing-line-clean.webp?v=9") center / cover no-repeat !important;
   background-color: #000000 !important;
   visibility: visible !important;
   animation: none !important;
@@ -19455,7 +19452,7 @@ body .static-step-card .step-media::after {
 
 @media (max-width: 900px) {
   .page-home main .hero {
-    --sector-art: url("../assets/img/atmosphere/racing-line-clean-960.webp?v=8");
+    --sector-art: url("../assets/img/atmosphere/racing-line-clean-960.webp?v=9");
   }
 
   .page-home main .ln-manifesto {
@@ -19610,14 +19607,14 @@ body .static-step-card .step-media::after {
     opacity: 0.2;
     background-image:
       linear-gradient(90deg, rgba(0, 0, 0, 0.74), rgba(0, 0, 0, 0.28) 58%, rgba(0, 0, 0, 0.7)),
-      url("../assets/img/atmosphere/racing-line-clean-960.webp?v=8") !important;
+      url("../assets/img/atmosphere/racing-line-clean-960.webp?v=9") !important;
     background-position: center;
   }
 
   .race-sector:nth-of-type(7n + 1) {
     background-image:
       linear-gradient(90deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.62) 58%, rgba(0, 0, 0, 0.86)),
-      url("../assets/img/atmosphere/racing-line-clean-960.webp?v=8") !important;
+      url("../assets/img/atmosphere/racing-line-clean-960.webp?v=9") !important;
     background-position: center;
     background-size: cover;
   }
@@ -19700,7 +19697,7 @@ body .static-step-card .step-media::after {
   .rh-loader {
     background-image:
       linear-gradient(110deg, rgba(1, 1, 1, 0.94), rgba(5, 5, 5, 0.68) 54%, rgba(0, 0, 0, 0.9)),
-      url("../assets/img/atmosphere/racing-line-clean-960.webp?v=8") !important;
+      url("../assets/img/atmosphere/racing-line-clean-960.webp?v=9") !important;
     background-position: 50% !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
@@ -19711,7 +19708,7 @@ body .static-step-card .step-media::after {
     right: -48px !important;
     background:
       linear-gradient(110deg, rgba(1, 1, 1, 0.94), rgba(5, 5, 5, 0.68) 54%, rgba(0, 0, 0, 0.9)),
-      url("../assets/img/atmosphere/racing-line-clean-960.webp?v=8") center / cover no-repeat !important;
+      url("../assets/img/atmosphere/racing-line-clean-960.webp?v=9") center / cover no-repeat !important;
     background-color: #000000 !important;
     transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
@@ -19721,7 +19718,7 @@ body .static-step-card .step-media::after {
     right: -48px !important;
     background:
       linear-gradient(110deg, rgba(1, 1, 1, 0.94), rgba(5, 5, 5, 0.68) 54%, rgba(0, 0, 0, 0.9)),
-      url("../assets/img/atmosphere/racing-line-clean-960.webp?v=8") center / cover no-repeat !important;
+      url("../assets/img/atmosphere/racing-line-clean-960.webp?v=9") center / cover no-repeat !important;
     background-color: #000000 !important;
     visibility: visible !important;
     animation: none !important;

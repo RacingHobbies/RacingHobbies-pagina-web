@@ -5,7 +5,7 @@
      1. Fondos: negro con una luz que cruza al bajar.
      2. Nada tapa un título: cabecera y accesos se apartan al leer.
      3. Escenas de cabecera de las páginas internas (js/trazo.js).
-     4. Cordillera de Quito sobre el pie.
+     4. Modelos RC sobre el pie.
    Los !important responden a los de styles.css y format-parity.css, que fijan
    esas mismas propiedades con !important.
    ========================================================================== */
@@ -113,11 +113,15 @@ html.lando-anim .page-home .home-showcase .tile.rh-hcard::before { display: none
   .error-page .trazo { margin-top: 18px; }
 }
 
-/* ---------- 4. Cordillera ---------- */
+/* ---------- 4. Modelos RC sobre el pie ---------- */
 
-.cordillera { position: relative; height: clamp(74px, 11vw, 150px); margin-bottom: clamp(22px, 3vw, 44px); overflow: hidden; pointer-events: none; }
-.cordillera svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #3dfe40; clip-path: inset(0 calc((1 - var(--trazo, 1)) * 100%) 0 0); }
-.cordillera path { vector-effect: non-scaling-stroke; stroke-width: 2; stroke-linejoin: round; }
-.cordillera i { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px 5px rgba(61, 254, 64, 0.8); }
-.site-footer.con-cordillera { border-top: 0 !important; background: #000 !important; }
-.site-footer.con-cordillera::before { display: none !important; }
+.modelos-pie { position: relative; height: clamp(84px, 11vw, 160px); margin-bottom: clamp(12px, 2.3vw, 34px); overflow: hidden; pointer-events: none; }
+.modelos-fila { position: absolute; inset: 0 0 10px; display: flex; justify-content: space-around; align-items: flex-end; border-bottom: 2px solid #3dfe40; clip-path: inset(0 calc((1 - var(--trazo, 1)) * 100%) 0 0); }
+.modelos-fila svg { flex: none; width: auto; height: 76%; aspect-ratio: 160 / 88; overflow: visible; fill: none; stroke: #3dfe40; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.modelos-fila path { vector-effect: non-scaling-stroke; }
+.modelos-fila .modelo-helicoptero { transform: translateY(-9%); }
+.modelos-fila .modelo-avion { transform: translateY(-14%) rotate(-9deg); }
+.modelos-pie i { position: absolute; left: calc(var(--trazo, 1) * 100%); bottom: 11px; width: 7px; height: 7px; margin: 0 -3.5px -3.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px 5px rgba(61, 254, 64, 0.8); }
+@media (max-width: 899px) { .modelos-fila svg { stroke-width: 1.5; } }
+.site-footer.con-modelos { border-top: 0 !important; background: #000 !important; }
+.site-footer.con-modelos::before { display: none !important; }

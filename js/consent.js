@@ -83,11 +83,27 @@
     clearAnalyticsCookies();
     gtag("consent", "update", consentSettings("rejected"));
     removeBanner();
-    renderBanner();
+    renderBanner(true);
     window.dispatchEvent(new window.CustomEvent("rh:consent", { detail: "rejected" }));
   }
 
-  function renderBanner() {
+  // En el teléfono el aviso tapaba el logo y el titular nada más llegar. Espera
+  // al primer gesto de scroll. Hasta que se decide, la medición sigue denegada.
+  function waitForScroll(banner) {
+    const root = document.documentElement;
+    if (!window.matchMedia("(max-width: 680px)").matches) return;
+    if (root.scrollHeight - window.innerHeight < 160) return;
+    banner.classList.add("is-waiting");
+    const show = () => {
+      if (window.scrollY < 80) return;
+      banner.classList.remove("is-waiting");
+      window.removeEventListener("scroll", show);
+    };
+    window.addEventListener("scroll", show, { passive: true });
+    show();
+  }
+
+  function renderBanner(immediate) {
     if (readState() || document.querySelector("[data-consent-banner]")) return;
     const banner = document.createElement("aside");
     banner.className = "consent-banner";
@@ -96,11 +112,11 @@
     banner.setAttribute("aria-label", "Preferencias de medición");
     banner.innerHTML = [
       '<div class="consent-banner-copy">',
-      '<strong>Preferencias de medición</strong>',
-      '<p>Podemos medir el uso del sitio para mejorar la experiencia. Tú decides.</p>',
+      '<strong>¿Nos ayudas a mejorar?</strong>',
+      '<p>Medimos el uso del sitio solo si aceptas.</p>',
       '</div>',
       '<div class="consent-banner-actions">',
-      '<button class="btn btn-volt" type="button" data-consent-action="granted">Aceptar analítica</button>',
+      '<button class="btn btn-volt" type="button" data-consent-action="granted">Aceptar</button>',
       '<button class="btn btn-line" type="button" data-consent-action="rejected">Rechazar</button>',
       '<a href="/privacidad">Privacidad</a>',
       '</div>',
@@ -110,6 +126,7 @@
       if (action) setConsent(action.dataset.consentAction);
     });
     document.body.append(banner);
+    if (immediate !== true) waitForScroll(banner);
   }
 
   const state = readState();

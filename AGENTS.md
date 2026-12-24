@@ -28,7 +28,7 @@ Este documento es de lectura **obligatoria** para cualquier agente de IA (Claude
   - `css/styles.css`: Estilos principales. Variables base al inicio (`:root`), componentes y al final la capa de override **MODO CARRERA**.
   - `css/typography.css`: Jerarquía y fuentes tipográficas globales.
   - Hojas de soporte: `home-responsive.css`, `community-fix.css`, `format-parity.css`, `cta-cards.css`.
-  - `css/trazo.css` y `js/trazo.js`: fondos negros con una sola luz, escenas de contorno de las cabeceras, cordillera del pie y lo que se aparta para no tapar títulos. En las ocho páginas; `trazo.js` va antes que `portada.js`.
+  - `css/trazo.css` y `js/trazo.js`: fondos negros con una sola luz, escenas de contorno de las cabeceras, modelos RC dibujados sobre el pie y lo que se aparta para no tapar títulos. En las ocho páginas; `trazo.js` va antes que `portada.js`.
   - `css/portada.css` y `js/portada.js`: modelos recortados de la portada (`assets/img/noche/`) y las escenas de escala (1:1 a 1:10) y aire (rizo del T-28). Sólo los carga `index.html`.
   - **PROHIBIDO:** Editar directamente `css/styles.min.css`.
 - **JavaScript:**

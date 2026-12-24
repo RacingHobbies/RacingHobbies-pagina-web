@@ -2,7 +2,7 @@
    Racing Hobbies Ecuador — El trazo
      cabeceras   La línea verde dibuja el modelo y se vuelve foto; al bajar,
                  el modelo se va rodando.
-     cordillera  El perfil de Quito se dibuja sobre el pie.
+     modelos     Un 4x4, un helicóptero y un avión RC se dibujan sobre el pie.
    Expone `RHTrazo` (escena, paso, clamp) para js/portada.js. Lee el scroll sin
    tocarlo y sólo trabaja mientras la escena se ve. Sin JavaScript o con
    movimiento reducido, todo queda visible y quieto.
@@ -58,30 +58,48 @@
     });
   }
 
-  // Pichincha, el Panecillo y el Cotopaxi, de izquierda a derecha.
-  const PERFIL = [[0, 92], [70, 84], [130, 66], [175, 70], [235, 38], [262, 46], [300, 14],
-    [318, 26], [338, 20], [392, 58], [440, 54], [505, 80], [585, 88], [640, 86], [672, 66],
-    [700, 62], [728, 68], [760, 87], [850, 90], [930, 80], [985, 62], [1040, 36], [1072, 17],
-    [1098, 16], [1128, 36], [1186, 64], [1250, 82], [1330, 90], [1440, 88]];
+  // Lo que vende la tienda, de izquierda a derecha: autos, helicópteros y
+  // aviones RC. Cada lista son los trazos de un modelo en un lienzo de 160 x 88
+  // con el suelo en y = 88.
+  const MODELOS = [
+    ["auto", "M20 66H12V22Q12 18 16 18H82Q86 18 88 21L98 40H140Q146 40 146 46V66H136A18 18 0 0 0 100 66H56A18 18 0 0 0 20 66Z",
+      "M20 26H48V40H20ZM54 26H79L87 40H54ZM146 58H152M22 18L14 2",
+      "M24 73A14 14 0 1 1 52 73A14 14 0 1 1 24 73ZM104 73A14 14 0 1 1 132 73A14 14 0 1 1 104 73Z",
+      "M33 73A5 5 0 1 1 43 73A5 5 0 1 1 33 73ZM113 73A5 5 0 1 1 123 73A5 5 0 1 1 113 73Z"],
+    ["helicoptero", "M62 34H98C116 34 132 46 132 56C132 64 124 66 112 66H82C70 66 62 56 54 48L16 40L8 20H16L26 35Z",
+      "M94 41H100C111 42 121 49 123 55H94ZM84 34V20M28 20H140",
+      "M4 30A8 8 0 1 1 20 30A8 8 0 1 1 4 30ZM64 80H122Q128 80 130 75M84 66L79 80M108 66L113 80"],
+    ["avion", "M146 38V54C120 62 70 60 16 48L6 18H20L34 40L68 38H120C132 36 140 36 146 38Z",
+      "M70 38C76 25 92 22 102 28L114 38M88 24V38M62 53C78 48 102 48 114 53C102 58 78 58 62 53ZM12 42H32",
+      "M146 42L152 46L146 50M152 26V66M96 57V70M132 57V70",
+      "M90 76A6 6 0 1 1 102 76A6 6 0 1 1 90 76ZM127 75A5 5 0 1 1 137 75A5 5 0 1 1 127 75Z"]
+  ];
 
-  function initCordillera() {
+  function initModelos() {
     const footer = document.querySelector(".site-footer");
     const container = footer && footer.querySelector(".container");
     if (!container) return;
     const NS = "http://www.w3.org/2000/svg";
     const caja = document.createElement("div");
-    caja.className = "cordillera";
+    caja.className = "modelos-pie";
     caja.setAttribute("aria-hidden", "true");
-    const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 1440 100");
-    svg.setAttribute("preserveAspectRatio", "none");
-    const path = document.createElementNS(NS, "path");
-    path.setAttribute("d", "M" + PERFIL.map((p) => p.join(" ")).join("L"));
-    svg.appendChild(path);
+    const fila = document.createElement("div");
+    fila.className = "modelos-fila";
+    MODELOS.forEach(([nombre, ...trazos]) => {
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", "0 0 160 88");
+      svg.setAttribute("class", "modelo-" + nombre);
+      trazos.forEach((d) => {
+        const path = document.createElementNS(NS, "path");
+        path.setAttribute("d", d);
+        svg.appendChild(path);
+      });
+      fila.appendChild(svg);
+    });
     const punta = document.createElement("i");
-    caja.append(svg, punta);
+    caja.append(fila, punta);
     footer.insertBefore(caja, footer.firstChild);
-    footer.classList.add("con-cordillera");
+    footer.classList.add("con-modelos");
     if (quieto) {
       punta.hidden = true;
       return;
@@ -92,12 +110,6 @@
       const resta = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
       const t = Math.max(p, resta < 4 ? 1 : 0);
       caja.style.setProperty("--trazo", t.toFixed(4));
-      const x = t * 1440;
-      const i = Math.max(1, PERFIL.findIndex((punto) => punto[0] >= x));
-      const [ax, ay] = PERFIL[i - 1];
-      const [bx, by] = PERFIL[i];
-      punta.style.left = (t * 100).toFixed(2) + "%";
-      punta.style.top = (ay + ((by - ay) * (x - ax)) / (bx - ax)).toFixed(2) + "%";
       punta.style.opacity = t > 0.005 && t < 0.995 ? "1" : "0";
     });
   }
@@ -119,7 +131,7 @@
     }, { passive: true });
   }
 
-  initCordillera();
+  initModelos();
   initCarriles();
   if (!quieto) initCabeceras();
 })();

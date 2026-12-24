@@ -57,3 +57,9 @@ test('lo que mide ScrollTrigger no hereda la transición de movimiento reducido'
   assert.match(read('css/format-parity.css'), /\.pin-spacer,\s*\.pin-spacer > \*,[\s\S]*?\{\s*transition: none !important;/);
   assert.match(read('js/main.js'), /if \(Math\.abs\(real - st\.start\) > 2\) ST\.refresh\(\);/);
 });
+
+test('el pie dibuja lo que vende la tienda: auto, helicóptero y avión', () => {
+  const js = read('js/trazo.js');
+  for (const modelo of ['auto', 'helicoptero', 'avion']) assert.match(js, new RegExp(`\\["${modelo}", "M`));
+  assert.doesNotMatch(js + read('css/trazo.css'), /cordillera/i);
+});
