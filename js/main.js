@@ -1134,7 +1134,7 @@
     });
   }
 
-  /* ---------- Apertura cinematográfica (una vez por sesión) ---------- */
+  /* ---------- Apertura cinematográfica ---------- */
 
   function markMotionReady() {
     document.documentElement.classList.add("rh-motion-ready");
@@ -1146,17 +1146,11 @@
       markMotionReady();
       return;
     }
-    const KEY = "rh_start_lights_seen_v2";
-    const forcePreview = new URLSearchParams(window.location.search).get("intro") === "1";
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(KEY) === "1";
-    } catch {
-      /* sessionStorage no disponible */
-    }
-    if ((seen && !forcePreview) || REDUCED) {
+    // `apertura.js` ya decidió en la cabecera, antes del primer pintado.
+    const turn = window.RHApertura;
+    if (REDUCED || !turn || !turn.take()) {
+      document.documentElement.classList.remove("rh-intro-wait");
       document.body.classList.add("rh-intro-complete");
-      loader.classList.add("done");
       loader.remove();
       markMotionReady();
       if (!REDUCED) document.documentElement.classList.add("rh-hero-ready");
@@ -1164,11 +1158,6 @@
     }
     document.documentElement.classList.add("rh-intro-lock");
     document.body.classList.add("rh-intro-running");
-    try {
-      sessionStorage.setItem(KEY, "1");
-    } catch {
-      /* ignora */
-    }
 
     /* Las tres fases van encadenadas al final REAL de la coreografía, no a un
        reloj aparte. Antes eran `setTimeout(1820/2480/3200)` contados desde
@@ -1226,7 +1215,7 @@
       if (phase > 2) return;
       phase = 3;
       window.clearTimeout(guard);
-      document.documentElement.classList.remove("rh-intro-lock");
+      document.documentElement.classList.remove("rh-intro-lock", "rh-intro-wait");
       document.body.classList.remove("rh-intro-running", "rh-intro-reveal", "rh-intro-release");
       document.body.classList.add("rh-intro-complete");
       loader.remove();
@@ -1235,6 +1224,7 @@
       // móvil se ve realmente, en vez de terminar detrás del loader.
       document.documentElement.classList.add("rh-hero-ready");
       runMotionLayer();
+      if (turn.done) turn.done();
     };
 
     const release = () => {
@@ -1281,11 +1271,67 @@
         if (/launch/i.test(event.animationName)) handoff();
       });
     }
-    // Respaldo: si el nombre de la animación cambia o el evento no llega, el
-    // relevo se dispara igualmente en cuanto la coreografía debería haber
-    // terminado. Y un tope duro para que la apertura no pueda quedarse colgada.
-    at(choreographyLeft() + 260, handoff);
-    window.setTimeout(complete, 7000);
+
+    // La marca vuela hasta el centro real del logo de la portada, medido en
+    // este equipo, en vez de a unas coordenadas calculadas para cada formato.
+    const aimMark = () => {
+      const target = document.querySelector(".hero-machine-stage");
+      if (!mark || !target) return;
+      const to = target.getBoundingClientRect();
+      if (!to.width || !to.height) return;
+      mark.style.setProperty("--dx", (to.left + to.width / 2 - mark.offsetLeft).toFixed(1) + "px");
+      mark.style.setProperty("--dy", (to.top + to.height / 2 - mark.offsetTop).toFixed(1) + "px");
+    };
+
+    // Hasta aquí la escena está quieta en su primer cuadro. Quitar la espera es
+    // lo único que la pone en marcha, así que la animación CSS y el relevo
+    // comparten salida pase lo que pase con la red.
+    let started = false;
+    const start = () => {
+      if (started || phase > 0) return;
+      started = true;
+      window.scrollTo(0, 0);
+      aimMark();
+      document.documentElement.classList.remove("rh-intro-wait");
+      // Respaldo: si el nombre de la animación cambia o el evento no llega, el
+      // relevo se dispara igualmente en cuanto la coreografía debería haber
+      // terminado. Y un tope duro para que la apertura no pueda colgarse.
+      at(choreographyLeft() + 260, handoff);
+      window.setTimeout(complete, 7000);
+    };
+
+    // Un logo que no llega o no se puede leer no detiene la apertura para
+    // siempre: pasado el tope se abre la cortina directamente, sin una escena
+    // a medias.
+    const decoded = (img) => {
+      if (!img) return Promise.resolve();
+      return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    };
+    const visible = () => new Promise((resolve) => {
+      if (document.visibilityState !== "hidden") {
+        resolve();
+        return;
+      }
+      const check = () => {
+        if (document.visibilityState === "hidden") return;
+        document.removeEventListener("visibilitychange", check);
+        resolve();
+      };
+      document.addEventListener("visibilitychange", check);
+    });
+    const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : null;
+    const ready = Promise.all([
+      decoded(mark),
+      decoded(document.querySelector(".hero-brand-visual")),
+      fonts,
+    ]);
+    const limit = new Promise((resolve) => window.setTimeout(resolve, 3000));
+    Promise.race([ready, limit]).then(visible).then(() => {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+        if (mark && mark.complete && mark.naturalWidth) start();
+        else handoff();
+      }));
+    });
   }
 
   /* ---------- Cuándo se monta la capa de movimiento ----------
@@ -1324,9 +1370,8 @@
       runMotionLayer();
       return;
     }
-    // Red de seguridad: si la apertura no llegara a cerrarse, el sitio no puede
-    // quedarse sin scroll suave ni sin sus escenas.
-    window.setTimeout(runMotionLayer, 5000);
+    // El cierre lo garantiza `initLoader`. Montar esta capa por reloj aparte
+    // caía en mitad de la animación cuando el logo tardaba en llegar.
   }
 
   /* ---------- (Retirado) Magnetic hover en CTAs primarios ----------

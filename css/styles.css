@@ -11593,39 +11593,74 @@ body:not(.page-home) .sec-dark p {
   transform-origin: top;
 }
 
-/* Fallback navegable si JavaScript no llega a ejecutarse. */
-html:not(.js) .site-header {
+/* Cabecera navegable si JavaScript no llega a ejecutarse. `rh-js` la pone
+   `version-guard.js` antes del primer pintado y la quita si `main.js` falla:
+   mientras el programa sólo está en camino, esta cabecera no debe asomar. */
+html:not(.js):not(.rh-js) .site-header {
   position: relative !important;
   height: auto;
   background: var(--ln-paper) !important;
 }
 
-html:not(.js) .site-header .header-inner {
+html:not(.js):not(.rh-js) .site-header .header-inner {
   display: flex;
   height: auto;
   min-height: 92px;
   padding-inline: var(--ln-pad);
 }
 
-html:not(.js) .site-header .logo,
-html:not(.js) .header-actions {
+html:not(.js):not(.rh-js) .site-header .logo,
+html:not(.js):not(.rh-js) .header-actions {
   position: static;
 }
 
-html:not(.js) .main-nav {
+html:not(.js):not(.rh-js) .main-nav {
   position: static !important;
   display: block !important;
   margin-left: auto;
 }
 
-html:not(.js) .main-nav ul {
+html:not(.js):not(.rh-js) .main-nav ul {
   display: flex;
   flex-wrap: wrap;
 }
 
-html:not(.js) .menu-btn,
-html:not(.js) .cart-btn {
+html:not(.js):not(.rh-js) .menu-btn,
+html:not(.js):not(.rh-js) .cart-btn {
   display: none !important;
+}
+
+@media (max-width: 899px) {
+  html:not(.js):not(.rh-js) .site-header .header-inner {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 14px;
+  }
+
+  html:not(.js):not(.rh-js) .main-nav {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  html:not(.js):not(.rh-js) .main-nav ul {
+    flex-direction: row !important;
+    gap: 6px 18px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  html:not(.js):not(.rh-js) .main-nav a {
+    padding: 10px 0 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.4 !important;
+  }
 }
 
 /* --- Responsive móvil: controles en esquinas, logo centrado y escenas táctiles --- */

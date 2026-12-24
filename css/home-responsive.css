@@ -268,6 +268,36 @@ body.rh-intro-complete .page-home .hero-proof {
   }
 }
 
+/* La salida viaja con `transform`, no con `top/left`: así corre en el compositor
+   y no da tirones aunque la página siga montándose. `--dx/--dy` los mide
+   `initLoader` sobre el logo real; los valores de respaldo son los del formato. */
+@keyframes rh-logo-launch-v10 {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) translate(-50%, -50%) scale(1); }
+  35% { opacity: 1; transform: translate3d(0, 0, 0) translate(-50%, -50%) scale(1.08) rotate(-2deg); }
+  100% { opacity: 0.9; transform: translate3d(var(--dx, 24vw), var(--dy, 7vh), 0) translate(-50%, -50%) scale(var(--launch-scale, 0.34)); }
+}
+
+/* Turno de la apertura (`apertura.js`): en espera la escena no ha empezado, y
+   sin turno la cortina no llega a pintarse. */
+html.rh-intro-wait .rh-loader .rh-start-mark,
+html.rh-intro-wait .rh-loader .rh-start-shell,
+html.rh-intro-wait .rh-loader .rh-start-light::before,
+html.rh-intro-wait .rh-loader .rh-start-light::after,
+html.rh-intro-wait .rh-loader::after,
+html.rh-intro-wait .rh-loader {
+  animation: none !important;
+}
+
+html.rh-intro-skip .rh-loader {
+  display: none !important;
+}
+
+/* `machine-arrival` termina desplazada media altura: mientras `main.js` no
+   llegaba, el logo quedaba arriba, sobre el horario, y luego saltaba. */
+html:not(.js) .page-home .hero-machine {
+  animation: none !important;
+}
+
 /* The loader lands on the same brand center as the finished hero.
    Las duraciones y los retardos son los mismos que en escritorio (0.68s/0.08s
    de entrada y 0.56s/1.42s de salida): antes la marca salía 140 ms antes en
@@ -275,13 +305,7 @@ body.rh-intro-complete .page-home .hero-proof {
 @media (max-width: 899px) {
   .rh-start-mark {
     animation: rh-logo-arrival-v6 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both,
-      rh-logo-launch-mobile-v9 0.56s cubic-bezier(0.16, 1, 0.3, 1) 1.42s forwards !important;
-  }
-
-  @keyframes rh-logo-launch-mobile-v9 {
-    0% { top: 25%; left: 50%; opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
-    35% { opacity: 1; transform: translate(-50%, -50%) scale(1.08) rotate(-2deg); }
-    100% { top: var(--hero-launch-y, 32%); left: var(--hero-launch-x, 74%); opacity: 0.9; transform: translate(-50%, -50%) scale(0.34) rotate(0); }
+      rh-logo-launch-v10 0.56s cubic-bezier(0.16, 1, 0.3, 1) 1.42s forwards !important;
   }
 }
 
@@ -308,16 +332,9 @@ body.rh-intro-complete .page-home .hero-proof {
 
 @media (min-width: 900px) {
   .rh-start-mark {
-    --hero-launch-x: 75%;
-    --hero-launch-y: calc(26.5vh + min(24vh, 13.5vw));
+    --launch-scale: 0.44;
     animation: rh-logo-arrival-v6 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both,
-      rh-logo-launch-desktop-v9 0.56s cubic-bezier(0.16, 1, 0.3, 1) 1.42s forwards !important;
-  }
-
-  @keyframes rh-logo-launch-desktop-v9 {
-    0% { top: 23%; left: 50%; opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
-    35% { opacity: 1; transform: translate(-50%, -50%) scale(1.08) rotate(-2deg); }
-    100% { top: var(--hero-launch-y); left: var(--hero-launch-x); opacity: 0.9; transform: translate(-50%, -50%) scale(0.44) rotate(0); }
+      rh-logo-launch-v10 0.56s cubic-bezier(0.16, 1, 0.3, 1) 1.42s forwards !important;
   }
 }
 
