@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import vm from 'node:vm';
 import { guides, hubs } from './seo-content.mjs';
 
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
@@ -31,4 +32,40 @@ test('carrito, menú, filtros y tarjetas muestran el foco del teclado', () => {
   const css = read('css/format-parity.css');
   assert.match(css, /:is\(\.cart-btn, \.menu-btn, \.chip, \.modal-close\):focus-visible \{ outline: 2\.5px solid/);
   assert.match(css, /:is\(\.feature-visual, \.deck-card\):focus-visible \{ outline: 2\.5px solid/);
+});
+
+test('el arranque espera a las hojas de estilo que Safari aún no ha aplicado', () => {
+  const js = read('js/main.js');
+  const from = js.indexOf('function whenStylesReady(');
+  const to = js.indexOf('document.addEventListener("DOMContentLoaded", () => whenStylesReady(');
+  assert.ok(from > 0 && to > from);
+  const boot = (sheets) => {
+    const links = sheets.map((sheet) => ({
+      sheet, on: {}, addEventListener(type, fn) { this.on[type] = fn; },
+    }));
+    const later = [];
+    const context = vm.createContext({
+      $$: () => links,
+      window: { addEventListener: (type, fn) => later.push(fn), setTimeout: (fn) => later.push(fn) },
+    });
+    vm.runInContext(js.slice(from, to) + '; globalThis.run = whenStylesReady;', context);
+    let starts = 0;
+    context.run(() => { starts += 1; });
+    return { links, later, starts: () => starts };
+  };
+
+  assert.equal(boot([{}, {}]).starts(), 1, 'con las hojas listas arranca en el acto');
+
+  const late = boot([{}, null, null]);
+  assert.equal(late.starts(), 0);
+  late.links[1].on.load();
+  assert.equal(late.starts(), 0);
+  late.links[2].on.error();
+  assert.equal(late.starts(), 1, 'una hoja fallida no bloquea el arranque');
+  late.later.forEach((fn) => fn());
+  assert.equal(late.starts(), 1, 'arranca una sola vez');
+
+  const stuck = boot([null]);
+  stuck.later[0]();
+  assert.equal(stuck.starts(), 1, 'sin respuesta de la red también arranca');
 });

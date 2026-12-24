@@ -4773,7 +4773,37 @@
 
   /* ---------- Init ---------- */
 
-  document.addEventListener("DOMContentLoaded", () => {
+  // Safari puede dar el documento por listo antes de haber cargado las hojas de
+  // estilo. Medir entonces deja los carriles sin montar y las secciones sin su
+  // fondo, porque todavía no hay maqueta ni variables CSS que leer. Con las
+  // hojas ya aplicadas se arranca en el acto; un fallo o tres segundos de
+  // espera arrancan igual, para no dejar nunca la página sin menú ni carrito.
+  function whenStylesReady(start) {
+    const pending = $$('link[rel="stylesheet"]').filter((link) => !link.sheet);
+    let left = pending.length;
+    let started = false;
+    const go = () => {
+      if (started) return;
+      started = true;
+      start();
+    };
+    if (!left) {
+      go();
+      return;
+    }
+    const settle = () => {
+      left -= 1;
+      if (left <= 0) go();
+    };
+    pending.forEach((link) => {
+      link.addEventListener("load", settle, { once: true });
+      link.addEventListener("error", settle, { once: true });
+    });
+    window.addEventListener("load", go, { once: true });
+    window.setTimeout(go, 3000);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => whenStylesReady(() => {
     initAsyncImages();
     initLoader();
     injectGlobalUI();
@@ -4797,7 +4827,7 @@
     initTilt();
     initMagnetic();
     startMotionLayer();
-  });
+  }));
 
   window.addEventListener("storage", (e) => {
     if (e.key !== CART_KEY) return;
