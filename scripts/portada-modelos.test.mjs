@@ -31,7 +31,7 @@ test('con movimiento reducido el módulo no toca la página', () => {
 });
 
 test('los modelos recortados existen y tienen transparencia real', () => {
-  const files = new Set([...home.matchAll(/assets\/img\/noche\/[a-z0-9-]+\.webp/g)].map(m => m[0]));
+  const files = new Set([...home.matchAll(/assets\/img\/recortes\/[a-z0-9-]+\.webp/g)].map(m => m[0]));
   assert.ok(files.size >= 12);
   for (const file of files) {
     const data = fs.readFileSync(new URL('../' + file, import.meta.url));
@@ -70,4 +70,27 @@ test('la frase de la portada no sale cortada por la izquierda en compacto', () =
 
 test('el logo del inicio no lleva sombras de filtro: se repintaban al bajar', () => {
   assert.match(read('css/portada.css'), /\.hero-brand-visual\.hero-brand-visual \{ filter: none !important;/);
+});
+
+test('los dibujos del sitio los dirige sólo su propio módulo', () => {
+  // El trazado general fijaba otro guion: contornos enteros antes de tiempo en
+  // las cabeceras y modelos del pie con líneas cortadas.
+  assert.match(read('js/main.js'), /shape\.closest\("\.trazo, \.modelos-pie, \.silueta, \.aire-estela"\)\) return;/);
+});
+
+test('los modelos del catálogo se relevan sin coincidir en pantalla', () => {
+  const trazo = read('css/trazo.css');
+  const turno = Number(trazo.match(/animation: trazo-turno ([\d.]+)s/)[1]);
+  const esperas = [...trazo.matchAll(/trazo-relevo\.trazo-viva \.trazo-cuerpo:nth-child\((\d)\) \{ --espera: ([\d.]+)s/g)];
+  assert.equal(esperas.length, 2);
+  for (const [, n, espera] of esperas) assert.ok(Number(espera) >= turno * (n - 1), n);
+  assert.match(trazo, /@keyframes trazo-turno \{ 0% \{ opacity: 0; \}/);
+});
+
+test('cada contorno mide lo mismo que la foto en la que se convierte', () => {
+  for (const page of ['index', 'catalogo', 'servicio-tecnico', 'nosotros', '404']) {
+    const pairs = [...read(page + '.html').matchAll(/<svg[^>]*viewBox="0 0 (\d+) (\d+)"[^>]*><path[^>]*><\/svg>\s*<img src="\/?(assets\/img\/recortes\/[^"]+)"[^>]*width="(\d+)" height="(\d+)"/g)];
+    assert.ok(pairs.length, page);
+    for (const [, vw, vh, , w, h] of pairs) assert.deepEqual([vw, vh], [w, h], page);
+  }
 });
