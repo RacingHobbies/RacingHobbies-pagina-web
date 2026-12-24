@@ -69,3 +69,36 @@ test('el arranque espera a las hojas de estilo que Safari aún no ha aplicado', 
   stuck.later[0]();
   assert.equal(stuck.starts(), 1, 'sin respuesta de la red también arranca');
 });
+
+test('una mezcla de versiones se recupera sola y nunca entra en bucle', () => {
+  const source = read('js/version-guard.js');
+  const load = (store, { onLine = true } = {}) => {
+    let onError;
+    let reloads = 0;
+    const window = {
+      addEventListener: (type, fn) => { if (type === 'error') onError = fn; },
+      setTimeout: (fn) => fn(),
+    };
+    window.top = window;
+    window.self = window;
+    vm.runInNewContext(source, {
+      window, URL, Date, JSON, navigator: { onLine }, document: {},
+      location: { href: 'https://racinghobbies.net/', origin: 'https://racinghobbies.net', reload: () => { reloads += 1; } },
+      sessionStorage: { getItem: (key) => store[key] ?? null, setItem: (key, value) => { store[key] = value; } },
+    });
+    return { fail: (target) => { onError({ target }); return reloads; } };
+  };
+  const css = { tagName: 'LINK', rel: 'stylesheet', integrity: 'sha256-x', href: 'https://racinghobbies.net/css/styles.min.css' };
+
+  const store = {};
+  assert.equal(load(store).fail(css), 1);
+  assert.equal(load(store).fail(css), 1);
+  assert.equal(load(store).fail(css), 0, 'al tercer fallo seguido se detiene');
+
+  const page = load({});
+  page.fail(css);
+  assert.equal(page.fail(css), 1, 'varios archivos fallidos piden una sola recarga');
+  assert.equal(load({}).fail({ tagName: 'IMG', src: 'https://racinghobbies.net/a.webp' }), 0);
+  assert.equal(load({}).fail({ tagName: 'SCRIPT', integrity: 'x', src: 'https://static.cloudflareinsights.com/beacon.min.js' }), 0);
+  assert.equal(load({}, { onLine: false }).fail(css), 0, 'sin conexión no recarga');
+});

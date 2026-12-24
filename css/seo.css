@@ -147,3 +147,8 @@ html body.page-seo main :is(.seo-guide, .seo-hub) h3 { line-height: 1.18 !import
 /* Las fichas se ven igual en guías, categorías y productos. */
 html body.page-seo .prod-grid .prod-card .prod-cat,
 html body.page-seo .prod-grid .prod-card .prod-body > p { color: rgba(229, 229, 229, 0.68) !important; }
+
+/* Tableta: el botón del encabezado mide lo que su texto. */
+@media (min-width: 600px) {
+  html body.page-seo .page-hero .btn { width: auto !important; align-self: flex-start; justify-self: start; }
+}
