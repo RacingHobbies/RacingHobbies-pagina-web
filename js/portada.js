@@ -1,6 +1,6 @@
 /* ==========================================================================
    Racing Hobbies Ecuador — Modelos de la portada
-     hero    El Defender arranca hacia la izquierda al empezar a bajar.
+     hero    El logo despega y se apaga; el Defender arranca a la izquierda.
      escala  El contorno de un FJ40 a tamaño real se encoge hasta 1:10,
              enciende los faros y se vuelve foto; llegan 1:18 y 1:24.
      tmaxx   Levanta la trompa al cruzar la pantalla.
@@ -32,10 +32,18 @@
 
   function initHero() {
     const carro = document.querySelector(".hero-carro");
-    if (!carro) return;
+    const logo = document.querySelector(".hero-machine-stage");
+    if (!carro || !logo) return;
     let alto = 1;
-    escena(carro.parentNode, () => { alto = window.innerHeight; }, () => {
+    let caja = 1;
+    escena(carro.parentNode, () => {
+      alto = window.innerHeight;
+      caja = logo.offsetHeight;
+      logo.style.setProperty("--logo-sube", ((window.innerWidth < 900 ? -0.16 : -0.42) * caja).toFixed(1) + "px");
+    }, () => {
       const p = clamp(window.scrollY / alto, 0, 1);
+      const t = clamp(p / 0.42, 0, 1);
+      logo.style.setProperty("--logo", (t * t * (3 - 2 * t)).toFixed(4));
       carro.style.transform = "translate3d(" + (p * p * -150).toFixed(2) + "%,0,0)";
     });
   }
