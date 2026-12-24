@@ -124,6 +124,27 @@ test('genera una salida Cloudflare separada sin configuración Apache', t => {
   assert.equal(fs.readFileSync(path.join(result.destination, '_routes.json'), 'utf8'), 'fixture');
 });
 
+test('cada versión de un recurso se publica con un nombre propio', t => {
+  const { root, put } = fixture(t);
+  const page = () => fs.readFileSync(path.join(root, '.cloudflare-pages/index.html'), 'utf8');
+  const name = () => page().match(/src="([^"]+)"/)[1];
+  buildRelease(root, { target: 'cloudflare' });
+  const before = name();
+  // Un `?v=` puede quedar en la caché del borde con el contenido anterior.
+  assert.match(before, /^js\/app\.[0-9a-f]{16}\.js$/);
+  assert.equal(fs.readFileSync(path.join(root, '.cloudflare-pages', before), 'utf8'), 'fixture');
+
+  put('js/app.js', 'nuevo');
+  const sri = createHash('sha256').update('nuevo').digest('base64');
+  for (const file of fs.readdirSync(root).filter(entry => entry.endsWith('.html'))) {
+    put(file, `<script src="js/app.js?v=2" integrity="sha256-${sri}"></script>`);
+  }
+  buildRelease(root, { target: 'cloudflare' });
+  assert.notEqual(name(), before);
+  assert.equal(fs.existsSync(path.join(root, '.cloudflare-pages', before)), false);
+  assert.ok(page().includes(`integrity="sha256-${sri}"`));
+});
+
 test('el paquete Apache no arrastra la configuración de rutas de Cloudflare', t => {
   const { root } = fixture(t);
   const result = buildRelease(root);

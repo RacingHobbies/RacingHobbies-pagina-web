@@ -72,8 +72,17 @@ export function buildRelease(root, options = {}) {
   const generated = generateSeoPages(root);
   for (const [file, html] of generated) snapshot.set(file, Buffer.from(html));
   let references = 0;
+  // Cada versión de un CSS o JS se publica con un nombre propio. El `?v=` no
+  // basta: el servidor lo ignora y, mientras una publicación se propaga, puede
+  // responder a la dirección nueva con el contenido anterior; la caché del
+  // borde lo guarda y el navegador lo rechaza por SRI durante horas. Un nombre
+  // que aún no existe da un 404 sin caché y `version-guard.js` lo reintenta.
+  const published = new Map(snapshot);
+  const versionedName = (relative, data) => relative.replace(/((?:\.min)?\.(?:css|js))$/,
+    '.' + createHash('sha256').update(data).digest('hex').slice(0, 16) + '$1');
   for (const page of [...snapshot.keys()].filter(file => file.endsWith('.html'))) {
     const html = snapshot.get(page).toString('utf8');
+    let output = html;
     for (const [tag] of html.matchAll(/<(?:script|link)\b[^>]*>/gi)) {
       const attr = name => tag.match(new RegExp('\\s' + name + '\\s*=\\s*(["\x27])(.*?)\\1', 'i'))?.[2];
       const isScript = /^<script\b/i.test(tag);
@@ -84,8 +93,13 @@ export function buildRelease(root, options = {}) {
       if (relative.split('/').some(part => !part || part === '.' || part === '..')) throw Error('Ruta SRI inválida: ' + relative);
       const data = snapshot.get(relative);
       if (!data || attr('integrity') !== 'sha256-' + hash(data)) throw Error('SRI incorrecto: ' + page + ' → ' + relative);
+      const versioned = versionedName(relative, data);
+      if (versioned === relative) throw Error('Recurso sin nombre versionado: ' + relative);
+      published.set(versioned, data);
+      output = output.replace(tag, () => tag.replace(url, () => (url.startsWith('/') ? '/' : '') + versioned));
       references++;
     }
+    published.set(page, Buffer.from(output));
   }
 
   const staging = fs.mkdtempSync(path.join(root, '.' + workPrefix + '-staging-'));
@@ -93,7 +107,7 @@ export function buildRelease(root, options = {}) {
   let archive;
   let manifest;
   try {
-    for (const [relative, data] of snapshot) {
+    for (const [relative, data] of published) {
       const targetFile = path.join(staging, relative);
       fs.mkdirSync(path.dirname(targetFile), { recursive: true });
       fs.writeFileSync(targetFile, data, { flag: 'wx', mode: 0o644 });
@@ -119,7 +133,7 @@ export function buildRelease(root, options = {}) {
     fs.writeFileSync(manifest, JSON.stringify({
       archiveSha256: createHash('sha256').update(fs.readFileSync(archive)).digest('hex'),
       references,
-      files: Object.fromEntries([...snapshot].map(([relative, data]) => [relative, createHash('sha256').update(data).digest('hex')]))
+      files: Object.fromEntries([...published].map(([relative, data]) => [relative, createHash('sha256').update(data).digest('hex')]))
     }, null, 2) + '\n', { flag: 'wx', mode: 0o644 });
     checkDestination();
     if (exists(destination)) {
@@ -140,7 +154,7 @@ export function buildRelease(root, options = {}) {
       if (backup && !exists(destination)) fs.renameSync(backup, destination);
       throw error;
     }
-    return { target, destination, backup, archive, manifest, files: snapshot.size, references };
+    return { target, destination, backup, archive, manifest, files: published.size, references };
   } catch (error) {
     // Conservar la copia de diagnóstico; no borrar datos recursivamente.
     throw Error(error.message + ' (copia de diagnóstico: ' + staging + ')');

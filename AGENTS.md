@@ -51,6 +51,7 @@ Este documento es de lectura **obligatoria** para cualquier agente de IA (Claude
 2. **Subresource Integrity (SRI):**
    - Toda etiqueta `<link rel="stylesheet">` y `<script>` en HTML lleva un atributo `integrity="sha256-..."` y parámetro `?v=...`.
    - Tras modificar cualquier archivo en `css/` o `js/`, es obligatorio correr `bash scripts/build-production.sh` para actualizar los `.min.*`, la versión de caché `?v=` y los hashes SRI.
+   - Al empaquetar, `scripts/package-production.mjs` publica cada recurso con su huella en el nombre (`js/main.<hash>.min.js`). No volver a depender sólo de `?v=`: el borde puede guardar el contenido anterior bajo la dirección nueva y SRI lo bloquea durante horas.
 3. **Manejo de Datos y XSS:**
    - Todo renderizado dinámico en JS debe usar `textContent` o escape seguro (`RH.escapeHtml`). **Nunca** inyectar cadenas no confiables directamente con `innerHTML`.
    - Los enlaces a sitios externos deben incluir `rel="noopener noreferrer"`.
