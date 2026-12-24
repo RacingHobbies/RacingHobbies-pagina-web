@@ -170,7 +170,8 @@ export function generateSeoPages(root) {
     // el formato PNG ni las dimensiones del logo cuadrado del catálogo.
     if (image) html = html.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")/g, `$1${origin}/${image}$2`)
       .replace(/(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*(")/g, (_, before, after) => before + escape(title) + after)
-      .replace(/\s*<meta property="og:image:(?:type|width|height)"[^>]*>/g, '');
+      .replace(/\s*<meta property="og:image:(?:type|width|height)"[^>]*>/g, '')
+      .replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">');
     return html;
   }
   function crumbs(category, product, group) {
@@ -202,6 +203,9 @@ export function generateSeoPages(root) {
   const hubLinks = Object.values(hubs);
   const relatedNav = group => linksNav([...relatedTo(inCategories(group), group, 14), ...hubLinks]);
   const catalogLinks = linksNav([...groups, ...guidePages].filter(group => !group.secondary));
+  // Cada bloque de preguntas se declara también como FAQPage. Va en microdatos
+  // porque un JSON-LD por página pediría su propio hash en la CSP.
+  const faq = (pairs, format = escape) => `<div itemscope itemtype="https://schema.org/FAQPage">${pairs.map(([question, answer]) => `<div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><h3 itemprop="name">${escape(question)}</h3><div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">${format(answer)}</p></div></div>`).join('')}</div>`;
   function guide(content, items) {
     if (!content.questions) return '';
     const prices = items.filter(product => priced(product) && product.availability !== 'agotado').map(product => product.price);
@@ -211,7 +215,7 @@ export function generateSeoPages(root) {
         if (!product || !priced(product)) throw Error('Precio inexistente en una guía: ' + id);
         return money(product.price);
       });
-    return `<div class="seo-guide"><h2>${escape(content.guide)}</h2>${content.questions.map(([question, answer]) => `<h3>${escape(question)}</h3><p>${nameHtml(fill(answer))}</p>`).join('')}<p>¿Tienes dudas? Visítanos en <a href="/contacto">Av. Eloy Alfaro <span class="nb">N40-413</span> y Granados, Quito</a>, o conoce nuestro <a href="/servicio-tecnico">servicio técnico RC</a>.</p></div>`;
+    return `<div class="seo-guide"><h2>${escape(content.guide)}</h2>${faq(content.questions, answer => nameHtml(fill(answer)))}<p>¿Tienes dudas? Visítanos en <a href="/contacto">Av. Eloy Alfaro <span class="nb">N40-413</span> y Granados, Quito</a>, o conoce nuestro <a href="/servicio-tecnico">servicio técnico RC</a>.</p></div>`;
   }
   function listing({ path, label, content, items, filterUrl, category, group, action = 'Filtrar y comparar', productsTitle }) {
     const inventory = `<h2>${escape(productsTitle || label + ' en el catálogo')}</h2><div class="prod-grid" itemscope itemtype="https://schema.org/ItemList">${items.map(card).join('\n')}</div>`;
@@ -288,7 +292,7 @@ export function generateSeoPages(root) {
     const showing = guidePages.filter(item => item.items.includes(product));
     const reading = [...showing, ...relatedTo(new Set([product.cat]), null, landingPages.length).filter(item => item.guide && !showing.includes(item))].slice(0, 4);
     const questions = productQuestions[product.id] || [];
-    const help = !reading.length && !questions.length ? '' : `<section class="catalog-section"><div class="container"><div class="seo-guide">${questions.length ? `<h2>Preguntas sobre ${nameHtml(product.name)}</h2>${questions.map(([question, answer]) => `<h3>${escape(question)}</h3><p>${escape(answer)}</p>`).join('')}` : ''}${reading.length ? `<p>Guías útiles: ${reading.map(item => `<a href="${item.path}">${escape(item.content.h1)}</a>`).join(' · ')}</p>` : ''}</div></div></section>`;
+    const help = !reading.length && !questions.length ? '' : `<section class="catalog-section"><div class="container"><div class="seo-guide">${questions.length ? `<h2>Preguntas sobre ${nameHtml(product.name)}</h2>${faq(questions)}` : ''}${reading.length ? `<p>Guías útiles: ${reading.map(item => `<a href="${item.path}">${escape(item.content.h1)}</a>`).join(' · ')}</p>` : ''}</div></div></section>`;
     const main = `<section class="seo-product-section"><div class="container">${crumbs(category, product)}<article class="seo-product" data-product-id="${product.id}" itemscope itemtype="https://schema.org/Product"><div class="seo-product-image" data-image-surface="${escape(product.imageSurface)}"><img itemprop="image" src="/${product.img}"${responsiveImage(product, '(max-width: 720px) calc(100vw - 28px), (max-width: 1368px) 46vw, 628px')} alt="${escape(productTitle(product))}" width="900" height="900" fetchpriority="high" decoding="async"></div><div class="seo-product-copy"><p class="kicker"><a href="${categoryPath(category)}">${escape(category.label)}</a></p><h1 itemprop="name">${nameHtml(product.name)}</h1>${product.code ? `<p>Código: <span itemprop="sku">${escape(product.code)}</span><meta itemprop="mpn" content="${escape(product.code)}"></p>` : ''}${brandLabel ? `<p itemprop="brand" itemscope itemtype="https://schema.org/Brand">Marca: ${brandPath ? `<a href="${brandPath}"><span itemprop="name">${escape(brandLabel)}</span></a>` : `<span itemprop="name">${escape(brandLabel)}</span>`}</p>` : ''}<meta itemprop="category" content="${escape(category.label)}"><p itemprop="description">${escape(product.desc)}${summary ? '. ' + escape(summary) : ''}</p>${offer}<p class="seo-stock${soldOut ? ' is-out' : ''}">${soldOut ? 'Agotado. Consulta alternativas o disponibilidad futura.' : 'Confirma disponibilidad y entrega con la tienda antes de realizar el pedido.'}</p><h2>Especificaciones</h2><ul class="seo-specs">${(product.specs || []).map(spec => `<li>${escape(spec)}</li>`).join('')}</ul><div class="seo-product-actions">${priced(product) && !soldOut ? `<button class="btn btn-volt" type="button" data-add="${product.id}">Agregar al carrito</button>` : ''}<a class="btn btn-line" href="https://wa.me/593989019836?text=${escape(encodeURIComponent(message))}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></div><ul class="seo-assurances"><li><strong>Garantía del fabricante</strong><a href="/garantia">Ver condiciones de garantía</a></li><li><strong>Taller propio</strong><a href="/servicio-tecnico">Conocer el servicio técnico RC</a></li><li><strong>Envíos a todo Ecuador</strong><a href="/guias/envios-guayaquil-cuenca-ecuador">Cómo funcionan los envíos</a></li><li><strong>Retiro en Quito</strong><a href="/contacto">Av. Eloy Alfaro <span class="nb">N40-413</span> y Granados</a></li></ul>${more}</div></article></div></section>${help}${related.length ? `<section class="catalog-section"><div class="container"><h2>También en ${escape(category.label)}</h2><div class="prod-grid">${related.map(other => card(other)).join('')}</div></div></section>` : ''}`;
     output.set('productos/' + product.id + '.html', page(productPath(product), pageTitle(productTitle(product)), description, main, product.img));
   }
