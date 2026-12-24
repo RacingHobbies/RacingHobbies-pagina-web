@@ -131,7 +131,7 @@ test('cada versión de un recurso se publica con un nombre propio', t => {
   buildRelease(root, { target: 'cloudflare' });
   const before = name();
   // Un `?v=` puede quedar en la caché del borde con el contenido anterior.
-  assert.match(before, /^js\/app\.[0-9a-f]{16}\.js$/);
+  assert.match(before, /^\/js\/app\.[0-9a-f]{16}\.js$/);
   assert.equal(fs.readFileSync(path.join(root, '.cloudflare-pages', before), 'utf8'), 'fixture');
 
   put('js/app.js', 'nuevo');
