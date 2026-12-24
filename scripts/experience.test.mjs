@@ -75,6 +75,7 @@ test('una mezcla de versiones se recupera sola y nunca entra en bucle', () => {
   const load = (store, { onLine = true } = {}) => {
     let onError;
     let reloads = 0;
+    const classes = new Set();
     const window = {
       addEventListener: (type, fn) => { if (type === 'error') onError = fn; },
       setTimeout: (fn) => fn(),
@@ -82,11 +83,11 @@ test('una mezcla de versiones se recupera sola y nunca entra en bucle', () => {
     window.top = window;
     window.self = window;
     vm.runInNewContext(source, {
-      window, URL, Date, JSON, navigator: { onLine }, document: {},
+      window, URL, Date, JSON, navigator: { onLine }, document: { documentElement: { classList: { add: (name) => classes.add(name), remove: (name) => classes.delete(name) } } },
       location: { href: 'https://racinghobbies.net/', origin: 'https://racinghobbies.net', reload: () => { reloads += 1; } },
       sessionStorage: { getItem: (key) => store[key] ?? null, setItem: (key, value) => { store[key] = value; } },
     });
-    return { fail: (target) => { onError({ target }); return reloads; } };
+    return { classes, fail: (target) => { onError({ target }); return reloads; } };
   };
   const css = { tagName: 'LINK', rel: 'stylesheet', integrity: 'sha256-x', href: 'https://racinghobbies.net/css/styles.min.css' };
 
@@ -101,4 +102,15 @@ test('una mezcla de versiones se recupera sola y nunca entra en bucle', () => {
   assert.equal(load({}).fail({ tagName: 'IMG', src: 'https://racinghobbies.net/a.webp' }), 0);
   assert.equal(load({}).fail({ tagName: 'SCRIPT', integrity: 'x', src: 'https://static.cloudflareinsights.com/beacon.min.js' }), 0);
   assert.equal(load({}, { onLine: false }).fail(css), 0, 'sin conexión no recarga');
+
+  // La cabecera de emergencia sólo aparece cuando `main.js` ya no va a llegar.
+  const main = { tagName: 'SCRIPT', integrity: 'x', src: 'https://racinghobbies.net/js/main.min.js?v=1' };
+  const tries = {};
+  for (const expected of [true, true, false]) {
+    const visit = load(tries);
+    assert.ok(visit.classes.has('rh-js'));
+    visit.fail(main);
+    assert.equal(visit.classes.has('rh-js'), expected);
+  }
+  assert.match(read('css/styles.css'), /html:not\(\.js\):not\(\.rh-js\) \.site-header \{/);
 });
