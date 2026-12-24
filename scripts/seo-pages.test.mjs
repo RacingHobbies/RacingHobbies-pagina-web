@@ -361,3 +361,22 @@ test('las guías no repiten respuestas entre sí ni dejan precios sin resolver',
 test('las páginas públicas permiten vistas previas grandes en los buscadores', () => {
   for (const [file, html] of pages) if (file.endsWith('.html') && file !== '404.html') assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large/, file);
 });
+
+test('taller, contacto y nosotros responden preguntas visibles y las declaran', () => {
+  for (const file of ['servicio-tecnico.html', 'contacto.html', 'nosotros.html']) {
+    const html = pages.get(file);
+    const count = type => html.split(`itemtype="https://schema.org/${type}"`).length - 1;
+    assert.equal(count('FAQPage'), 1, file);
+    assert.ok(count('Question') >= 4 && count('Question') === count('Answer'), file);
+    const more = html.match(/class="qa-more">.*?<\/p>/)[0];
+    for (const [, path] of more.matchAll(/href="([^"]+)"/g)) assert.ok(pages.has(path.slice(1) + '.html'), path);
+  }
+});
+
+test('cada marca responde preguntas propias', () => {
+  for (const slug of Object.keys(brandContent)) {
+    const html = pages.get('marcas/' + slug + '.html');
+    assert.ok(html.split('itemtype="https://schema.org/Question"').length - 1 >= 4, slug);
+    assert.doesNotMatch(html, /\{(?:precio|desde|hasta)|\$(?:Infinity|NaN)/, slug);
+  }
+});

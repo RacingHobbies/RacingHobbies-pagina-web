@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
-import { siteName, categoryContent, collections, brandContent, guides, hubs, productTitle } from './seo-content.mjs';
+import { siteName, categoryContent, collections, brandContent, brandQuestions, guides, hubs, productTitle } from './seo-content.mjs';
 import { productQuestions } from './seo-products.mjs';
 
 const origin = 'https://racinghobbies.net';
@@ -134,7 +134,7 @@ export function generateSeoPages(root) {
       path: '/marcas/' + slug, filterUrl: '/catalogo?brand=' + slug,
       items: products.filter(product => brandOf(product)?.slug === slug),
       label: products.map(brandOf).find(brand => brand?.slug === slug)?.label,
-      content: { title, h1: title + ' en Ecuador', intro, description },
+      content: { title, h1: title + ' en Ecuador', intro, description, ...brandQuestions[slug] },
     })),
   ];
   for (const group of groups) if (group.items.length < 4) throw Error('Colección sin inventario suficiente: ' + group.path);

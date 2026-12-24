@@ -6264,3 +6264,14 @@ html:has(.consent-banner:not([hidden])) { scroll-padding-bottom: 120px; }
 @media (orientation: landscape) and (max-height: 500px) {
   .page-home .hero .hero-meta-loc { visibility: hidden; }
 }
+
+/* Preguntas de las páginas principales: dos columnas con hairlines, sin cajas. */
+.qa-section { padding-block: clamp(4rem, 9vw, 7rem); }
+.qa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); }
+.qa-item { padding: 1.75rem 0; border-top: 1px solid var(--hair2); }
+.qa-item h3 { margin: 0 0 .75rem; font-size: 1.35rem; line-height: 1.15; }
+.qa-item p { margin: 0; color: var(--txt-dim); line-height: 1.7; }
+.qa-more { margin: 1.5rem 0 0; color: var(--txt-dim); line-height: 1.7; }
+.qa-more a { color: var(--txt); text-underline-offset: .2em; }
+.qa-more a:hover { color: var(--volt); }
+@media (max-width: 760px) { .qa-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -434,6 +434,47 @@ export const brandContent = {
   flysky: ['Radios FlySky', 'Emisoras FlySky de 2.4 GHz para carros y botes RC. Compara canales, protocolo y receptor antes de elegir.', 'Radios FlySky en Ecuador: FS-GT3B, FS-GT3C, FS-G7P+, FS-G11P y Noble NB4 Pro. Compara canales y precios en nuestra tienda de Quito.'],
 };
 
+// Preguntas por marca. Mismas reglas que las guías: catálogo o conocimiento
+// general de radiocontrol, sin prestaciones que la ficha no publique.
+export const brandQuestions = {
+  tamiya: { guide: 'Antes de elegir un Tamiya', questions: [
+    ['¿Los Tamiya vienen armados?', 'Lo habitual es que sean kits de ensamblaje: el montaje forma parte del hobby. Antes de comprar, confirma con nosotros qué trae la caja y qué electrónica necesitas aparte.'],
+    ['¿Qué es el chasis TT-02?', 'La base 4WD de escala 1/10 que comparten varios autos de la marca. Tiene suspensión independiente y admite muchas carrocerías, por eso sirve para pista y también para rally.'],
+    ['¿Qué hace una unidad multifunción?', 'Añade luces, sonido de motor y claxon a un camión 1/14. En el catálogo están la de Tractor Truck y la MFC-02 para Pick-Up.'],
+    ['¿Por dónde empiezo?', 'Por un auto 1/10 si quieres rodar pronto. Los camiones 1/14 cuestan más y se disfrutan sobre todo en el armado y los detalles. Los precios de la marca van de {desde} a {hasta}.'],
+  ] },
+  fms: { guide: 'Antes de elegir un FMS', questions: [
+    ['¿Qué escala de FMS me conviene?', 'La 1/24 para jugar en casa, la 1/18 o 1/12 para patio y parque, y la 1/10 para senderos con piedras. Al subir de escala suben también el precio y el espacio que ocupa.'],
+    ['¿Son rápidos?', 'No, y no lo buscan. Son crawlers: avanzan despacio para superar obstáculos y lucir la carrocería. Si quieres velocidad, mira los monster trucks.'],
+    ['¿Qué modelos imitan?', 'Toyota FJ40, Land Cruiser y LC80; Land Rover Defender, Discovery y Series II; y la Chevrolet K5 Blazer. Revisa en cada ficha cuáles están disponibles.'],
+    ['¿FMS también hace aviones?', 'Sí. El Ranger es su avión de iniciación, de vuelo estable y despegue corto. La ficha indica si está disponible.'],
+  ] },
+  redcat: { guide: 'Antes de elegir un Redcat', questions: [
+    ['¿Everest, Ascent o Volcano?', 'Everest y Ascent son crawlers, hechos para trepar despacio. Volcano es una familia de monster trucks para correr en tierra. El RidgeRunner queda del lado de los que corren.'],
+    ['¿Cuál es el Redcat más accesible?', 'El Volcano 16 está en {precio:volcano-16} y el Ascent 1/18 en {precio:redcat-ascent-118}. Los dos vienen listos para correr.'],
+    ['¿Qué es el Wendigo?', 'Un kit para armar un rock racer. Necesita motor y electrónica aparte, así que conviene como segundo proyecto.'],
+    ['¿Se consiguen repuestos?', 'Pregúntanos por la pieza con el modelo exacto y una foto. Te confirmamos si la tenemos, si hay una compatible o si toca pedirla.'],
+  ] },
+  'e-flite': { guide: 'Antes de elegir un E-flite', questions: [
+    ['¿Qué significa BNF en un avión E-flite?', 'Bind-N-Fly: trae motor, servos y receptor instalados, pero no el control. Necesitas un radio compatible con el protocolo del receptor, y casi siempre batería y cargador.'],
+    ['¿Qué quiere decir UMX?', 'Es la línea ultramicro: aviones muy pequeños y livianos. Los modelos Vapor vuelan lento en espacios cerrados y no llevan bien el viento.'],
+    ['¿Qué es AS3X?', 'Un sistema de estabilización con giróscopos que corrige ráfagas y movimientos bruscos. Ayuda a volar suave, pero no reemplaza la práctica.'],
+    ['¿Hay un E-flite para principiantes?', 'Un jet como el F-4 o un ala como el Stryker no son para el primer vuelo. Cuéntanos tu experiencia y te decimos si conviene esperar o empezar por otro modelo.'],
+  ] },
+  skyrc: { guide: 'Antes de elegir un SkyRC', questions: [
+    ['¿Qué cargador SkyRC necesito?', 'Si sólo usas NiMH, el eN18 de {precio:skyrc-en18} alcanza. Para LiPo de 2 a 4 celdas está el e450, de {precio:skyrc-e450}. Si cargas varias químicas, mira el S65.'],
+    ['¿Para qué sirven dos canales?', 'Para cargar dos baterías distintas a la vez, cada una con su propio ajuste. El T120 Pico y el D260 son de doble canal, y el segundo ofrece más potencia.'],
+    ['¿Por qué importa el balanceo?', 'Una LiPo tiene varias celdas en serie. El balanceador las deja al mismo voltaje, y eso evita que una se sobrecargue mientras las demás siguen incompletas.'],
+    ['¿Más vatios cargan más rápido?', 'Sólo si la batería lo permite. El límite lo pone su corriente de carga recomendada; los vatios extra sirven con baterías grandes o de más celdas.'],
+  ] },
+  flysky: { guide: 'Antes de elegir un FlySky', questions: [
+    ['¿Qué radio FlySky es bueno para empezar?', 'El GT3B, de {precio:flysky-fs-gt3b}: tres canales y alarma de bajo voltaje. El GT3C, de {precio:flysky-fs-gt3c}, incluye batería y cargador USB.'],
+    ['¿Son compatibles los receptores entre modelos?', 'Sólo si comparten protocolo. Los GT3 usan AFHDS y el G7P+ usa ANT, de modo que el receptor de uno no se empareja con el otro.'],
+    ['¿Sirven para aviones?', 'Los que tenemos son de volante, pensados para carros y botes. Para volar necesitas un radio de dos palancas.'],
+    ['¿Puedo poner un FlySky en mi carro actual?', 'Sí, si el variador y el servo se conectan a un receptor con cables separados. Si todo va en una sola placa, no se puede cambiar.'],
+  ] },
+};
+
 // Guías para búsquedas informativas que terminan en el taller o la tienda.
 // No hay guía de drones, aunque se buscan mucho: la tienda no los vende.
 export const guides = [{
