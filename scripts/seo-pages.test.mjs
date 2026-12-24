@@ -110,6 +110,18 @@ test('el arte de secciones se resuelve desde la carpeta CSS también dentro de p
   assert.equal(context.sectorArtURL({}), 'https://racinghobbies.net/assets/img/menu-catalog.webp');
 });
 
+test('el arte de secciones carga en Safari, que devuelve la ruta con signos escapados', () => {
+  const source = fs.readFileSync(root + '/js/main.js', 'utf8');
+  const helper = source.slice(source.indexOf('  function sectorArtURL('), source.indexOf('  function initAtmosphereLoading('));
+  const context = vm.createContext({
+    URL,
+    document: { baseURI: 'https://racinghobbies.net/' },
+    getComputedStyle() { return { getPropertyValue() { return String.raw`url(\.\.\/assets\/img\/atmosphere\/racing-line-clean-960\.webp\?v\=9)`; } }; },
+  });
+  vm.runInContext(helper, context);
+  assert.equal(context.sectorArtURL({}), 'https://racinghobbies.net/assets/img/atmosphere/racing-line-clean-960.webp?v=9');
+});
+
 // Los canónicos y el sitemap declaran rutas limpias, pero los enlaces internos
 // apuntaban a «pagina.html»: 134 saltos 308 que pagaba cada visita y cada
 // rastreo. El paquete publicado no debe conservar ninguno.

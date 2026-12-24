@@ -1711,8 +1711,11 @@
       style.getPropertyValue("--section-art");
     const match = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(raw.trim());
     if (!match) return "";
+    // Safari devuelve la ruta con los signos escapados (`..\/assets\/x\.webp`):
+    // sin quitar esas barras se pide una dirección que no existe.
+    const path = match[1].replace(/\\(.)/g, (_, char) => char);
     try {
-      return new URL(match[1], new URL("/css/", document.baseURI)).href;
+      return new URL(path, new URL("/css/", document.baseURI)).href;
     } catch {
       return "";
     }
@@ -1953,7 +1956,7 @@
     const navShots = [
     ["/assets/img/menu-catalog.webp?v=4", "Selección de modelos RC de catálogo"],
     ["/assets/img/menu-service.webp?v=4", "Técnico ajustando el chasis de un auto RC"],
-    ["/assets/img/menu-about.webp?v=8", "Rincón del taller de Racing Hobbies con autos RC y logo de la marca"],
+    ["/assets/img/menu-about.webp?v=9", "Rincón del taller de Racing Hobbies con autos RC y logo de la marca"],
     ["/assets/img/menu-contact.webp?v=4", "Cliente contactando a Racing Hobbies desde su teléfono"],
     ];
     navShots.forEach(([src, alt], index) => {
