@@ -92,7 +92,6 @@
   function waitForScroll(banner) {
     const root = document.documentElement;
     if (!window.matchMedia("(max-width: 680px)").matches) return;
-    if (root.scrollHeight - window.innerHeight < 160) return;
     banner.classList.add("is-waiting");
     const show = () => {
       if (window.scrollY < 80) return;
@@ -100,15 +99,21 @@
       window.removeEventListener("scroll", show);
     };
     window.addEventListener("scroll", show, { passive: true });
-    show();
+    // Medir la página aquí obligaba a calcularla entera en plena carga: se mide
+    // cuando el primer cuadro ya está pintado.
+    window.requestAnimationFrame(() => window.setTimeout(() => {
+      if (root.scrollHeight - window.innerHeight < 160) banner.classList.remove("is-waiting");
+      else show();
+    }, 0));
   }
 
   function renderBanner(immediate) {
     if (readState() || document.querySelector("[data-consent-banner]")) return;
-    const banner = document.createElement("aside");
+    const banner = document.createElement("div");
     banner.className = "consent-banner";
     banner.setAttribute("data-consent-banner", "");
-    banner.setAttribute("role", "dialog");
+    // No atrapa el foco ni bloquea la página: es una región, no un diálogo.
+    banner.setAttribute("role", "region");
     banner.setAttribute("aria-label", "Preferencias de medición");
     banner.innerHTML = [
       '<div class="consent-banner-copy">',
