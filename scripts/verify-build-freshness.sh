@@ -31,7 +31,7 @@ trap 'rm -rf "$work"' EXIT
 
 stale=0
 
-for source in config data main trazo portada catalog contact analytics consent gtm-loader frame-guard; do
+for source in config data main trazo portada catalog contact analytics consent gtm-loader frame-guard version-guard; do
   npx --yes "terser@${TERSER_VERSION}" "js/${source}.js" \
     --compress --mangle --comments false \
     --output "${work}/${source}.min.js" >/dev/null 2>&1

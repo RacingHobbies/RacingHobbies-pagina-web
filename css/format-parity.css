@@ -6257,3 +6257,10 @@ html:has(.consent-banner:not([hidden])) { scroll-padding-bottom: 120px; }
 
 /* Menú en teléfono: la marca de página actual quedaba suelta en el borde. */
 @media (max-width: 899px) { .rh-nav-link[aria-current="page"]::before { content: none; } }
+
+/* Teléfono girado: la línea «Quito, Ecuador» quedaba pegada al logotipo. La
+   ciudad ya se lee en la bajada; se conserva su hueco para que el horario
+   tampoco lo toque. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .page-home .hero .hero-meta-loc { visibility: hidden; }
+}
