@@ -4114,7 +4114,13 @@
       const index = Array.prototype.indexOf.call(line.parentElement.children, line);
       timeline.fromTo(
         line,
-        { xPercent: index % 2 ? 6 : -6, yPercent: -13, opacity: 0.25 },
+        {
+          // En compacto el margen es menor que el desplazamiento: hacia la
+          // izquierda la frase salía cortada por el borde.
+          xPercent: () => (index % 2 ? 6 : window.innerWidth < 900 ? 0 : -6),
+          yPercent: -13,
+          opacity: 0.25,
+        },
         {
           xPercent: 0,
           yPercent: 0,

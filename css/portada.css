@@ -19,7 +19,7 @@
   html body.page-home .hero .hero-machine-stage { transform: scale(0.8); }
   .hero-carro { position: absolute; z-index: 3; right: 3.5vw; bottom: 5vh; display: block; width: min(43vw, 62vh); pointer-events: none; }
   .hero-carro::before { content: ""; position: absolute; inset: 62% -14% -12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(61, 254, 64, 0.3), transparent); }
-  .hero-carro::after { content: ""; position: absolute; left: -46%; bottom: 3%; width: 62%; height: 34%; background: radial-gradient(ellipse at 100% 40%, rgba(255, 244, 214, 0.36), transparent 68%); }
+  .hero-carro::after { content: ""; position: absolute; z-index: -1; left: -46%; bottom: 3%; width: 62%; height: 34%; background: radial-gradient(ellipse at 100% 40%, rgba(255, 244, 214, 0.36), transparent 68%); }
   .hero-carro img { position: relative; width: 100%; height: auto; filter: drop-shadow(0 26px 22px rgba(0, 0, 0, 0.75)); }
 }
 
@@ -133,4 +133,15 @@ html body.page-home .feature-hero .feature-img { background: transparent !import
 }
 @media (max-height: 520px) and (min-width: 561px) {
   .aire-viva .aire-titulo { font-size: 1.9rem; }
+}
+
+/* ---------- 6. Portada ligera ----------
+   Al salir, el logo y su caja cambian de escala: con sombras de filtro y capa
+   propia se repintaban en cada fotograma (25 fps medidos; 60 sin ellas). Las
+   sombras negras no se veían sobre negro; el halo pasa a ser un degradado. */
+html body.page-home main .hero .hero-machine.hero-machine { filter: none !important; }
+html body.page-home main .hero .hero-brand-visual.hero-brand-visual { filter: none !important; will-change: auto; }
+@media (min-width: 900px) {
+  html body.page-home main .hero .hero-machine-stage.hero-machine-stage { overflow: visible !important; }
+  html body.page-home main .hero .hero-machine-stage.hero-machine-stage::before { content: ""; position: absolute; z-index: -1; inset: 50% auto auto 50%; display: block; width: 116%; height: auto; aspect-ratio: 1.75; border: 0; background: radial-gradient(closest-side, rgba(61, 254, 64, 0.22) 66%, rgba(61, 254, 64, 0.06) 84%, transparent); box-shadow: none; filter: none; opacity: 1; transform: translate(-50%, -50%); animation: none; pointer-events: none; }
 }

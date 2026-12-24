@@ -63,3 +63,11 @@ test('el pie dibuja lo que vende la tienda: auto, helicóptero y avión', () => 
   for (const modelo of ['auto', 'helicoptero', 'avion']) assert.match(js, new RegExp(`\\["${modelo}", "M`));
   assert.doesNotMatch(js + read('css/trazo.css'), /cordillera/i);
 });
+
+test('la frase de la portada no sale cortada por la izquierda en compacto', () => {
+  assert.match(read('js/main.js'), /window\.innerWidth < 900 \? 0 : -6/);
+});
+
+test('el logo del inicio no lleva sombras de filtro: se repintaban al bajar', () => {
+  assert.match(read('css/portada.css'), /\.hero-brand-visual\.hero-brand-visual \{ filter: none !important;/);
+});
