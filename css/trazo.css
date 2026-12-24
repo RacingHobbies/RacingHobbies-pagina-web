@@ -120,7 +120,7 @@ html.lando-anim .page-home .home-showcase .tile.rh-hcard::before { display: none
 
 .modelos-pie { position: relative; height: clamp(84px, 11vw, 160px); margin-bottom: clamp(12px, 2.3vw, 34px); overflow: hidden; pointer-events: none; }
 .modelos-fila { position: absolute; inset: 0 0 10px; display: flex; justify-content: space-around; align-items: flex-end; border-bottom: 2px solid #3dfe40; clip-path: inset(0 calc((1 - var(--trazo, 1)) * 100%) 0 0); }
-.modelos-fila svg { flex: none; width: auto; height: 76%; aspect-ratio: 160 / 88; overflow: visible; fill: none; stroke: #3dfe40; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.modelos-fila svg { flex: none; width: auto; height: 76%; aspect-ratio: 160 / 88; overflow: visible; fill: #000; stroke: #3dfe40; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .modelos-fila path { vector-effect: non-scaling-stroke; }
 .modelos-fila .modelo-helicoptero { transform: translateY(-9%); }
 .modelos-fila .modelo-avion { transform: translateY(-14%) rotate(-9deg); }

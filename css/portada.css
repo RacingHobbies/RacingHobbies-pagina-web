@@ -25,6 +25,19 @@
   .hero-carro img { position: relative; width: 100%; height: auto; filter: drop-shadow(0 26px 22px rgba(0, 0, 0, 0.75)); }
 }
 
+/* El logo ocupa su sitio desde el primer cuadro: antes salía 80 px más abajo,
+   sobre el carro, y subía mientras se abría la cortina. Al bajar despega: sube,
+   se recuesta hacia atrás y se apaga (js/portada.js mueve --logo de 0 a 1). */
+html body.page-home main .hero .hero-machine-stage.hero-machine-stage {
+  animation: none !important;
+  transition: none !important;
+  opacity: calc(1 - var(--logo, 0)) !important;
+  transform: perspective(900px) translate3d(0, calc(var(--logo, 0) * var(--logo-sube, -110px)), 0) rotateX(calc(var(--logo, 0) * 46deg)) scale(calc(1 + var(--logo, 0) * var(--logo-crece, 0.1))) !important;
+}
+
+/* En celular la etiqueta del horario queda justo encima: sube menos y se encoge. */
+@media (max-width: 899px) { html body.page-home main .hero .hero-machine-stage.hero-machine-stage { --logo-crece: -0.12; } }
+
 /* ---------- 2. Escala ---------- */
 
 .escala { position: relative; background: #000; color: #f4f4f4; }

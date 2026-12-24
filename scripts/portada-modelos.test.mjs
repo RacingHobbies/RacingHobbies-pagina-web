@@ -60,7 +60,7 @@ test('lo que mide ScrollTrigger no hereda la transición de movimiento reducido'
 
 test('el pie dibuja lo que vende la tienda: auto, helicóptero y avión', () => {
   const js = read('js/trazo.js');
-  for (const modelo of ['auto', 'helicoptero', 'avion']) assert.match(js, new RegExp(`\\["${modelo}", "M`));
+  for (const modelo of ['auto', 'helicoptero', 'avion']) assert.match(js, new RegExp(`\\["${modelo}",\\s+"M`));
   assert.doesNotMatch(js + read('css/trazo.css'), /cordillera/i);
 });
 
@@ -93,4 +93,18 @@ test('cada contorno mide lo mismo que la foto en la que se convierte', () => {
     assert.ok(pairs.length, page);
     for (const [, vw, vh, , w, h] of pairs) assert.deepEqual([vw, vh], [w, h], page);
   }
+});
+
+test('el logo del inicio ocupa su sitio desde el primer cuadro y despega con el scroll', () => {
+  const css = read('css/portada.css');
+  const regla = css.match(/\.hero-machine-stage\.hero-machine-stage \{\s*animation: none !important;[^}]+\}/)[0];
+  // Una transición aquí lo hacía salir sobre el carro y subir a la vista.
+  assert.match(regla, /transition: none !important;/);
+  assert.match(regla, /transform: perspective[^;]+var\(--logo, 0\)[^;]+!important;/);
+  assert.match(regla, /opacity: calc\(1 - var\(--logo, 0\)\) !important;/);
+  assert.match(read('js/portada.js'), /setProperty\("--logo", /);
+});
+
+test('las piezas de los modelos del pie tapan lo que queda detrás', () => {
+  assert.match(read('css/trazo.css'), /\.modelos-fila svg \{[^}]*fill: #000;/);
 });

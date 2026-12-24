@@ -59,20 +59,35 @@
   }
 
   // Lo que vende la tienda, de izquierda a derecha: autos, helicópteros y
-  // aviones RC. Cada lista son los trazos de un modelo en un lienzo de 160 x 88
-  // con el suelo en y = 88.
+  // aviones RC. Cada lista son las piezas de un modelo en un lienzo de 160 x 88
+  // con el suelo en y = 88. Van de atrás hacia adelante y se rellenan de negro:
+  // cada pieza tapa lo que queda detrás, así ninguna línea asoma por una unión.
+  const rueda = (x, y, r) => "M" + (x - r) + " " + y + "a" + r + " " + r + " 0 1 1 " + 2 * r + " 0a" + r + " " + r + " 0 1 1 " + -2 * r + " 0Z";
   const MODELOS = [
-    ["auto", "M20 66H12V22Q12 18 16 18H82Q86 18 88 21L98 40H140Q146 40 146 46V66H136A18 18 0 0 0 100 66H56A18 18 0 0 0 20 66Z",
-      "M20 26H48V40H20ZM54 26H79L87 40H54ZM146 58H152M22 18L14 2",
-      "M24 73A14 14 0 1 1 52 73A14 14 0 1 1 24 73ZM104 73A14 14 0 1 1 132 73A14 14 0 1 1 104 73Z",
-      "M33 73A5 5 0 1 1 43 73A5 5 0 1 1 33 73ZM113 73A5 5 0 1 1 123 73A5 5 0 1 1 113 73Z"],
-    ["helicoptero", "M62 34H98C116 34 132 46 132 56C132 64 124 66 112 66H82C70 66 62 56 54 48L16 40L8 20H16L26 35Z",
-      "M94 41H100C111 42 121 49 123 55H94ZM84 34V20M28 20H140",
-      "M4 30A8 8 0 1 1 20 30A8 8 0 1 1 4 30ZM64 80H122Q128 80 130 75M84 66L79 80M108 66L113 80"],
-    ["avion", "M146 38V54C120 62 70 60 16 48L6 18H20L34 40L68 38H120C132 36 140 36 146 38Z",
-      "M70 38C76 25 92 22 102 28L114 38M88 24V38M62 53C78 48 102 48 114 53C102 58 78 58 62 53ZM12 42H32",
-      "M146 42L152 46L146 50M152 26V66M96 57V70M132 57V70",
-      "M90 76A6 6 0 1 1 102 76A6 6 0 1 1 90 76ZM127 75A5 5 0 1 1 137 75A5 5 0 1 1 127 75Z"]
+    ["auto",
+      "M26 26L17 3", // antena
+      "M138 55H150Q152 55 152 57V60Q152 62 150 62H138Z", // parachoques
+      "M20 66H14Q12 66 12 64V22Q12 18 16 18H82Q86 18 88 21L98 40H140Q146 40 146 46V64Q146 66 144 66H136A18 18 0 0 0 100 66H56A18 18 0 0 0 20 66Z",
+      "M22 26H46Q48 26 48 28V38Q48 40 46 40H22Q20 40 20 38V28Q20 26 22 26Z",
+      "M56 26H78Q80 26 81 28L87 40H56Q54 40 54 38V28Q54 26 56 26Z",
+      rueda(38, 73, 14), rueda(118, 73, 14), rueda(38, 73, 5), rueda(118, 73, 5)],
+    ["helicoptero",
+      "M88 17V30M36 17H140", // rotor
+      "M80 40L83 25H93L96 40Z",
+      "M86 60L80 80M108 60L114 80M62 80H122Q129 80 131 74", // patines
+      "M13 32L8 13H16L20 32Z", // deriva
+      "M62 34H100C118 34 133 46 133 56C133 63 126 66 114 66H84C70 66 60 57 52 47L16 37V30Z",
+      "M96 41H101C112 42 121 48 124 54Q125 56 122 56H96Q94 56 94 54V43Q94 41 96 41Z",
+      rueda(16, 33, 8), rueda(16, 33, 1.5)],
+    ["avion",
+      "M96 50V74M132 48V74", // tren
+      rueda(96, 76, 6), rueda(132, 75, 5),
+      "M70 46C72 29 82 23 92 23C104 23 113 30 117 46Z", // cabina
+      "M92 23V46",
+      "M149 25V67", // hélice
+      "M140 38C150 38 158 42 158 46C158 50 152 52 140 54Z",
+      "M145 38.6V52.8C122 61 70 60 20 47L8 20Q7 18 9 18H18Q21 18 23 21L36 39C60 38 90 37 120 37C130 37 138 37.4 145 38.6Z",
+      "M62 49C78 44.5 104 44.5 120 49C104 53.5 78 53.5 62 49Z"]
   ];
 
   function initModelos() {
