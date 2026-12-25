@@ -20,7 +20,7 @@ function fixture(t) {
     fs.writeFileSync(path.join(root, name), data);
   };
   const sri = createHash('sha256').update('fixture').digest('base64');
-  for (const name of ['index', 'catalogo', 'contacto', 'nosotros', 'servicio-tecnico', 'garantia', 'privacidad', '404']) {
+  for (const name of ['index', 'catalogo', 'contacto', 'nosotros', 'servicio-tecnico', 'garantia', 'terminos', 'privacidad', '404']) {
     put(name + '.html', '<script src="js/app.js?v=1" integrity="sha256-' + sri + '"></script>');
   }
   for (const name of ['js/app.js', 'css/app.css', 'assets/image.png', '.well-known/security.txt', '.htaccess', '_headers', '_redirects', '.nojekyll', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'favicon.ico', '_routes.json']) put(name);
@@ -41,7 +41,7 @@ test('la protección 404 usa una ruta válida también en URLs anidadas', () => 
 
 test('cada estilo y script local usa una URL de caché ligada exactamente a su contenido', () => {
   const pages = ['index.html', 'catalogo.html', 'contacto.html', 'nosotros.html',
-    'servicio-tecnico.html', 'garantia.html', 'privacidad.html', '404.html'];
+    'servicio-tecnico.html', 'garantia.html', 'terminos.html', 'privacidad.html', '404.html'];
   for (const page of pages) {
     const html = fs.readFileSync(path.join(project, page), 'utf8');
     for (const [tag] of html.matchAll(/<(?:script|link)\b[^>]*>/gi)) {
@@ -94,7 +94,7 @@ test('publica un snapshot verificable y conserva la versión anterior', t => {
   put('assets/.DS_Store');
   put('docs/private.md');
   const result = buildRelease(root);
-  assert.equal(result.references, 8);
+  assert.equal(result.references, 9);
   assert.equal(fs.readFileSync(path.join(result.backup, 'keep.txt'), 'utf8'), 'old release');
   assert.equal(fs.existsSync(path.join(root, '.release/docs')), false);
   assert.equal(fs.existsSync(path.join(root, '.release/assets/.DS_Store')), false);

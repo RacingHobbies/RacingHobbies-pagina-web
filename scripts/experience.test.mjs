@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { guides, hubs } from './seo-content.mjs';
 
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-const pages = ['index', 'catalogo', 'servicio-tecnico', 'nosotros', 'contacto', 'garantia', 'privacidad', '404'];
+const pages = ['index', 'catalogo', 'servicio-tecnico', 'nosotros', 'contacto', 'garantia', 'terminos', 'privacidad', '404'];
 
 test('el catálogo se muestra por tandas y recuerda cuántas había al volver', () => {
   const js = read('js/catalog.js');
@@ -113,4 +113,17 @@ test('una mezcla de versiones se recupera sola y nunca entra en bucle', () => {
     assert.equal(visit.classes.has('rh-js'), expected);
   }
   assert.match(read('css/styles.css'), /html:not\(\.js\):not\(\.rh-js\) \.site-header \{/);
+});
+
+test('los términos de compra están enlazados en todos los pies y no prometen lo que no consta', () => {
+  for (const page of pages) assert.match(read(page + '.html'), /<a href="\/?terminos\.html"[^>]*>Términos<\/a>/, page);
+  const terms = read('terminos.html');
+  assert.match(terms, /Ley Orgánica de Defensa del Consumidor/);
+  assert.match(terms, /tel:\+59323341561/);
+  assert.doesNotMatch(terms, /·|\[[A-ZÁÉÍÓÚ ]+\]/);
+});
+
+test('el aviso y la política nombran las cookies y la medición que de verdad se usa', () => {
+  assert.match(read('js/consent.js'), /Usamos cookies de análisis solo si aceptas/);
+  assert.doesNotMatch(read('privacidad.html'), /GTM|15799391904/);
 });

@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { generateSeoPages } from './seo-pages.mjs';
 
 const pages = ['index.html', 'catalogo.html', 'contacto.html', 'nosotros.html',
-  'servicio-tecnico.html', 'garantia.html', 'privacidad.html', '404.html'];
+  'servicio-tecnico.html', 'garantia.html', 'terminos.html', 'privacidad.html', '404.html'];
 const common = [...pages, '_headers', '_redirects', '.nojekyll',
   'robots.txt', 'sitemap.xml', 'site.webmanifest', 'favicon.ico', '.well-known/security.txt'];
 // Cloudflare Pages lee `_routes.json` del directorio de salida del build, no

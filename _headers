@@ -73,6 +73,9 @@ https://:version.:project.pages.dev/*
 /garantia
   Cache-Control: public, max-age=0, must-revalidate
 
+/terminos
+  Cache-Control: public, max-age=0, must-revalidate
+
 /privacidad
   Cache-Control: public, max-age=0, must-revalidate
 

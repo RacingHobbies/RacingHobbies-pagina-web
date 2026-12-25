@@ -41,7 +41,7 @@ test('los modelos recortados existen y tienen transparencia real', () => {
 });
 
 test('las ocho páginas cargan el trazo y ocultan la escena sólo desde JavaScript', () => {
-  const pages = ['index', 'catalogo', 'servicio-tecnico', 'nosotros', 'contacto', 'garantia', 'privacidad', '404'];
+  const pages = ['index', 'catalogo', 'servicio-tecnico', 'nosotros', 'contacto', 'garantia', 'terminos', 'privacidad', '404'];
   for (const page of pages) {
     const html = read(page + '.html');
     assert.match(html, /css\/trazo\.min\.css\?v=[a-f0-9]{16}/, page);
