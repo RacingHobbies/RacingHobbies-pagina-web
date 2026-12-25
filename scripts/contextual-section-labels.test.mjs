@@ -11,7 +11,7 @@ test('las secciones no repiten su título en un rótulo flotante', () => {
   assert.doesNotMatch(read('css/styles.css'), /data-race-label/);
   assert.doesNotMatch(read('css/styles.min.css'), /data-race-label/);
 
-  ['catalogo.html', 'servicio-tecnico.html', 'nosotros.html', 'contacto.html', 'garantia.html', 'privacidad.html', '404.html'].forEach((file) => {
+  ['catalogo.html', 'servicio-tecnico.html', 'nosotros.html', 'contacto.html', 'garantia.html', 'terminos.html', 'privacidad.html', '404.html'].forEach((file) => {
     assert.doesNotMatch(read(file), /data-race-label/, file);
   });
 });
@@ -24,7 +24,7 @@ test('la interfaz no muestra rótulos HUD que no aportan información', () => {
 });
 
 test('los textos públicos no usan el separador decorativo', () => {
-  ['index.html', 'catalogo.html', 'contacto.html', 'nosotros.html', 'servicio-tecnico.html', 'garantia.html', 'privacidad.html', '404.html'].forEach((file) => {
+  ['index.html', 'catalogo.html', 'contacto.html', 'nosotros.html', 'servicio-tecnico.html', 'garantia.html', 'terminos.html', 'privacidad.html', '404.html'].forEach((file) => {
     assert.doesNotMatch(read(file), /·/, file);
   });
 });

@@ -55,7 +55,7 @@ test('todas las páginas públicas declaran og:site_name y application-name cons
     'servicio-tecnico.html',
     'nosotros.html',
     'contacto.html',
-    'garantia.html',
+    'garantia.html', 'terminos.html',
     'privacidad.html'
   ];
 

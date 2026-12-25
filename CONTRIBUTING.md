@@ -13,7 +13,7 @@ cualquier cambio, lee esta guía y `AGENTS.md` (para agentes) o
 
 | Capa | Tecnología |
 |---|---|
-| Markup | HTML5 estático, 8 páginas |
+| Markup | HTML5 estático, 9 páginas |
 | Estilos | CSS puro (variables, `clamp`, `@media`), sin preprocesadores |
 | JavaScript | Vanilla ES6+ en IIFEs con `"use strict"`, sin frameworks |
 | Fuentes | Anton (display) + Archivo variable (body), woff2 locales |
@@ -98,7 +98,7 @@ Usa prefijos semánticos:
 ## Estructura de archivos relevantes
 
 ```
-├── index.html, catalogo.html, …   ← 8 páginas HTML
+├── index.html, catalogo.html, …   ← 9 páginas HTML
 ├── css/
 │   ├── styles.css                  ← diseño principal (variables al inicio,
 │   │                                  MODO CARRERA al final)

@@ -9,7 +9,7 @@ const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const mainSource = () => fs.readFileSync(path.join(project, 'js/main.js'), 'utf8');
 const formatParitySource = () => fs.readFileSync(path.join(project, 'css/format-parity.css'), 'utf8');
 const pages = ['index.html', 'catalogo.html', 'contacto.html', 'nosotros.html',
-  'servicio-tecnico.html', 'garantia.html', 'privacidad.html', '404.html'];
+  'servicio-tecnico.html', 'garantia.html', 'terminos.html', 'privacidad.html', '404.html'];
 const cacheVersion = file => createHash('sha256').update(fs.readFileSync(path.join(project, file))).digest('hex').slice(0, 16);
 
 test('el carril móvil termina en la última tarjeta sin un hueco añadido', () => {

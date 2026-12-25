@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const pages = ['index.html', 'catalogo.html', 'contacto.html', 'nosotros.html',
-  'servicio-tecnico.html', 'garantia.html', 'privacidad.html'];
+  'servicio-tecnico.html', 'garantia.html', 'terminos.html', 'privacidad.html'];
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('la capa pública usa racinghobbies.net como único origen canónico', () => {

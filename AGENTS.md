@@ -15,20 +15,21 @@ Este documento es de lectura **obligatoria** para cualquier agente de IA (Claude
 ## 2. Pila Tecnológica y Arquitectura
 
 - **Arquitectura:** Sitio web estático puro (Vanilla HTML5, CSS3 moderno, JavaScript ES6+ sin frameworks ni bundlers pesados de runtime).
-- **Páginas (8 HTML):**
+- **Páginas (9 HTML):**
   - `index.html` (Portada / Hero cinético / Showcase / Manifiesto / Ubicación)
   - `catalogo.html` (Catálogo con 51+ productos, filtros, búsqueda, URL params)
   - `servicio-tecnico.html` (Taller y soporte técnico)
   - `nosotros.html` (Historia, misión y valores de la marca)
   - `contacto.html` (Formulario que valida y envía a WhatsApp)
   - `garantia.html` (Políticas de garantía)
+  - `terminos.html` (Términos de compra; sin RUC ni razón social hasta que la tienda los entregue)
   - `privacidad.html` (Política de privacidad y cookies)
   - `404.html` (Página de error)
 - **CSS:**
   - `css/styles.css`: Estilos principales. Variables base al inicio (`:root`), componentes y al final la capa de override **MODO CARRERA**.
   - `css/typography.css`: Jerarquía y fuentes tipográficas globales.
   - Hojas de soporte: `home-responsive.css`, `community-fix.css`, `format-parity.css`, `cta-cards.css`.
-  - `css/trazo.css` y `js/trazo.js`: fondos negros con una sola luz, escenas de contorno de las cabeceras, modelos RC dibujados sobre el pie y lo que se aparta para no tapar títulos. En las ocho páginas; `trazo.js` va antes que `portada.js`.
+  - `css/trazo.css` y `js/trazo.js`: fondos negros con una sola luz, escenas de contorno de las cabeceras, modelos RC dibujados sobre el pie y lo que se aparta para no tapar títulos. En las nueve páginas; `trazo.js` va antes que `portada.js`.
   - `css/portada.css` y `js/portada.js`: modelos recortados de la portada (`assets/img/recortes/`) y las escenas de escala (1:1 a 1:10) y aire (rizo del T-28). Sólo los carga `index.html`.
   - **PROHIBIDO:** Editar directamente `css/styles.min.css`.
 - **JavaScript:**

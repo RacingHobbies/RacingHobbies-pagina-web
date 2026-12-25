@@ -59,7 +59,7 @@ test('las categorías enlazan inventario real y todos los recursos de páginas a
 test('el sitemap no tiene filtros, duplicados ni URLs de prueba y la generación es determinista', () => {
   const sitemap = pages.get('sitemap.xml');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.equal(urls.length, products.length + categories.length + collections.length + Object.keys(brandContent).length + guides.length + Object.keys(hubs).length + 7);
+  assert.equal(urls.length, products.length + categories.length + collections.length + Object.keys(brandContent).length + guides.length + Object.keys(hubs).length + 8);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.every(url => url.startsWith('https://racinghobbies.net/') && !/[?#]/.test(url)));
   assert.deepEqual([...generateSeoPages(root)], [...pages]);

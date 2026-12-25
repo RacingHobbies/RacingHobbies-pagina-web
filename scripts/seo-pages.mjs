@@ -22,7 +22,7 @@ export const indexNowKey = '2eb2864605bec5f8cc6725391364d295';
 // Páginas de primer nivel: ya están en sitemap.xml y en _redirects, así que el
 // generador sólo las reescribe a rutas limpias; no añade sus URLs al sitemap.
 export const topLevelPages = Object.freeze(['index.html', 'catalogo.html', 'contacto.html',
-  'nosotros.html', 'servicio-tecnico.html', 'garantia.html', 'privacidad.html', '404.html']);
+  'nosotros.html', 'servicio-tecnico.html', 'garantia.html', 'terminos.html', 'privacidad.html', '404.html']);
 
 // Las marcas se leen del filtro del catálogo para que la página de una marca
 // y `/catalogo?brand=…` muestren siempre los mismos productos.

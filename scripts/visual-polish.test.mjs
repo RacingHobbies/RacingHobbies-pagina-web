@@ -10,7 +10,7 @@ const pages = [
   'servicio-tecnico.html',
   'nosotros.html',
   'contacto.html',
-  'garantia.html',
+  'garantia.html', 'terminos.html',
   'privacidad.html',
   '404.html',
 ];

@@ -114,11 +114,11 @@
     banner.setAttribute("data-consent-banner", "");
     // No atrapa el foco ni bloquea la página: es una región, no un diálogo.
     banner.setAttribute("role", "region");
-    banner.setAttribute("aria-label", "Preferencias de medición");
+    banner.setAttribute("aria-label", "Aviso de cookies");
     banner.innerHTML = [
       '<div class="consent-banner-copy">',
       '<strong>¿Nos ayudas a mejorar?</strong>',
-      '<p>Medimos el uso del sitio solo si aceptas.</p>',
+      '<p>Usamos cookies de análisis solo si aceptas.</p>',
       '</div>',
       '<div class="consent-banner-actions">',
       '<button class="btn btn-volt" type="button" data-consent-action="granted">Aceptar</button>',
