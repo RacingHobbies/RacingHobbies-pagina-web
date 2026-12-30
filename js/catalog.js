@@ -100,6 +100,11 @@
       sort: allowedSorts.includes(urlSort) ? urlSort : "featured",
     };
     let lastSearchEvent = "";
+    const searchProducts = window.RH_SEARCH.create(
+      RH_PRODUCTS,
+      (product) => productBrand(product).label + " " + catLabel(product.cat)
+    );
+    let approximate = false;
 
     /* El catálogo entero medía 48 pantallas en el teléfono y nadie llegaba a
        «Lo conseguimos por ti» ni al pie. Se muestra por tandas; la cantidad
@@ -289,10 +294,6 @@
         .replace(/\s+/g, " ");
     }
 
-    function compactText(value) {
-      return normalizeText(value).replace(/\s+/g, "");
-    }
-
     function comparePrice(a, b, direction) {
       const aHasPrice = Number.isFinite(a.price);
       const bHasPrice = Number.isFinite(b.price);
@@ -313,20 +314,12 @@
         list = list.filter((p) => productBrand(p).slug === state.brand);
       }
 
+      approximate = false;
       if (state.query) {
-        const query = normalizeText(state.query);
-        const compactQuery = compactText(state.query);
-        list = list.filter((p) => {
-          const brand = productBrand(p);
-          const haystack = normalizeText(
-            p.id + " " + p.name + " " + p.desc + " " + brand.label + " " +
-            catLabel(p.cat) + " " + p.specs.join(" ")
-          );
-          return (
-            haystack.includes(query) ||
-            (compactQuery.length >= 3 && compactText(haystack).includes(compactQuery))
-          );
-        });
+        const allowed = new Set(list);
+        const found = searchProducts(state.query);
+        approximate = found.approximate;
+        list = found.items.filter((p) => allowed.has(p));
       }
 
       switch (state.sort) {
@@ -340,6 +333,8 @@
           list.sort((a, b) => a.name.localeCompare(b.name, "es"));
           break;
         default: {
+          // Al buscar manda el parecido con lo escrito.
+          if (state.query) break;
           // Destacados primero: top > nuevo > oferta > resto
           const rank = { top: 0, nuevo: 1, oferta: 2 };
           list.sort(
@@ -395,7 +390,11 @@
           " en " +
           catName +
           (brandName ? " de " + brandName : "") +
-          (state.query ? ` (búsqueda: “${state.query}”)` : "");
+          (state.query
+            ? approximate && list.length > 0
+              ? `. Nada exacto para “${state.query}”, esto es lo más parecido`
+              : ` (búsqueda: “${state.query}”)`
+            : "");
       }
 
       if (list.length === 0) {

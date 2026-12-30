@@ -4949,6 +4949,11 @@ body::before {
   padding-right: 48px;
 }
 
+/* El navegador pone su propia equis; ya hay una con nombre accesible. */
+#catalog-search::-webkit-search-cancel-button {
+  display: none;
+}
+
 .search-clear {
   position: absolute;
   top: 50%;

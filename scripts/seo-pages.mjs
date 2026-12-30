@@ -162,7 +162,7 @@ export function generateSeoPages(root) {
       .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g, (_, before, after) => before + escape(title) + after)
       .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${origin}${route}$2`)
       .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${origin}${route}$2`)
-      .replace(/<script[^>]+src="\/js\/catalog\.min\.js[^>]*><\/script>\s*/, '')
+      .replace(/<script[^>]+src="\/js\/(?:buscador|catalog)\.min\.js[^>]*><\/script>\s*/g, '')
       .replace(/ aria-current="page"/g, '')
       .replace('<body class="page-catalog">', '<body class="page-seo">')
       .replace('</head>', `  ${cssLink}\n</head>`);
