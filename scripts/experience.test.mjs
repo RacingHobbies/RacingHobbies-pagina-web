@@ -146,3 +146,14 @@ test('el pedido lleva el código del repuesto y el carrito no pierde el foco', (
   // Con el carrito abierto, el aviso de cookies no le tapa el pie.
   assert.match(read('css/format-parity.css'), /body\.overlay-open :is\([^)]*\.consent-banner\) \{ visibility: hidden; \}/);
 });
+
+test('el formulario no saca al cliente de la web cuando WhatsApp sí se abre', () => {
+  // Con "noopener", window.open devuelve null siempre y parecería bloqueada.
+  const contact = read('js/contact.js');
+  assert.match(contact, /window\.open\(url, "_blank"\);/);
+  assert.match(contact, /popup\.opener = null;/);
+});
+
+test('al volver atrás se relee el carrito guardado', () => {
+  assert.match(read('js/main.js'), /"pageshow", \(e\) => \{\s*if \(!e\.persisted\) return;\s*cart = loadCart\(\);\s*renderCartUI\(\);/);
+});
