@@ -138,3 +138,11 @@ test('en el teléfono ni el aviso de agregado ni el de cookies tapan los botones
   assert.match(read('css/seo.css'), /has\(\.seo-product\) \.consent-banner \{ bottom: calc\(88px/);
   assert.match(read('css/seo.css'), /has\(\.seo-product\) \.toast \{ bottom: calc\(96px/);
 });
+
+test('el pedido lleva el código del repuesto y el carrito no pierde el foco', () => {
+  const js = read('js/main.js');
+  assert.match(js, /p\.code \? ` \(código \$\{p\.code\}\)`/);
+  assert.equal((js.match(/focusCartRow\(/g) || []).length, 4);
+  // Con el carrito abierto, el aviso de cookies no le tapa el pie.
+  assert.match(read('css/format-parity.css'), /body\.overlay-open :is\([^)]*\.consent-banner\) \{ visibility: hidden; \}/);
+});

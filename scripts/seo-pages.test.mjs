@@ -380,3 +380,7 @@ test('cada marca responde preguntas propias', () => {
     assert.doesNotMatch(html, /\{(?:precio|desde|hasta)|\$(?:Infinity|NaN)/, slug);
   }
 });
+
+test('las páginas generadas no usan puntos medios como separador', () => {
+  for (const [file, html] of pages) if (file.endsWith('.html')) assert.ok(!html.includes('·'), file);
+});

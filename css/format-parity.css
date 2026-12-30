@@ -6007,7 +6007,7 @@ html.rh-scroll-reveal.js .community-section .social-links.reveal { opacity: 1 !i
 }
 
 /* Con el carrito o una ficha abiertos, lo flotante estorba. */
-body.overlay-open :is(.wa-float, .back-top) { visibility: hidden; }
+body.overlay-open :is(.wa-float, .back-top, .consent-banner) { visibility: hidden; }
 .cart-item .cart-item-remove { min-height: 32px; padding: 4px 0; color: #b2b2b2; font-size: 0.78rem; text-decoration: underline; text-underline-offset: 3px; }
 .cart-item .cart-item-remove:hover { color: #3dfe40; }
 
