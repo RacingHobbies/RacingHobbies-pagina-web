@@ -4921,4 +4921,12 @@
     cart = loadCart();
     renderCartUI(false);
   });
+
+  // «Atrás» puede devolver la página congelada, sin haber oído ese aviso: con
+  // el carrito viejo en memoria, agregar otra pieza borraría la anterior.
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    cart = loadCart();
+    renderCartUI();
+  });
 })();

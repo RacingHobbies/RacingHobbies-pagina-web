@@ -97,11 +97,9 @@
 
       const url = waLink(lines.join("\n"));
       if (window.RH_ANALYTICS) window.RH_ANALYTICS.contactFormSubmit(topic);
-      const popup = window.open(
-        url,
-        "_blank",
-        "noopener,noreferrer"
-      );
+      // Con "noopener", window.open devuelve null aunque abra: parecería
+      // bloqueada y esta pestaña también se iría a WhatsApp.
+      const popup = window.open(url, "_blank");
       if (!popup) {
         window.location.assign(url);
         return;
