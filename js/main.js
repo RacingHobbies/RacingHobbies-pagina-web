@@ -487,9 +487,9 @@
         <div class="cart-item-name">${escapeHTML(p.name)}</div>
         <div class="cart-item-price">${formatUSD(p.price * it.qty)} <small>${formatUSD(p.price)} c/u</small></div>
         <div class="qty-controls">
-          <button class="qty-btn" type="button" data-qty="-1" data-id="${escapeHTML(p.id)}" aria-label="Reducir cantidad">−</button>
-          <span class="qty-val" aria-live="polite">${it.qty}</span>
-          <button class="qty-btn" type="button" data-qty="1" data-id="${escapeHTML(p.id)}" aria-label="Aumentar cantidad">+</button>
+          <button class="qty-btn" type="button" data-qty="-1" data-id="${escapeHTML(p.id)}" aria-label="Reducir cantidad de ${escapeHTML(p.name)}, hay ${it.qty}">−</button>
+          <span class="qty-val">${it.qty}</span>
+          <button class="qty-btn" type="button" data-qty="1" data-id="${escapeHTML(p.id)}" aria-label="Aumentar cantidad de ${escapeHTML(p.name)}, hay ${it.qty}">+</button>
         </div>`;
       const remove = document.createElement("button");
       remove.className = "cart-item-remove";
@@ -510,12 +510,24 @@
     }
   }
 
+  /* La lista se vuelve a pintar con cada cambio y se llevaba el foco: quien usa
+     teclado o lector volvía al principio. Sigue en la misma fila, en la
+     anterior si era la última, o en «Cerrar» si ya no queda nada. */
+  function focusCartRow(index, selector) {
+    const rows = $$("#rh-cart-items .cart-item");
+    const row = rows[Math.min(Math.max(index, 0), rows.length - 1)];
+    const target = row ? $(selector, row) : $("#rh-cart-drawer [data-close-cart]");
+    if (target) target.focus({ preventScroll: Boolean(row && index < rows.length) });
+  }
+
   function buildOrderLink() {
     const lines = ["Hola, quisiera realizar el siguiente pedido:", ""];
     cart.forEach((it) => {
       const p = getProduct(it.id);
       if (!p) return;
-      lines.push(`- ${it.qty} × ${p.name} — ${formatUSD(p.price * it.qty)}`);
+      // Hay repuestos con nombres casi iguales: el código dice cuál es.
+      const code = p.code ? ` (código ${p.code})` : "";
+      lines.push(`- ${it.qty} × ${p.name}${code}: ${formatUSD(p.price * it.qty)}`);
     });
     lines.push("", "Total: " + formatUSD(cartTotal()));
     lines.push("", "Por favor, confirmen disponibilidad y formas de pago. Gracias.");
@@ -2462,18 +2474,25 @@
       const qtyBtn = t.closest("[data-qty]");
       if (qtyBtn) {
         const it = cart.find((x) => x.id === qtyBtn.dataset.id);
-        if (it) setQty(it.id, it.qty + Number(qtyBtn.dataset.qty));
+        if (it) {
+          const row = cart.indexOf(it);
+          setQty(it.id, it.qty + Number(qtyBtn.dataset.qty));
+          focusCartRow(row, `[data-qty="${qtyBtn.dataset.qty}"]`);
+        }
         return;
       }
 
       const removeBtn = t.closest("[data-remove]");
       if (removeBtn) {
+        const row = cart.findIndex((x) => x.id === removeBtn.dataset.remove);
         removeFromCart(removeBtn.dataset.remove);
+        focusCartRow(row, "[data-remove]");
         return;
       }
 
       if (t.closest("[data-clear-cart]")) {
         clearCart();
+        focusCartRow(0, "[data-remove]");
       }
 
       if (t.closest("#rh-checkout") && window.RH_ANALYTICS) {

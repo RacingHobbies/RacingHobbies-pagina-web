@@ -54,6 +54,11 @@ html body.page-seo .page-hero > .container > .btn { margin-top: 1.5rem; }
 .seo-guide h3 { padding-top: 1.5rem; border-top: 1px solid var(--hair); }
 .seo-guide p { color: #c4c4c4; font-size: 1.04rem; line-height: 1.75; }
 .seo-guide a { text-underline-offset: .2em; }
+.seo-guide > .seo-reading-title { margin-top: 2rem; color: #f4f4f4; font-weight: 700; }
+.seo-guide > .seo-reading-title:first-child { margin-top: 0; }
+.seo-reading { margin: .5rem 0 0; padding: 0; list-style: none; }
+.seo-reading li + li { border-top: 1px solid var(--hair); }
+.seo-reading a { display: block; padding: .75rem 0; line-height: 1.4; }
 /* Índice de guías y marcas en tarjetas. */
 .seo-hub > h2 { margin-bottom: 1.75rem; }
 .seo-hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
