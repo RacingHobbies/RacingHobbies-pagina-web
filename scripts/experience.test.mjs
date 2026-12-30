@@ -127,3 +127,14 @@ test('el aviso y la política nombran las cookies y la medición que de verdad s
   assert.match(read('js/consent.js'), /Usamos cookies de análisis solo si aceptas/);
   assert.doesNotMatch(read('privacidad.html'), /GTM|15799391904/);
 });
+
+test('el destello de sección se mueve con transform y no cuenta como salto de página', () => {
+  const sweep = read('css/styles.css').match(/@keyframes rh-internal-sector-sweep \{(?:[^{}]*\{[^{}]*\})*/)[0];
+  assert.match(sweep, /translateX\(877\.8%\) skewX\(-16deg\)/);
+  assert.doesNotMatch(sweep, /left:/);
+});
+
+test('en el teléfono ni el aviso de agregado ni el de cookies tapan los botones de la ficha', () => {
+  assert.match(read('css/seo.css'), /has\(\.seo-product\) \.consent-banner \{ bottom: calc\(88px/);
+  assert.match(read('css/seo.css'), /has\(\.seo-product\) \.toast \{ bottom: calc\(96px/);
+});
