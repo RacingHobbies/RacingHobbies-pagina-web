@@ -15294,10 +15294,13 @@ html.js body:not(.page-home) .rh-internal-item.rh-internal-in {
   to { background-position: 72px 36px, 72px 36px, 0 0, 0 0, 0 0; }
 }
 
+/* Recorre 158% de la sección con `transform`: la franja mide 18%, así que son
+   877,8% de su propio ancho. Con `left`, el navegador lo contaba como un salto
+   de toda la página. */
 @keyframes rh-internal-sector-sweep {
-  0% { left: -32%; opacity: 0; }
+  0% { opacity: 0; transform: translateX(0) skewX(-16deg); }
   20% { opacity: 0.75; }
-  100% { left: 126%; opacity: 0; }
+  100% { opacity: 0; transform: translateX(877.8%) skewX(-16deg); }
 }
 
 @media (min-width: 900px) {

@@ -118,6 +118,11 @@ html body.page-seo .seo-product-copy .seo-price { margin: 1.1rem 0 .6rem; color:
   .seo-product-actions { position: sticky; z-index: 5; bottom: 0; flex-wrap: nowrap; gap: .5rem; margin-inline: -14px; padding: .75rem 14px max(.75rem, env(safe-area-inset-bottom)); background: linear-gradient(transparent, #000 22%); }
   .seo-product-actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 10px !important; text-align: center; white-space: normal; }
   body.page-seo:has(.seo-product) .wa-float { display: none; }
+  /* El aviso de «agregado» sale por encima de los botones de compra. */
+  body.page-seo:has(.seo-product) .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+  /* Las cookies tampoco: se preguntan justo encima de la barra de compra. */
+  html body.page-seo:has(.seo-product) .consent-banner { bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
+  body.page-seo:has(.seo-product):has(.consent-banner) .toast { bottom: calc(200px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 420px) { .seo-assurances { grid-template-columns: minmax(0, 1fr); } }
 
