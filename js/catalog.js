@@ -344,7 +344,9 @@
         }
       }
 
-      return list;
+      // Lo agotado cierra la lista en cualquier orden, con su etiqueta.
+      const soldOut = (p) => Number(p.availability === "agotado");
+      return list.sort((a, b) => soldOut(a) - soldOut(b));
     }
 
     function syncURL() {

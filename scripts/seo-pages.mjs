@@ -111,6 +111,10 @@ export function catalogData(root) {
   return data;
 }
 
+// Lo agotado cierra cada lista, igual que en js/catalog.js.
+const soldOutLast = items => items.toSorted((a, b) =>
+  (a.availability === 'agotado') - (b.availability === 'agotado'));
+
 export function generateSeoPages(root) {
   const { products, categories } = catalogData(root);
   const source = fs.readFileSync(root + '/catalogo.html', 'utf8');
@@ -218,6 +222,7 @@ export function generateSeoPages(root) {
     return `<div class="seo-guide"><h2>${escape(content.guide)}</h2>${faq(content.questions, answer => nameHtml(fill(answer)))}<p>¿Tienes dudas? Visítanos en <a href="/contacto">Av. Eloy Alfaro <span class="nb">N40-413</span> y Granados, Quito</a>, o conoce nuestro <a href="/servicio-tecnico">servicio técnico RC</a>.</p></div>`;
   }
   function listing({ path, label, content, items, filterUrl, category, group, action = 'Filtrar y comparar', productsTitle }) {
+    items = soldOutLast(items);
     const inventory = `<h2>${escape(productsTitle || label + ' en el catálogo')}</h2><div class="prod-grid" itemscope itemtype="https://schema.org/ItemList">${items.map(card).join('\n')}</div>`;
     const nav = relatedNav(group || { items });
     // En una guía la respuesta va primero; en un listado, los productos.
@@ -231,7 +236,7 @@ export function generateSeoPages(root) {
   }
   // El HTML servido contiene inventario real incluso antes de ejecutar JS.
   // El catálogo interactivo reemplaza esta rejilla al iniciar sus filtros.
-  output.set('catalogo.html', rootUrls(source.replace('<div class="prod-grid" id="catalog-grid"></div>', `<div class="prod-grid" id="catalog-grid">${products.map(product => card(product)).join('\n')}</div>\n        ${catalogLinks}`)
+  output.set('catalogo.html', rootUrls(source.replace('<div class="prod-grid" id="catalog-grid"></div>', `<div class="prod-grid" id="catalog-grid">${soldOutLast(products).map(product => card(product)).join('\n')}</div>\n        ${catalogLinks}`)
     .replace('</head>', `  ${cssLink}\n</head>`)));
   // Cada `href="pagina.html"` costaba un 308 a cada visita y a cada rastreo,
   // porque los canónicos y el sitemap ya declaran la ruta limpia. Se reescriben

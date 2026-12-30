@@ -384,3 +384,13 @@ test('cada marca responde preguntas propias', () => {
 test('las páginas generadas no usan puntos medios como separador', () => {
   for (const [file, html] of pages) if (file.endsWith('.html')) assert.ok(!html.includes('·'), file);
 });
+
+test('lo agotado va al final de cada lista de productos', () => {
+  const soldOut = new Set(products.filter(product => product.availability === 'agotado').map(product => product.id));
+  for (const file of ['catalogo.html', ...categories.map(category => 'categorias/' + category.slug + '.html'), 'marcas/fms.html', 'marcas/tamiya.html']) {
+    const listed = [...pages.get(file).matchAll(/<a class="prod-media" href="\/productos\/([^"]+)"/g)].map(match => soldOut.has(match[1]));
+    assert.ok(listed.length > 0, file);
+    assert.deepEqual(listed, listed.toSorted((a, b) => a - b), file);
+  }
+  assert.match(fs.readFileSync(root + '/js/catalog.js', 'utf8'), /return list\.sort\(\(a, b\) => soldOut\(a\) - soldOut\(b\)\);/);
+});
