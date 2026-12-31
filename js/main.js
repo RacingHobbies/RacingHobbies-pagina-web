@@ -3728,6 +3728,12 @@
       $$("[data-lando-horizontal]").forEach((sec) => {
         if (accept && !accept(sec)) return;
         try {
+          // Si alguien baja mientras la página carga, hay escenas creadas y
+          // todavía sin medir. Al crear el carril, ScrollTrigger las mediría
+          // dentro de su propio bucle, y la que se retira al medirse lo rompía
+          // (`reading 'end'`): la galería se quedaba en cuadrícula. Se miden
+          // antes, en orden y sobre una copia de la lista.
+          ST.getAll().forEach((scene) => { if (!scene.end) scene.refresh(); });
           buildHorizontalRail(sec);
           addRailProgress(sec);
         } catch (err) {
