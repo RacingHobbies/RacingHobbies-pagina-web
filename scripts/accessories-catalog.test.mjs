@@ -109,13 +109,13 @@ test('las fotos JPEG suministradas se aceptan sin generar rutas de variantes ine
 
 test('cada foto del catálogo es WebP y trae sus variantes de 480 y 640 px', () => {
   // `productImg` (js/main.js) sólo arma `srcset` para WebP y espera las
-  // variantes -480/-640 junto al original; un PNG o JPG se descarga entero
+  // variantes -320/-480/-640 junto al original; un PNG o JPG se descarga entero
   // incluso en un móvil, y una variante ausente deja el srcset roto.
   const { products } = catalogData();
   Array.from(products).forEach((product) => {
     [product.img].concat(Array.from(product.gallery || [])).forEach((asset) => {
       assert.match(asset, /^assets\/img\/[a-z0-9][a-z0-9/_-]*\.webp$/i, `${product.id}: ${asset}`);
-      for (const variant of [asset, asset.replace(/\.webp$/, '-480.webp'), asset.replace(/\.webp$/, '-640.webp')]) {
+      for (const variant of [asset, asset.replace(/\.webp$/, '-320.webp'), asset.replace(/\.webp$/, '-480.webp'), asset.replace(/\.webp$/, '-640.webp')]) {
         assert.ok(fs.existsSync(path.join(root, variant)), `${product.id}: falta ${variant}`);
       }
     });

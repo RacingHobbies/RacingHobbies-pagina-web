@@ -71,10 +71,14 @@ function webpWidth(file) {
   return 0;
 }
 
+// El mismo ancho que `CARD_SIZES` en js/main.js. Safari no entiende `auto`: con
+// 90vw creía que cada foto llenaba la pantalla y bajaba la original de 800 px.
+const cardSizes = '(max-width: 600px) calc(50vw - 47px), (max-width: 1100px) 28vw, 274px';
+
 function productImageSources(root, asset) {
   if (!asset.endsWith('.webp') || !fs.existsSync(`${root}/${asset}`)) return '';
   const width = webpWidth(`${root}/${asset}`);
-  const variants = [480, 640].flatMap(size => {
+  const variants = [320, 480, 640].flatMap(size => {
     if (size >= width) return [];
     const candidate = asset.replace(/\.webp$/, `-${size}.webp`);
     const file = `${root}/${candidate}`;
@@ -192,7 +196,7 @@ export function generateSeoPages(root) {
   // Con `position`, la tarjeta es además un elemento de la lista schema.org.
   function card(product, position) {
     const item = Number.isInteger(position) ? ' itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"' : '';
-    return `<article class="prod-card"${item} data-image-surface="${escape(product.imageSurface)}"><a class="prod-media" href="${productPath(product)}" aria-label="Ver ${escape(product.name)}${product.availability === 'agotado' ? ' (agotado)' : ''}">${product.availability === 'agotado' ? '<span class="seo-out">Agotado</span>' : ''}<img src="/${product.img}"${responsiveImage(product, 'auto, (max-width: 540px) 90vw, 320px')} alt="${escape(product.name)}" width="640" height="640" loading="lazy" decoding="async"></a><div class="prod-body"><p class="prod-cat">${escape(categoryFor(product).label)}</p><h3 class="prod-name"><a href="${productPath(product)}">${nameHtml(product.name)}</a></h3><p>${escape(product.desc)}</p><div class="prod-foot"><span class="prod-price">${priced(product) ? escape(money(product.price)) + ' USD' : 'Consultar precio'}</span><a class="btn btn-line" href="${productPath(product)}">Ver ficha</a></div></div>${item ? `<meta itemprop="position" content="${position + 1}"><link itemprop="url" href="${origin}${productPath(product)}"><meta itemprop="name" content="${escape(product.name)}">` : ''}</article>`;
+    return `<article class="prod-card"${item} data-image-surface="${escape(product.imageSurface)}"><a class="prod-media" href="${productPath(product)}" aria-label="Ver ${escape(product.name)}${product.availability === 'agotado' ? ' (agotado)' : ''}">${product.availability === 'agotado' ? '<span class="seo-out">Agotado</span>' : ''}<img src="/${product.img}"${responsiveImage(product, 'auto, ' + cardSizes)} alt="${escape(product.name)}" width="640" height="640" loading="lazy" decoding="async"></a><div class="prod-body"><p class="prod-cat">${escape(categoryFor(product).label)}</p><h3 class="prod-name"><a href="${productPath(product)}">${nameHtml(product.name)}</a></h3><p>${escape(product.desc)}</p><div class="prod-foot"><span class="prod-price">${priced(product) ? escape(money(product.price)) + ' USD' : 'Consultar precio'}</span><a class="btn btn-line" href="${productPath(product)}">Ver ficha</a></div></div>${item ? `<meta itemprop="position" content="${position + 1}"><link itemprop="url" href="${origin}${productPath(product)}"><meta itemprop="name" content="${escape(product.name)}">` : ''}</article>`;
   }
   const linksNav = links => `<nav class="seo-categories" aria-label="Explorar categorías RC"><p class="seo-categories-title">Sigue explorando</p>${categories.map(category => `<a href="${categoryPath(category)}">${escape(category.label)}</a>`).join('')}${links.map(group => `<a href="${group.path}">${escape(group.label)}</a>`).join('')}</nav>`;
   const inCategories = group => new Set([...group.items.map(product => product.cat), ...(group.topics || [])]);

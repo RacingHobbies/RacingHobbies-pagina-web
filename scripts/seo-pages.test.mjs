@@ -333,9 +333,9 @@ test('los repuestos Louis declaran el fabricante sólo si su código está cotej
 test('las fotos de catálogo y ficha ofrecen variantes reales sin reducir el original', () => {
   const tmaxx = pages.get('productos/tmaxx.html').match(/<img itemprop="image"[^>]*>/)?.[0];
   assert.match(tmaxx, /src="\/assets\/img\/tmaxx\.webp"/);
-  assert.match(tmaxx, /srcset="\/assets\/img\/tmaxx-480\.webp 480w, \/assets\/img\/tmaxx\.webp 600w"/);
+  assert.match(tmaxx, /srcset="\/assets\/img\/tmaxx-320\.webp 320w, \/assets\/img\/tmaxx-480\.webp 480w, \/assets\/img\/tmaxx\.webp 600w"/);
   const card = pages.get('catalogo.html').match(/<img src="\/assets\/img\/camel-defender\.webp"[^>]*>/)?.[0];
-  assert.match(card, /srcset="\/assets\/img\/camel-defender-480\.webp 480w, \/assets\/img\/camel-defender-640\.webp 640w,/);
+  assert.match(card, /srcset="\/assets\/img\/camel-defender-320\.webp 320w, \/assets\/img\/camel-defender-480\.webp 480w, \/assets\/img\/camel-defender-640\.webp 640w,/);
   assert.match(card, /loading="lazy"/);
   for (const [route, html] of pages) if (route.endsWith('.html')) for (const [, srcset] of html.matchAll(/ srcset="([^"]+)"/g)) {
     for (const entry of srcset.split(',')) assert.ok(fs.existsSync(root + '/' + entry.trim().split(/[ ?]/)[0].replace(/^\//, '')), route + ' ' + entry);
@@ -406,4 +406,9 @@ test('la escena de cabecera muestra un modelo que la página lista y se puede co
     assert.notEqual(products.find(product => product.id === id).availability, 'agotado', file);
     assert.match(html, /<div class="trazo( trazo-alto)?" aria-hidden="true">/, file);
   }
+});
+
+test('las tarjetas del HTML declaran el mismo ancho de foto que el catálogo interactivo', () => {
+  const sizes = fs.readFileSync(root + '/js/main.js', 'utf8').match(/const CARD_SIZES = "([^"]+)"/)[1];
+  for (const file of ['catalogo.html', 'categorias/crawlers.html']) assert.ok(pages.get(file).includes(`sizes="auto, ${sizes}"`), file);
 });
