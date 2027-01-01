@@ -3,6 +3,7 @@ import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import { siteName, categoryContent, collections, brandContent, brandQuestions, guides, hubs, productTitle } from './seo-content.mjs';
 import { productQuestions } from './seo-products.mjs';
+import { repartirEscenas } from './seo-escenas.mjs';
 
 const origin = 'https://racinghobbies.net';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -119,6 +120,7 @@ export function generateSeoPages(root) {
   const { products, categories } = catalogData(root);
   const source = fs.readFileSync(root + '/catalogo.html', 'utf8');
   const output = new Map();
+  const escenaDe = repartirEscenas();
   const categoryFor = product => categories.find(category => category.slug === product.cat);
   const stylesheet = fs.readFileSync(root + '/css/seo.css');
   const cssHash = createHash('sha256').update(stylesheet).digest('base64');
@@ -230,7 +232,7 @@ export function generateSeoPages(root) {
     // La guía es un artículo publicado por la tienda, no sólo un listado.
     const article = group?.guide;
     const open = article ? `<article itemscope itemtype="https://schema.org/Article"><link itemprop="mainEntityOfPage" href="${origin}${path}"><link itemprop="image" href="${origin}/${items[0].img}"><meta itemprop="description" content="${escape(content.description)}"><meta itemprop="inLanguage" content="es-EC">${['author', 'publisher'].map(role => `<div itemprop="${role}" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="${siteName}"><link itemprop="url" href="${origin}/"></div>`).join('')}` : '';
-    const main = `${open}<section class="page-hero"><div class="container">${crumbs(category, null, group)}<p class="kicker">Racing Hobbies en Quito, Ecuador</p><h1${article ? ' itemprop="headline"' : ''}>${nameHtml(content.h1)}</h1><p>${escape(content.intro)}</p><a class="btn btn-line" href="${filterUrl}">${escape(action)}</a></div></section><section class="catalog-section"><div class="container">${body}${nav}</div></section>${article ? '</article>' : ''}`;
+    const main = `${open}<section class="page-hero"><div class="container">${crumbs(category, null, group)}${escenaDe(items)}<p class="kicker">Racing Hobbies en Quito, Ecuador</p><h1${article ? ' itemprop="headline"' : ''}>${nameHtml(content.h1)}</h1><p>${escape(content.intro)}</p><a class="btn btn-line" href="${filterUrl}">${escape(action)}</a></div></section><section class="catalog-section"><div class="container">${body}${nav}</div></section>${article ? '</article>' : ''}`;
     const html = page(path, content.title + ' | ' + siteName, content.description, main, items[0].img);
     output.set(path.slice(1) + '.html', article ? html.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">') : html);
   }
@@ -268,7 +270,7 @@ export function generateSeoPages(root) {
     const list = topics.length
       ? `<nav class="seo-topics" aria-label="Temas de las guías">${topics.map(topic => `<a href="#${topic.id}">${escape(topic.label)}</a>`).join('')}</nav>` + topics.map(topic => `<section class="seo-topic" id="${topic.id}" aria-labelledby="${topic.id}-titulo"><h2 id="${topic.id}-titulo">${escape(topic.label)}</h2><div class="seo-hub-grid">${topic.entries.map(tile).join('')}</div></section>`).join('')
       : `<h2>${escape(hub.guide)}</h2><div class="seo-hub-grid">${entries.map(tile).join('')}</div>`;
-    const main = `<section class="page-hero"><div class="container">${crumbs(null, null, { path: hub.path, label: hub.label, isHub: true })}<p class="kicker">Racing Hobbies en Quito, Ecuador</p><h1>${escape(hub.h1)}</h1><p>${escape(hub.intro)}</p><a class="btn btn-line" href="/catalogo">Ver catálogo</a></div></section><section class="catalog-section"><div class="container"><div class="seo-hub">${list}</div>${linksNav([...groups, ...hubLinks.filter(other => other !== hub)])}</div></section>`;
+    const main = `<section class="page-hero"><div class="container">${crumbs(null, null, { path: hub.path, label: hub.label, isHub: true })}${escenaDe(products)}<p class="kicker">Racing Hobbies en Quito, Ecuador</p><h1>${escape(hub.h1)}</h1><p>${escape(hub.intro)}</p><a class="btn btn-line" href="/catalogo">Ver catálogo</a></div></section><section class="catalog-section"><div class="container"><div class="seo-hub">${list}</div>${linksNav([...groups, ...hubLinks.filter(other => other !== hub)])}</div></section>`;
     output.set(hub.path.slice(1) + '.html', page(hub.path, hub.title + ' | ' + siteName, hub.description, main));
   }
   for (const product of products) {

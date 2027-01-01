@@ -43,7 +43,7 @@
 html body.page-seo .page-hero > .container > h1 {
   max-width: 17em !important;
   font-size: clamp(2.3rem, 6vw, 5rem) !important;
-  line-height: 1.02 !important;
+  line-height: 1.12 !important;
   overflow-wrap: break-word;
 }
 html body.page-seo .page-hero > .container > p:last-of-type { margin-left: 0 !important; max-width: 62ch !important; }
@@ -162,3 +162,18 @@ html body.page-seo .prod-grid .prod-card .prod-body > p { color: rgba(229, 229, 
 @media (min-width: 600px) {
   html body.page-seo .page-hero .btn { width: auto !important; align-self: flex-start; justify-self: start; }
 }
+
+/* Cabecera con escena: el modelo tiene su propia columna y nunca pisa el
+   texto. En el teléfono va en el flujo, más bajo para no alejar los productos. */
+.page-seo .page-hero .trazo { width: min(56%, calc(16svh * var(--forma, 1.6))); margin-bottom: 14px; }
+@media (min-width: 900px) {
+  .page-seo .page-hero .trazo { top: 50%; right: 0; width: min(36%, calc(40svh * var(--forma, 1.6))); translate: 0 -50%; }
+  html body.page-seo .page-hero > .container:has(> .trazo) > :is(.kicker, h1, p:last-of-type) { max-width: 58% !important; }
+}
+
+/* La foto acompaña mientras se leen las especificaciones. */
+@media (min-width: 900px) and (min-height: 700px) { .seo-product-image { position: sticky; top: 24px; } }
+
+/* Las guías van dentro de un <article> y no recibían el fondo del sitio
+   (css/trazo.css, «Fondos»): conservaban la cuadrícula anterior. */
+html body.page-seo:not(.page-home) main > article > section.page-hero.page-hero { background: radial-gradient(38% 46% at 66% 62%, rgba(61, 254, 64, .15), rgba(61, 254, 64, .045) 48%, transparent 74%) #000 !important; }
