@@ -146,6 +146,8 @@
     img.src = asset;
     if (/\.webp$/i.test(asset)) {
       img.srcset =
+        asset.replace(/\.webp$/, "-320.webp") +
+        " 320w, " +
         asset.replace(/\.webp$/, "-480.webp") +
         " 480w, " +
         asset.replace(/\.webp$/, "-640.webp") +
