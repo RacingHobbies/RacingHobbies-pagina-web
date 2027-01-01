@@ -58,6 +58,12 @@ html.lando-anim .page-home .home-showcase .tile.rh-hcard::before { display: none
 .trazo-dibujo svg { position: static; display: block; height: auto; stroke-width: 4; }
 .trazo-cuerpo > svg { opacity: 0; }
 
+/* Hasta que js/trazo.js arranca, el modelo no asoma: se veía la foto, se
+   borraba y volvía a dibujarse. Si el script no llega, aparece solo. */
+@media (prefers-reduced-motion: no-preference) {
+  html.rh-js .trazo:not(.trazo-viva) { animation: trazo-foto 0.4s ease 6s both; }
+}
+
 .trazo-viva .trazo-cuerpo > svg { opacity: 1; }
 .trazo-viva path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .trazo-viva .trazo-cuerpo::before, .trazo-viva .trazo-cuerpo img { opacity: 0; }

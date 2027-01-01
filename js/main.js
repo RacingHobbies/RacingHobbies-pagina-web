@@ -1807,7 +1807,9 @@
     // El primer sector siempre está sobre el pliegue: esperar al observador
     // sólo le añadiría latencia.
     const [first, ...rest] = sections;
-    if (first) activate(first);
+    // Va en el siguiente fotograma porque leer el estilo aquí, con la página a
+    // medio montar, obligaba a calcularlo entero una vez de más.
+    if (first) window.requestAnimationFrame(() => activate(first));
 
     // 800 px de margen: el arte termina de descargar antes de que la sección
     // entre en pantalla, así que nunca se ve aparecer a medias.
