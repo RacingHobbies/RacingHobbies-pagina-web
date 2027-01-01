@@ -6293,3 +6293,7 @@ body:has(.consent-banner:not([hidden])) .site-footer { padding-bottom: 120px !im
 .qa-more a { color: var(--txt); text-underline-offset: .2em; }
 .qa-more a:hover { color: var(--volt); }
 @media (max-width: 760px) { .qa-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Catálogo sin JavaScript: qué hacer en lugar de un hueco vacío. */
+.catalog-noscript { max-width: 46ch; margin: 24px 0 0; font-size: 1.1rem; line-height: 1.6; }
+.catalog-noscript a { color: #3dfe40; text-decoration: underline; text-underline-offset: 0.2em; }
