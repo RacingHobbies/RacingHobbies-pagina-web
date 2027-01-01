@@ -7699,17 +7699,16 @@ body::before {
   }
 }
 
+/* Sólo opacidad y transform: avanzan aunque el hilo principal esté ocupado
+   montando la página. Con recorte y desenfoque, el título de las páginas
+   internas seguía invisible hasta que terminaban los scripts. */
 @keyframes race-title-launch {
   from {
     opacity: 0;
-    filter: blur(10px);
-    clip-path: inset(0 100% 0 0);
     transform: translateX(-46px) skewX(-6deg);
   }
   to {
     opacity: 1;
-    filter: none;
-    clip-path: inset(0);
     transform: none;
   }
 }

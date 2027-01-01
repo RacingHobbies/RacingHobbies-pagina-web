@@ -108,3 +108,14 @@ test('el logo del inicio ocupa su sitio desde el primer cuadro y despega con el 
 test('las piezas de los modelos del pie tapan lo que queda detrás', () => {
   assert.match(read('css/trazo.css'), /\.modelos-fila svg \{[^}]*fill: #000;/);
 });
+
+test('el título de las páginas internas entra sin esperar a los scripts', () => {
+  const entrada = read('css/styles.css').match(/@keyframes race-title-launch \{([\s\S]*?)\n\}/)[1];
+  // Sólo estas dos propiedades se animan con el hilo principal ocupado.
+  assert.deepEqual([...new Set(entrada.match(/^\s+[a-z-]+(?=:)/gm).map((p) => p.trim()))], ['opacity', 'transform']);
+});
+
+test('el modelo de cabecera no asoma antes de dibujarse y aparece si falta el script', () => {
+  assert.match(read('css/trazo.css'),
+    /@media \(prefers-reduced-motion: no-preference\) \{\s*html\.rh-js \.trazo:not\(\.trazo-viva\) \{ animation: trazo-foto [\d.]+s ease \ds both; \}/);
+});
