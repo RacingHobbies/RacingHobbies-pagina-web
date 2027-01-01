@@ -165,9 +165,11 @@ html body.page-seo .prod-grid .prod-card .prod-body > p { color: rgba(229, 229, 
 
 /* Cabecera con escena: el modelo tiene su propia columna y nunca pisa el
    texto. En el teléfono va en el flujo, más bajo para no alejar los productos. */
+.page-seo .page-hero .trazo-alto { --forma: .6; }
 .page-seo .page-hero .trazo { width: min(56%, calc(16svh * var(--forma, 1.6))); margin-bottom: 14px; }
 @media (min-width: 900px) {
   .page-seo .page-hero .trazo { top: 50%; right: 0; width: min(36%, calc(40svh * var(--forma, 1.6))); translate: 0 -50%; }
+  .page-seo .page-hero .trazo-alto { right: 9%; }
   html body.page-seo .page-hero > .container:has(> .trazo) > :is(.kicker, h1, p:last-of-type) { max-width: 58% !important; }
 }
 

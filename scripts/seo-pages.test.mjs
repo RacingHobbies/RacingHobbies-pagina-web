@@ -404,6 +404,6 @@ test('la escena de cabecera muestra un modelo que la página lista y se puede co
     const id = fuente.match(new RegExp(`recorte: '${recorte}', producto: '([^']+)'`))[1];
     assert.ok(html.includes(`href="/productos/${id}"`), file + ' no lista ' + id);
     assert.notEqual(products.find(product => product.id === id).availability, 'agotado', file);
-    assert.match(html, /<div class="trazo" aria-hidden="true">/, file);
+    assert.match(html, /<div class="trazo( trazo-alto)?" aria-hidden="true">/, file);
   }
 });
