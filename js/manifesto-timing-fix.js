@@ -20,7 +20,6 @@
 
     const stage = manifesto.querySelector(".ln-manifesto-stage");
     const lines = [...manifesto.querySelectorAll(".ln-manifesto-copy > span")];
-    const blocks = [...manifesto.querySelectorAll(".ln-wipe-grid > span")];
     const copies = [...manifesto.querySelectorAll(".ln-manifesto-copy")];
 
     // main.min.js crea su propia línea tras la introducción inicial. Esta
@@ -79,21 +78,6 @@
         },
         index * 1.4
       );
-    });
-
-    blocks.forEach((block) => {
-      timeline
-        .fromTo(
-          block,
-          { scaleY: 0 },
-          { scaleY: 1, ease: "power1.inOut", duration: 3 },
-          1.2
-        )
-        .to(
-          block,
-          { scaleY: 0, ease: "power1.inOut", duration: 2.5 },
-          4.35
-        );
     });
 
     if (copies.length) timeline.to({}, { duration: 8 }, 9);
