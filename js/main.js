@@ -4170,7 +4170,6 @@
   // ScrollTrigger —no el resto de escenas fijadas de la portada.
   function initManifestoTimeline(g, ST, manifesto) {
     const lines = $$(".ln-manifesto-copy > span", manifesto);
-    const blocks = $$(".ln-wipe-grid > span", manifesto);
     const copies = $$(".ln-manifesto-copy", manifesto);
     const stage = $(".ln-manifesto-stage", manifesto);
 
@@ -4223,19 +4222,6 @@
           duration: 4.8,
         },
         index * 1.4
-      );
-    });
-
-    blocks.forEach((block) => {
-      timeline.fromTo(
-        block,
-        { scaleY: 0 },
-        { scaleY: 1, ease: "power1.inOut", duration: 3 },
-        1.2
-      ).to(
-        block,
-        { scaleY: 0, ease: "power1.inOut", duration: 2.5 },
-        4.35
       );
     });
 
