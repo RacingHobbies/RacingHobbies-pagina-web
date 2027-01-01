@@ -25,3 +25,11 @@ test('el nombre accesible de compartir contiene su texto visible', () => {
 test('la rejilla del catálogo pide la foto del ancho que ocupa', () => {
   assert.match(read('js/main.js'), /productImg\(p, null, dark \? null : CARD_SIZES\)/);
 });
+
+// En el celular el titular no se parte en letras, así que la clase que separa los
+// renglones tiene que venir en el HTML o la tilde cae sobre la línea de arriba.
+test('los titulares cuya tilde cae bajo otra letra reservan su interlineado en el HTML', () => {
+  const html = name => fs.readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
+  assert.match(html('catalogo.html'), /<h1 class="rh-has-diacritic" id="page-title"/);
+  assert.match(html('servicio-tecnico.html'), /<h2 class="sec-title rh-has-diacritic"[^>]*id="cta-title"/);
+});
