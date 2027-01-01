@@ -394,3 +394,16 @@ test('lo agotado va al final de cada lista de productos', () => {
   }
   assert.match(fs.readFileSync(root + '/js/catalog.js', 'utf8'), /return list\.sort\(\(a, b\) => soldOut\(a\) - soldOut\(b\)\);/);
 });
+
+test('la escena de cabecera muestra un modelo que la página lista y se puede comprar', () => {
+  const conEscena = [...pages].filter(([file, html]) => /^(categorias|marcas|guias)\//.test(file) && html.includes('trazo-cuerpo'));
+  assert.ok(conEscena.length >= 30);
+  const fuente = fs.readFileSync(root + '/scripts/seo-escenas.mjs', 'utf8');
+  for (const [file, html] of conEscena) {
+    const recorte = html.match(/trazo-cuerpo.*?recortes\/([a-z0-9-]+)\.webp/s)[1];
+    const id = fuente.match(new RegExp(`recorte: '${recorte}', producto: '([^']+)'`))[1];
+    assert.ok(html.includes(`href="/productos/${id}"`), file + ' no lista ' + id);
+    assert.notEqual(products.find(product => product.id === id).availability, 'agotado', file);
+    assert.match(html, /<div class="trazo" aria-hidden="true">/, file);
+  }
+});
