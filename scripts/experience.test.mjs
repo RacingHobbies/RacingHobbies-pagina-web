@@ -157,3 +157,19 @@ test('el formulario no saca al cliente de la web cuando WhatsApp sí se abre', (
 test('al volver atrás se relee el carrito guardado', () => {
   assert.match(read('js/main.js'), /"pageshow", \(e\) => \{\s*if \(!e\.persisted\) return;\s*cart = loadCart\(\);\s*renderCartUI\(\);/);
 });
+
+test('el paquete adelanta los guardias y los estilos sin cambiar su orden ni su huella', () => {
+  const source = read('scripts/package-production.mjs');
+  const preloadHead = new Function(source.match(/function preloadHead[\s\S]*?\n\}\n/)[0] + 'return preloadHead;')();
+  const html = read('catalogo.html');
+  const out = preloadHead(html);
+  const before = out.slice(0, out.indexOf('<script'));
+  const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)" integrity="([^"]+)"/g)];
+  assert.ok(styles.length >= 4);
+  for (const [, url, integrity] of styles) {
+    assert.ok(before.includes(`<link rel="preload" href="${url}" as="style" integrity="${integrity}">`), url);
+  }
+  for (const guard of ['frame-guard', 'version-guard']) assert.match(before, new RegExp(`${guard}[^"]*" as="script" integrity="`));
+  const order = (text) => text.match(/<script\b[^>]*>|<link rel="stylesheet"[^>]*>/g);
+  assert.deepEqual(order(out), order(html));
+});
