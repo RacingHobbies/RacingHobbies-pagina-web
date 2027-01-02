@@ -22,6 +22,28 @@ const metadata = name => name === '.DS_Store' || name === 'Thumbs.db' || name.st
 const hash = data => createHash('sha256').update(data).digest('base64');
 const exists = file => { try { fs.lstatSync(file); return true; } catch (error) { if (error.code === 'ENOENT') return false; throw error; } };
 
+// Los guardias del <head> se ejecutan antes que nada y frenan la lectura de la
+// página: el navegador pedía uno, luego el otro y sólo entonces los estilos. Las
+// precargas van delante para que todo viaje a la vez, sin cambiar el orden en
+// que se ejecuta. Llevan la misma huella, o la copia precargada no se aprovecha.
+function preloadHead(html) {
+  const head = html.slice(0, html.indexOf('</head>'));
+  const first = head.search(/[ \t]*<script\b[^>]*\ssrc=/);
+  if (first < 0) return html;
+  const fonts = head.slice(first).match(/[ \t]*<link rel="preload"[^>]*\bas="font"[^>]*>\n/g) || [];
+  const links = [];
+  for (const [tag] of head.slice(first).matchAll(/<(?:script|link)\b[^>]*>/g)) {
+    const script = tag.startsWith('<script');
+    if (script ? !/\ssrc=/.test(tag) || /\s(?:defer|async)\b/.test(tag) : !tag.includes('rel="stylesheet"')) continue;
+    const url = tag.match(/\s(?:src|href)="([^"]+)"/)[1];
+    const integrity = tag.match(/\sintegrity="([^"]+)"/)[1];
+    links.push(`  <link rel="preload" href="${url}" as="${script ? 'script' : 'style'}" integrity="${integrity}">\n`);
+  }
+  let rest = html.slice(first);
+  for (const font of fonts) rest = rest.replace(font, '');
+  return html.slice(0, first) + links.join('') + fonts.join('') + rest;
+}
+
 function regular(root, relative) {
   let current = root;
   for (const segment of relative.split('/')) {
@@ -99,7 +121,7 @@ export function buildRelease(root, options = {}) {
       output = output.replace(tag, () => tag.replace(url, () => (url.startsWith('/') ? '/' : '') + versioned));
       references++;
     }
-    published.set(page, Buffer.from(output));
+    published.set(page, Buffer.from(preloadHead(output)));
   }
 
   const staging = fs.mkdtempSync(path.join(root, '.' + workPrefix + '-staging-'));

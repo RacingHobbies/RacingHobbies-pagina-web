@@ -105,11 +105,13 @@ https://:version.:project.pages.dev/*
 /marcas/*
   Cache-Control: public, max-age=0, must-revalidate
 
+# Cada versión de un script o una hoja se publica con su huella en el nombre, y
+# un nombre que no existe responde 404 con `no-store`: se pueden guardar un año.
 /js/*
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, max-age=31536000, immutable
 
 /css/*
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, max-age=31536000, immutable
 
 # Iconos de marca con URL estable; permitir actualizaciones sin caché semanal.
 /assets/favicon.png

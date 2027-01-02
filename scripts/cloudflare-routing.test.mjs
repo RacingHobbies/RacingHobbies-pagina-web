@@ -85,3 +85,9 @@ test('todo correo visible va protegido de la ofuscación de Cloudflare', () => {
     assert.doesNotMatch(body, /[\w.]+@[\w-]+\.\w+/, file);
   }
 });
+
+test('los scripts y hojas con huella en el nombre se guardan un año', () => {
+  for (const route of ['/js/main.0123456789abcdef.min.js', '/css/styles.0123456789abcdef.min.css']) {
+    assert.deepEqual(cacheControlFor(route), ['Cache-Control: public, max-age=31536000, immutable']);
+  }
+});
